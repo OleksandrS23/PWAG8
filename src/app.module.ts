@@ -5,6 +5,6 @@ import { MongooseModule}  from '@nestjs/mongoose';
 @Module({
   imports: [
     UsersModule,
-    MongooseModule.forRoot(process.env.CONNECTION_STRING),]
+    MongooseModule.forRoot("mongodb://localhost:27017/PWA"),]
 })
 export class AppModule {}

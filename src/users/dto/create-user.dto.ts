@@ -1,8 +1,8 @@
-import { IsPositive, Length, Matches, Max} from 'class-validator';
+import { Length, Matches, Max} from 'class-validator';
 
 export class CreateUserDto {
   
-    @Matches(/^[a-zA-Z0-9.! #$%&'*+/=? ^_`{|}~-]+@[a-zA-Z0-9-]+(?:\. [a-zA-Z0-9-]+)*$/i)
+    @Matches(/^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$/)
     email: string;
   
     @Length(4, 150)

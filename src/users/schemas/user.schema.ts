@@ -1,6 +1,9 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
-
+export enum userType{
+    Admin = "Admin",
+    User = "User"
+}
 @Schema({ timestamps: true })
 export class User extends Document {
 
@@ -17,7 +20,7 @@ export class User extends Document {
   password: string;
 
   @Prop()
-  userType: string;
+  userType: userType;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);
