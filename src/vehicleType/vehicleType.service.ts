@@ -24,15 +24,15 @@ export class VehicleTypeService {
     return this.vehicleTypeModel.find({});
   }
 
-  async findOne(id: number): Promise<VehicleType> {
+  async findOne(id: string): Promise<VehicleType> {
     return this.vehicleTypeModel.findById(id);
   }
 
-  async update(id: number, updateVehicleTypeDto: UpdateVehicleTypeDto): Promise<VehicleType> {
+  async update(id: string, updateVehicleTypeDto: UpdateVehicleTypeDto): Promise<VehicleType> {
     return this.vehicleTypeModel.findByIdAndUpdate(id, updateVehicleTypeDto);
   }
 
-  async remove(id: number): Promise<VehicleType> {
+  async remove(id: string): Promise<VehicleType> {
     return this.vehicleTypeModel.findByIdAndDelete(id);
   }
 }
