@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
-import { Vehicle } from 'src/vehicles/schemas/vehicle.schema';
-import { VehiclesService } from 'src/vehicles/vehicles.service';
+import { Vehicle } from 'src/vehicle/schema/vehicle.schema';
+import { VehicleService } from 'src/vehicle/vehicle.service';
 import { CreatePositionDto } from './dto/create-position.dto';
 import { Position } from './schemas/position.schema';
 
@@ -11,7 +11,7 @@ export class PositionsService {
   constructor(
     @InjectModel(Position.name)
     private positionModel: Model<Position>,
-    private readonly vehiclesService: VehiclesService,
+    private readonly vehiclesService: VehicleService,
   ) {}
 
   async create(vehicle: Vehicle, createPositionDto: CreatePositionDto) {
@@ -24,7 +24,7 @@ export class PositionsService {
     });
 
     await position.save();
-    await this.vehiclesService.setLastPosition(vehicle.id, position);
+    //await this.vehiclesService.setLastPosition(vehicle.id, position);
 
     return position;
   }

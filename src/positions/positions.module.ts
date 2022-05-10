@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { PositionsService } from './positions.service';
 import { PositionsController } from './positions.controller';
-import { VehiclesModule } from 'src/vehicles/vehicles.module';
+import { VehicleModule } from 'src/vehicle/vehicle.module';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Position, PositionSchema } from './schemas/position.schema';
 
@@ -9,7 +9,7 @@ import { Position, PositionSchema } from './schemas/position.schema';
   controllers: [PositionsController],
   providers: [PositionsService],
   imports: [
-    VehiclesModule,
+    VehicleModule,
     MongooseModule.forFeature([
       { name: Position.name, schema: PositionSchema },
     ]),

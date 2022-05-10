@@ -53,15 +53,15 @@ export class VehicleService {
     };
   }
 
-  findOne(id: number) {
-    //GET $id
+  async findOne(id: string): Promise<Vehicle> {
+    return this.vehicleModel.findById(id);
   }
 
-  update(id: number, updateVehicleDto: UpdateVehicleDto) {
-    //UPDATE $id
+  async update(id: string, updateVehicleDto: UpdateVehicleDto): Promise<Vehicle> {
+    return this.vehicleModel.findByIdAndUpdate(id, updateVehicleDto);
   }
 
-  remove(id: number) {
-    //DELETE $id
+  async remove(id: string): Promise<Vehicle> {
+    return this.vehicleModel.findByIdAndDelete(id);
   }
 }
