@@ -1,10 +1,14 @@
 import { Module } from '@nestjs/common';
 import { UsersModule } from './users/users.module';
 import { MongooseModule}  from '@nestjs/mongoose';
+import { VehicleTypeModule } from './vehicleType/vehicleType.module';
+import { VehicleModule } from './vehicle/vehicle.module';
 
 @Module({
   imports: [
     UsersModule,
-    MongooseModule.forRoot("mongodb://localhost:27017/PWA"),]
+    VehicleModule,
+    VehicleTypeModule,
+    MongooseModule.forRoot(process.env.CONNECTION_STRING),]
 })
 export class AppModule {}
