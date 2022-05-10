@@ -13,18 +13,19 @@ import { CreateVehicleDto } from './dto/create-vehicle.dto';
 import { UpdateVehicleDto } from './dto/update-vehicle.dto';
 import { DistanceFilterParamsDto } from './dto/distance-filter-params.dto';
 import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
+import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 
 @Controller('vehicle')
 export class VehicleController {
   constructor(private readonly vehicleService: VehicleService) {}
 
   @Post()
-  create(@Body() createVehicleDto: CreateVehicleDto) {
+  async create(@Body() createVehicleDto: CreateVehicleDto) {
     return this.vehicleService.create(createVehicleDto);
   }
 
   @Get()
-  findAll(
+  async findAll(
     @Query() { page, perPage }: PaginationParamsDto,
     @Query() { latitude, longitude, maxDistance }: DistanceFilterParamsDto,
   ) {
@@ -38,17 +39,17 @@ export class VehicleController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  findOne(@Param('id', ParseObjectIdPipe) id: string) {
     return this.vehicleService.findOne(id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateVehicleDto: UpdateVehicleDto) {
+  async update(@Param('id', ParseObjectIdPipe) id: string, @Body() updateVehicleDto: UpdateVehicleDto) {
     return this.vehicleService.update(id, updateVehicleDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
+  async remove(@Param('id', ParseObjectIdPipe) id: string) {
     return this.vehicleService.remove(id);
   }
 }

@@ -3,6 +3,7 @@ import { UsersModule } from './users/users.module';
 import { MongooseModule}  from '@nestjs/mongoose';
 import { VehicleTypeModule } from './vehicleType/vehicleType.module';
 import { VehicleModule } from './vehicle/vehicle.module';
+import 'dotenv/config'
 
 @Module({
   imports: [

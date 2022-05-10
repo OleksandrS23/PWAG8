@@ -1,5 +1,4 @@
-import { Length, Min, ValidateNested } from 'class-validator';
-import { VehicleType } from 'src/vehicleType/schema/vehicleType.schema';
+import { Length, Min } from 'class-validator';
 
 export class CreateVehicleDto {
   @Length(5, 20)
@@ -8,6 +7,5 @@ export class CreateVehicleDto {
   @Min(0)
   taxa: number;
 
-  @ValidateNested()
-  tipo: VehicleType;
+  tipo: string;
 }

@@ -2,33 +2,34 @@ import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/commo
 import { VehicleTypeService } from './vehicleType.service';
 import { CreateVehicleTypeDto } from './dto/create-vehicleType.dto';
 import { UpdateVehicleTypeDto } from './dto/update-vehicleType.dto';
+import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 
 @Controller('vehicleType')
 export class VehicleTypeController {
   constructor(private readonly vehicleTypeService: VehicleTypeService) {}
 
   @Post()
-  create(@Body() createVehicleTypeDto: CreateVehicleTypeDto) {
+  async create(@Body() createVehicleTypeDto: CreateVehicleTypeDto) {
     return this.vehicleTypeService.create(createVehicleTypeDto);
   }
 
   @Get()
-  findAll() {
+  async findAll() {
     return this.vehicleTypeService.findAll();
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  async findOne(@Param('id', ParseObjectIdPipe) id: string) {
     return this.vehicleTypeService.findOne(id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateVehicleTypeDto: UpdateVehicleTypeDto) {
+  async update(@Param('id', ParseObjectIdPipe) id: string, @Body() updateVehicleTypeDto: UpdateVehicleTypeDto) {
     return this.vehicleTypeService.update(id, updateVehicleTypeDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
+  async remove(@Param('id', ParseObjectIdPipe) id: string) {
     return this.vehicleTypeService.remove(id);
   }
 }
