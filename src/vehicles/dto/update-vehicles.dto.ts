@@ -1,14 +1,14 @@
 import { IsIn, IsBoolean, Min, ValidateNested } from 'class-validator';
 import { Position } from 'src/positions/schemas/position.schema';
 
-export class UpdateVehicleDto {
+export class UpdateVehiclesDto {
   @Min(0)
   taxa: number;
 
-  @IsIn(["Disponível", "Ocupada", "Avariada"])
+  @IsBoolean()
   reservada: boolean;
 
-  @IsBoolean()
+  @IsIn(["Disponível", "Ocupada", "Avariada"])
   estado: string;
 
   @Min(0)

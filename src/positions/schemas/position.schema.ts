@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import mongoose from 'mongoose';
 import { Document } from 'mongoose';
-import { Vehicle } from 'src/vehicle/schema/vehicle.schema';
+import { Vehicle } from 'src/vehicles/schema/vehicles.schema';
 
 class Location {
   @Prop({ enum: ['Point'] })
