@@ -1,6 +1,6 @@
 import { Length, Min } from 'class-validator';
 
-export class CreateVehicleDto {
+export class CreateVehiclesDto {
   @Length(5, 20)
   nQuadro: string;
 

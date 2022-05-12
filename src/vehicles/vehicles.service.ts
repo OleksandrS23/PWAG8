@@ -2,18 +2,18 @@ import { Injectable } from '@nestjs/common';
 import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
 
-import { CreateVehicleDto } from './dto/create-vehicle.dto';
-import { UpdateVehicleDto } from './dto/update-vehicle.dto';
-import { Vehicle } from './schema/vehicle.schema';
+import { CreateVehiclesDto } from './dto/create-vehicles.dto';
+import { UpdateVehiclesDto } from './dto/update-vehicles.dto';
+import { Vehicle } from './schema/vehicles.schema';
 
 @Injectable()
-export class VehicleService {
+export class VehiclesService {
   constructor(
     @InjectModel(Vehicle.name)
     private vehicleModel: Model<Vehicle>,
   ) {}
 
-  async create(createVehicleDto: CreateVehicleDto): Promise<Vehicle> {
+  async create(createVehicleDto: CreateVehiclesDto): Promise<Vehicle> {
     const createdVehicle = new this.vehicleModel(createVehicleDto);
     return createdVehicle.save();
   }
@@ -57,7 +57,7 @@ export class VehicleService {
     return this.vehicleModel.findById(id);
   }
 
-  async update(id: string, updateVehicleDto: UpdateVehicleDto): Promise<Vehicle> {
+  async update(id: string, updateVehicleDto: UpdateVehiclesDto): Promise<Vehicle> {
     return this.vehicleModel.findByIdAndUpdate(id, updateVehicleDto);
   }
 

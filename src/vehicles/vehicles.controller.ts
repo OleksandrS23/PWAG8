@@ -8,19 +8,19 @@ import {
   Delete,
   Query,
 } from '@nestjs/common';
-import { VehicleService } from './vehicle.service';
-import { CreateVehicleDto } from './dto/create-vehicle.dto';
-import { UpdateVehicleDto } from './dto/update-vehicle.dto';
+import { VehiclesService } from './vehicles.service';
+import { CreateVehiclesDto } from './dto/create-vehicles.dto';
+import { UpdateVehiclesDto } from './dto/update-vehicles.dto';
 import { DistanceFilterParamsDto } from './dto/distance-filter-params.dto';
 import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
 import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 
-@Controller('vehicle')
-export class VehicleController {
-  constructor(private readonly vehicleService: VehicleService) {}
+@Controller('vehicles')
+export class VehiclesController {
+  constructor(private readonly vehicleService: VehiclesService) {}
 
   @Post()
-  async create(@Body() createVehicleDto: CreateVehicleDto) {
+  async create(@Body() createVehicleDto: CreateVehiclesDto) {
     return this.vehicleService.create(createVehicleDto);
   }
 
@@ -44,7 +44,7 @@ export class VehicleController {
   }
 
   @Patch(':id')
-  async update(@Param('id', ParseObjectIdPipe) id: string, @Body() updateVehicleDto: UpdateVehicleDto) {
+  async update(@Param('id', ParseObjectIdPipe) id: string, @Body() updateVehicleDto: UpdateVehiclesDto) {
     return this.vehicleService.update(id, updateVehicleDto);
   }
 

@@ -9,16 +9,16 @@ import {
 } from '@nestjs/common';
 import { PositionsService } from './positions.service';
 import { CreatePositionDto } from './dto/create-position.dto';
-import { VehicleService } from 'src/vehicle/vehicle.service';
+import { VehiclesService } from 'src/vehicles/vehicles.service';
 import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
-import { Vehicle } from 'src/vehicle/schema/vehicle.schema';
+import { Vehicle } from 'src/vehicles/schema/vehicles.schema';
 import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 
 @Controller('vehicles/:vehicle/positions')
 export class PositionsController {
   constructor(
     private readonly positionsService: PositionsService,
-    private readonly vehiclesService: VehicleService,
+    private readonly vehiclesService: VehiclesService,
   ) {}
 
   @Post()
