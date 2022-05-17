@@ -29,4 +29,12 @@ export class UpdateRoteDto extends PartialType(CreateRoteDto) {
   @IsBoolean()
   @IsNotEmpty()
   finish_flag: boolean;
+
+  @IsDate()
+  @IsOptional()
+  finalDateRote: Date;
+
+  @IsDate()
+  @IsNotEmpty()
+  initialDateRote: Date;
 }

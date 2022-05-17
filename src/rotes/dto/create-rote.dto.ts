@@ -1,5 +1,10 @@
+import { Position } from 'src/positions/entities/position.entity';
 import {
   IsPositive,
+  Length,
+  Matches,
+  Max,
+  IsMongoId,
   IsBoolean,
   IsDate,
   IsNotEmpty,
@@ -7,13 +12,22 @@ import {
 } from 'class-validator';
 
 export class CreateRoteDto {
-  @IsOptional()
+  @IsMongoId()
+  id: number;
+
+  @IsNotEmpty()
+  @IsPositive()
+  @Length(4)
   year: number;
 
-  @IsOptional()
+  @IsPositive()
+  @Length(2)
+  @IsNotEmpty()
   month: number;
 
-  @IsOptional()
+  @IsPositive()
+  @Length(2)
+  @IsNotEmpty()
   day: number;
 
   @IsPositive()
@@ -32,9 +46,19 @@ export class CreateRoteDto {
   @IsNotEmpty()
   finish_flag: boolean;
 
-  @IsNotEmpty()
-  user: string;
+  @IsDate()
+  @IsOptional()
+  finalDateRote: Date;
 
+  @IsDate()
   @IsNotEmpty()
-  vehicle: string;
+  initialDateRote: Date;
+
+  //@IsMongoId()
+  //@IsNotEmpty()
+  //user: string;
+
+  //@IsMongoId()
+  //@IsNotEmpty()
+  //vehicle: string;
 }

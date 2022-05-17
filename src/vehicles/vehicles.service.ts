@@ -57,10 +57,7 @@ export class VehiclesService {
     return this.vehicleModel.findById(id);
   }
 
-  async update(
-    id: string,
-    updateVehicleDto: UpdateVehiclesDto,
-  ): Promise<Vehicle> {
+  async update(id: string, updateVehicleDto: UpdateVehiclesDto): Promise<Vehicle> {
     return this.vehicleModel.findByIdAndUpdate(id, updateVehicleDto);
   }
 
