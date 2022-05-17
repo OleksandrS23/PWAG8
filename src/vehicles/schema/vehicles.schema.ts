@@ -1,8 +1,9 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { Document, Mongoose, Types } from 'mongoose';
-import { VehicleType } from 'src/vehicleType/schema/vehicleType.schema';
+import { Type } from 'class-transformer';
+import mongoose, { Document } from 'mongoose';
 import { Position } from 'src/positions/schemas/position.schema';
-import { User, userType } from 'src/users/schemas/user.schema';
+import { User } from 'src/users/schemas/user.schema';
+import { VehicleType } from 'src/vehicleType/schema/vehicleType.schema';
 
 @Schema({ timestamps: true })
 export class Vehicle extends Document {
@@ -10,10 +11,10 @@ export class Vehicle extends Document {
   nQuadro: string;
 
   @Prop({
-    type: Types.ObjectId,
-    ref: Vehicle.name
+    type: mongoose.Schema.Types.ObjectId,
+    ref: VehicleType.name
   })
-  tipo: string;
+  tipo: VehicleType;
 
   @Prop()
   taxa: number;
@@ -28,10 +29,10 @@ export class Vehicle extends Document {
   tempoReservada: number;
 
   @Prop({
-    type: Types.ObjectId,
+    type: mongoose.Schema.Types.ObjectId,
     ref: User.name
   })
-  utilizadorReserva?: string;
+  utilizadorReserva: User;
 
   @Prop()
   lastPosition?: Position;
