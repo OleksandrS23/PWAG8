@@ -1,6 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import mongoose, { Document } from 'mongoose';
-import { Rote } from 'src/rotes/entities/rote.entity';
+import mongoose, { Document, Types } from 'mongoose';
+import { Rote } from 'src/rotes/schema/rote.schema';
 
 class Location {
   @Prop({ enum: ['Point'] })
@@ -12,15 +12,17 @@ class Location {
 
 @Schema({ timestamps: true })
 export class Position extends Document {
-  @Prop({ type: mongoose.Schema.Types.ObjectId })
-  vehicle: Rote;
+  /*
+  @Prop({
+    type: Types.ObjectId,
+    ref: Rote.name,
+  })
+  */
+  rote: string;
 
   @Prop()
-  location: Location;
-
-  @Prop()
-  timestamp: Date;
+  location: Array<Location>;
 }
 
 export const PositionSchema = SchemaFactory.createForClass(Position);
-PositionSchema.index({ vehicle: 1 });
+PositionSchema.index({ rote: 1 });

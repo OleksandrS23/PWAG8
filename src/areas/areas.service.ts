@@ -1,0 +1,64 @@
+import { Injectable, Query } from '@nestjs/common';
+import { Model } from 'mongoose';
+import { InjectModel } from '@nestjs/mongoose';
+
+import { UsersService } from './../users/users.service';
+import { User, userType } from 'src/users/schemas/user.schema';
+import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
+import { VehiclesService } from 'src/vehicles/vehicles.service';
+import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
+
+import { CreateAreaDto } from './dto/create-area.dto';
+import { Area } from './schemas/area.schema';
+import { UpdateAreaDto } from './dto/update-position.dto';
+
+@Injectable()
+export class AreaService {
+  constructor(
+    @InjectModel(Area.name)
+    private areaModel: Model<Area>,
+  ) {}
+
+  //Create a Area
+  async create(createAreaDto: CreateAreaDto): Promise<Area> {
+    const createArea = new this.areaModel(createAreaDto);
+    return createArea.save();
+  }
+
+  //Return all the Areas in the DB
+  //Later will add filters to the service
+  async findAll(page: number, perPage: number) {
+    const query = this.areaModel.find();
+    const results = await query
+      .clone()
+      .skip((page - 1) * perPage)
+      .limit(perPage);
+    return { results };
+  }
+
+  //Return one Rote
+  async findOne(id: string) {
+    //Business Rule
+    //1º Check if exist the Area
+    const area = this.areaModel.findById(id);
+    if (!area) {
+      return null;
+    }
+
+    return area;
+  }
+
+  //Update the Rote
+  async update(id: string, updateAreaDto: UpdateAreaDto): Promise<Area> {
+    //Business Rule
+
+    return this.areaModel.findByIdAndUpdate({ _id: id }, updateAreaDto, {
+      new: true,
+    });
+  }
+
+  //Delete the Rote
+  async remove(id: string) {
+    return this.areaModel.findByIdAndDelete({ _id: id });
+  }
+}
