@@ -1,6 +1,6 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete, NotFoundException } from '@nestjs/common';
 import { UsersService } from './users.service';
-import { CreateUserDto } from './dto/create-user.dto';
+import { CreateUserDto, UserLoginDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { ParseObjectIdPipe } from '../utils/parse-object-id.pipe';
 
@@ -23,6 +23,13 @@ export class UsersController {
     const user = await this.usersService.findOne(id);
     if(!user) throw new NotFoundException();
 
+    return user;
+  }
+
+  @Post('login')
+  async login(@Body() userLogin: UserLoginDto) {
+    const user = await this.usersService.login(userLogin);
+    if(!user) throw new NotFoundException();
     return user;
   }
 
