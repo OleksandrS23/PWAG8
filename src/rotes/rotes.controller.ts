@@ -6,15 +6,10 @@ import {
   Patch,
   Param,
   Delete,
-  Put,
-  Query,
 } from '@nestjs/common';
 import { RotesService } from './rotes.service';
 import { CreateRoteDto } from './dto/create-rote.dto';
 import { UpdateRoteDto } from './dto/update-rote.dto';
-import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
-import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
-import { FilterRoteDto } from './dto/filters-rote.dto';
 
 @Controller('rotes')
 export class RotesController {
@@ -26,28 +21,22 @@ export class RotesController {
   }
 
   @Get()
-  findAll(
-    @Query() { page, perPage }: PaginationParamsDto,
-    @Query() filterRote: FilterRoteDto,
-  ) {
-    return this.rotesService.findAll(page, perPage, filterRote);
+  findAll() {
+    return this.rotesService.findAll();
   }
 
   @Get(':id')
-  findOne(@Param('id', ParseObjectIdPipe) id: string) {
-    return this.rotesService.findOne(id);
+  findOne(@Param('id') id: string) {
+    return this.rotesService.findOne(+id);
   }
 
-  @Put(':id')
-  update(
-    @Param('id', ParseObjectIdPipe) id: string,
-    @Body() updateRoteDto: UpdateRoteDto,
-  ) {
-    return this.rotesService.update(id, updateRoteDto);
+  @Patch(':id')
+  update(@Param('id') id: string, @Body() updateRoteDto: UpdateRoteDto) {
+    return this.rotesService.update(+id, updateRoteDto);
   }
 
   @Delete(':id')
-  remove(@Param('id', ParseObjectIdPipe) id: string) {
-    return this.rotesService.remove(id);
+  remove(@Param('id') id: string) {
+    return this.rotesService.remove(+id);
   }
 }

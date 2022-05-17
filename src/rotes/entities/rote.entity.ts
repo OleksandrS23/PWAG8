@@ -1,7 +1,8 @@
-import { ObjectId } from 'mongoose';
 import { Position } from 'src/positions/entities/position.entity';
 
 export class Rote {
+  /*
+  id: number;
   year: number;
   month: number;
   day: number;
@@ -13,4 +14,5 @@ export class Rote {
   initialDateRote: Date;
   user: string;
   vehicle: string;
+  */
 }

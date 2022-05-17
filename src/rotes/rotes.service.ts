@@ -1,129 +1,38 @@
-import { Injectable, Query } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
 
 import { CreateRoteDto } from './dto/create-rote.dto';
 import { UpdateRoteDto } from './dto/update-rote.dto';
-import { Rote as RoteSch } from './schema/rote.schema';
-import { Rote } from './entities/rote.entity';
-import { UsersService } from './../users/users.service';
-import { User, userType } from 'src/users/schemas/user.schema';
-import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
-import { VehiclesService } from 'src/vehicles/vehicles.service';
-import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
-import { FilterRoteDto } from './dto/filters-rote.dto';
+import { Rote } from './schema/rote.schema';
 
 @Injectable()
 export class RotesService {
   constructor(
-    @InjectModel(RoteSch.name)
-    private roteModel: Model<RoteSch>,
-    private readonly userService: UsersService,
-    private readonly vehicleService: VehiclesService,
+    @InjectModel(Rote.name)
+    private roteModel: Model<Rote>,
   ) {}
 
-  //Create a Rote
   async create(createRotesDto: CreateRoteDto): Promise<Rote> {
-    const parseObject = new ParseObjectIdPipe();
-
-    //Business Rules
-    //1º - Validate if the vehicle exists
-    const vehicle = await this.vehicleService.findOne(
-      parseObject.transform(createRotesDto.vehicle),
-    );
-    if (!vehicle) {
-      return null;
-    }
-
-    //2º - Validate if the user exists
-    const user = await this.userService.findOne(
-      parseObject.transform(createRotesDto.user),
-    );
-
-    if (!user) {
-      return null;
-    }
-
-    var initRote = new Rote();
-    //convert date
-    //var initialDate = new Date(createRotesDto.initialDateRote);
-    const initDate = new Date();
-    initRote.initialDateRote = initDate;
-    initRote.year = +initDate.getFullYear().toString();
-    initRote.month = +initDate.getMonth().toString() + 1;
-    initRote.day = +initDate.getDate().toString();
-
-    //if finish flag is equals to true, then close the rote
-    if (createRotesDto.finish_flag) {
-      initRote.finalDateRote = initRote.initialDateRote;
-    }
-
-    initRote.cost = createRotesDto.cost;
-    initRote.distance = createRotesDto.distance;
-    initRote.duration = createRotesDto.duration;
-    initRote.finish_flag = createRotesDto.finish_flag;
-
-    initRote.user = createRotesDto.user;
-    initRote.vehicle = createRotesDto.vehicle;
-
-    const createRote = new this.roteModel(initRote);
+    const createRote = new this.roteModel(createRotesDto);
     return createRote.save();
   }
 
-  //Return all the Rotes in the DB
-  //Later will add filters to the service
-  async findAll(page: number, perPage: number, filterRote: FilterRoteDto) {
-    var filter = {};
-
-    if (filterRote.user) {
-      console.log('Entrei no user id');
-      Object.assign(filter, { user: filterRote.user });
-    }
-
-    if (filterRote.vehicle) {
-      Object.assign(filter, { vehicle: filterRote.vehicle });
-    }
-
-    if (filterRote.finish_flag) {
-      var isCloseOrAlive = filterRote.finish_flag === 'true';
-      Object.assign(filter, { finish_flag: isCloseOrAlive });
-    }
-
-    const query = this.roteModel.find(filter);
-    const results = await query
-      .clone()
-      .skip((page - 1) * perPage)
-      .limit(perPage);
+  async findAll() {
+    const query = this.roteModel.find();
+    const results = await query.clone();
     return { results };
   }
 
-  //Return one Rote
-  async findOne(id: string) {
-    //Business Rule
-    //1º Check if exist the Rote
-    const rote = this.roteModel.findById(id);
-    if (!rote) {
-      return null;
-    }
-
-    return rote;
+  findOne(id: number) {
+    return `This action returns a #${id} rote`;
   }
 
-  //Update the Rote
-  async update(id: string, updateRoteDto: UpdateRoteDto): Promise<Rote> {
-    //Business Rule
-    //Finish_flag field only be update to false
-    if (updateRoteDto.finish_flag) {
-      return null;
-    }
-
-    return this.roteModel.findByIdAndUpdate({ _id: id }, updateRoteDto, {
-      new: true,
-    });
+  update(id: number, updateRoteDto: UpdateRoteDto) {
+    return `This action updates a #${id} rote`;
   }
 
-  //Delete the Rote
-  async remove(id: string) {
-    return this.roteModel.findByIdAndDelete({ _id: id });
+  remove(id: number) {
+    return `This action removes a #${id} rote`;
   }
 }
