@@ -3,6 +3,7 @@ import { UsersModule } from './users/users.module';
 import { MongooseModule}  from '@nestjs/mongoose';
 import { VehicleTypeModule } from './vehicleType/vehicleType.module';
 import { VehiclesModule } from './vehicles/vehicles.module';
+import { WalletsModule } from './wallets/wallets.module';
 import 'dotenv/config'
 
 @Module({
@@ -10,6 +11,7 @@ import 'dotenv/config'
     UsersModule,
     VehiclesModule,
     VehicleTypeModule,
-    MongooseModule.forRoot(process.env.CONNECTION_STRING),]
+    MongooseModule.forRoot(process.env.CONNECTION_STRING),
+    WalletsModule,]
 })
 export class AppModule {}
