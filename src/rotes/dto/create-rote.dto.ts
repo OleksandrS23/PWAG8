@@ -1,12 +1,7 @@
-import {
-  IsPositive,
-  IsBoolean,
-  IsNotEmpty,
-  IsOptional,
-} from 'class-validator';
+import { IsPositive, IsBoolean, IsNotEmpty, IsOptional } from 'class-validator';
 
 export class CreateRoteDto {
-  @IsOptional();
+  @IsOptional()
   year: number;
 
   @IsOptional()
