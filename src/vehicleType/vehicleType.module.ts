@@ -6,11 +6,9 @@ import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({
   imports: [
-    MongooseModule.forFeature([
-      { name: VehicleType.name, schema: VehicleTypeSchema },
-    ]),
+    MongooseModule.forFeature([{ name: VehicleType.name, schema: VehicleTypeSchema }]),
   ],
   controllers: [VehicleTypeController],
-  providers: [VehicleTypeService],
+  providers: [VehicleTypeService]
 })
 export class VehicleTypeModule {}

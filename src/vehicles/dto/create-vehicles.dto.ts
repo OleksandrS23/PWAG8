@@ -1,4 +1,6 @@
-import { Length, Min } from 'class-validator';
+import { Transform } from 'class-transformer';
+import { IsNotEmpty, Length, Min } from 'class-validator';
+import mongoose from 'mongoose';
 
 export class CreateVehiclesDto {
   @Length(5, 20)
@@ -7,5 +9,7 @@ export class CreateVehiclesDto {
   @Min(0)
   taxa: number;
 
-  tipo: string;
+  @IsNotEmpty()
+  @Transform(({ value }) => new mongoose.Types.ObjectId(value))
+  tipo: mongoose.Types.ObjectId;
 }

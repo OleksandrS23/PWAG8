@@ -45,7 +45,8 @@ export class VehiclesService {
     const results = await query
       .clone()
       .skip((page - 1) * perPage)
-      .limit(perPage);
+      .limit(perPage)
+      .populate("tipo");
 
     return {
       results,
@@ -54,11 +55,11 @@ export class VehiclesService {
   }
 
   async findOne(id: string): Promise<Vehicle> {
-    return this.vehicleModel.findById(id);
+    return this.vehicleModel.findById(id).populate("tipo");
   }
 
   async update(id: string, updateVehicleDto: UpdateVehiclesDto): Promise<Vehicle> {
-    return this.vehicleModel.findByIdAndUpdate(id, updateVehicleDto);
+    return this.vehicleModel.findByIdAndUpdate(id, updateVehicleDto, {new: true});
   }
 
   async remove(id: string): Promise<Vehicle> {
