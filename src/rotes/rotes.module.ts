@@ -3,10 +3,14 @@ import { RotesService } from './rotes.service';
 import { RotesController } from './rotes.controller';
 import { Rote, RoteSchema } from './schema/rote.schema';
 import { MongooseModule } from '@nestjs/mongoose';
+import { UsersModule } from 'src/users/users.module';
+import { VehiclesModule } from 'src/vehicles/vehicles.module';
 
 @Module({
   imports: [
     MongooseModule.forFeature([{ name: Rote.name, schema: RoteSchema }]),
+    UsersModule,
+    VehiclesModule,
   ],
   controllers: [RotesController],
   providers: [RotesService],

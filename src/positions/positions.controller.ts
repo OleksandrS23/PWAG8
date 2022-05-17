@@ -6,6 +6,7 @@ import {
   Patch,
   Param,
   Delete,
+  Query,
 } from '@nestjs/common';
 import { PositionsService } from './positions.service';
 import { CreatePositionDto } from './dto/create-position.dto';
@@ -21,10 +22,11 @@ export class PositionsController {
   }
 
   @Get()
-  findAll() {
-    return this.positionsService.findAll();
+  findAll(@Query('rote') rote: string) {
+    return this.positionsService.findAllPositionsFromOneRote(rote);
   }
 
+  /*
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.positionsService.findOne(+id);
@@ -37,9 +39,10 @@ export class PositionsController {
   ) {
     return this.positionsService.update(+id, updatePositionDto);
   }
+  */
 
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.positionsService.remove(+id);
+  @Delete()
+  remove(@Query('rote') rote: string) {
+    return this.positionsService.removePositionsFromOneRote(rote);
   }
 }
