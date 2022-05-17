@@ -1,5 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import mongoose, { Document } from 'mongoose';
+import mongoose, { Document, Types } from 'mongoose';
+import { User } from 'src/users/schemas/user.schema';
+import { Vehicle } from 'src/vehicles/schema/vehicles.schema';
 
 @Schema({ timestamps: true })
 export class Rote extends Document {
@@ -31,11 +33,17 @@ export class Rote extends Document {
   initialDateRote: Date;
 
   //add the User Model
-  @Prop({ type: mongoose.Schema.Types.ObjectId })
+  @Prop({
+    type: Types.ObjectId,
+    ref: User.name,
+  })
   user: string;
 
   //add the Vehicle Model
-  @Prop({ type: mongoose.Schema.Types.ObjectId })
+  @Prop({
+    type: Types.ObjectId,
+    ref: Vehicle.name,
+  })
   vehicle: string;
 }
 
