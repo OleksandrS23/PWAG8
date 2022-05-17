@@ -17,4 +17,4 @@ export class Wallet extends Document {
   value: number;
 }
 
-export const UserSchema = SchemaFactory.createForClass(Wallet);
+export const WalletSchema = SchemaFactory.createForClass(Wallet);
