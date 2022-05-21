@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
 
@@ -7,10 +7,8 @@ import { UpdateRoteDto } from './dto/update-rote.dto';
 
 import { Rote, Rote as RoteSch } from './schema/rote.schema';
 import { UsersService } from './../users/users.service';
-import { User, userType } from 'src/users/schemas/user.schema';
 import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 import { VehiclesService } from 'src/vehicles/vehicles.service';
-import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
 import { FilterRoteDto } from './dto/filters-rote.dto';
 
 @Injectable()
@@ -31,7 +29,9 @@ export class RotesService {
       parseObject.transform(createRotesDto.vehicle),
     );
     if (!vehicle) {
-      return null;
+      throw new NotFoundException({
+        message: "Vehicle doesn't exists, enter a valid vehicle.",
+      });
     }
 
     //2º - Validate if the user exists
@@ -40,9 +40,12 @@ export class RotesService {
     );
 
     if (!user) {
-      return null;
+      throw new NotFoundException({
+        message: "User doesn't exists, enter a valid user.",
+      });
     }
 
+    /*
     var initRote = new Rote();
     //convert date
     //var initialDate = new Date(createRotesDto.initialDateRote);
@@ -62,10 +65,24 @@ export class RotesService {
     initRote.duration = createRotesDto.duration;
     initRote.finish_flag = createRotesDto.finish_flag;
 
-    initRote.user = createRotesDto.user;
-    initRote.vehicle = createRotesDto.vehicle;
+    initRote.user = createRotesDto.user.toString();
+    initRote.vehicle = createRotesDto.vehicle.toString();
+    */
 
-    const createRote = new this.roteModel(initRote);
+    const initDate = new Date();
+    const rote = {
+      year: +initDate.getFullYear(),
+      month: +initDate.getMonth() + 1,
+      day: +initDate.getDate(),
+      cost: createRotesDto.cost,
+      distance: createRotesDto.distance,
+      duration: createRotesDto.duration,
+      finish_flag: createRotesDto.finish_flag,
+      user: createRotesDto.user.toString(),
+      vehicle: createRotesDto.vehicle.toString(),
+    };
+
+    const createRote = new this.roteModel(rote);
     return createRote.save();
   }
 

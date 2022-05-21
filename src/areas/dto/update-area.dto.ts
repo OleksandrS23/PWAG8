@@ -1,13 +1,27 @@
 import { IsEnum, IsNotEmpty, IsOptional, IsPositive } from 'class-validator';
 
+class Coordinate {
+  @IsNotEmpty()
+  coordinates: Array<[number, number]>;
+}
+
+class Polygon {
+  @IsNotEmpty()
+  @IsEnum({ type: 'Polygon' })
+  type: string;
+
+  @IsNotEmpty()
+  coordinates: Array<Coordinate>;
+}
+
 export class UpdateAreaDto {
-  @IsOptional()
+  @IsNotEmpty()
   name: string;
 
-  @IsOptional()
+  @IsNotEmpty()
   @IsPositive()
   price: string;
 
-  @IsOptional()
-  polygon: string;
+  @IsNotEmpty()
+  polygon: Polygon;
 }

@@ -1,4 +1,6 @@
+import { Transform } from 'class-transformer';
 import { IsEnum, IsNotEmpty } from 'class-validator';
+import mongoose from 'mongoose';
 import { Position } from '../entities/position.entity';
 
 class Location {
@@ -15,5 +17,6 @@ export class CreatePositionDto {
   location: Array<Location>;
 
   @IsNotEmpty()
-  rote: string;
+  @Transform(({ value }) => new mongoose.Types.ObjectId(value))
+  rote: mongoose.Types.ObjectId;
 }
