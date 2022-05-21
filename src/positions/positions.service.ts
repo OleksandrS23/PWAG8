@@ -1,9 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { Model } from 'mongoose';
-import { InjectModel } from '@nestjs/mongoose';
-import { Vehicle } from 'src/vehicles/schema/vehicles.schema';
-import { VehiclesService } from 'src/vehicles/vehicles.service';
 import { CreatePositionDto } from './dto/create-position.dto';
+import { UpdatePositionDto } from './dto/update-position.dto';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
+import { RotesService } from 'src/rotes/rotes.service';
+import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 import { Position } from './schemas/position.schema';
 
 @Injectable()
@@ -11,36 +12,61 @@ export class PositionsService {
   constructor(
     @InjectModel(Position.name)
     private positionModel: Model<Position>,
-    private readonly vehiclesService: VehiclesService,
+    private readonly roteService: RotesService,
   ) {}
 
-  async create(vehicle: Vehicle, createPositionDto: CreatePositionDto) {
-    const position: Position = await this.positionModel.create({
-      vehicle,
-      location: {
-        type: 'Point',
-        coordinates: [createPositionDto.longitude, createPositionDto.latitude],
-      },
-    });
+  //Create Position
+  async create(createPositionDto: CreatePositionDto) {
+    //Parse Object Id
+    const parseObject = new ParseObjectIdPipe();
+    //Business Rule
+    //Check if the rote exists
+    const rote = this.roteService.findOne(
+      parseObject.transform(createPositionDto.rote),
+    );
 
-    await position.save();
-    //await this.vehiclesService.setLastPosition(vehicle.id, position);
+    if (rote) {
+      return null;
+    }
 
-    return position;
+    const createPosition = new this.positionModel(createPositionDto);
+    return createPosition.save();
   }
 
-  async findAll(vehicle: Vehicle, page: number, perPage: number) {
-    const query = this.positionModel.find({ vehicle: vehicle._id });
-    const results = await query
-      .clone()
-      .sort({ _id: 1 })
-      .skip((page - 1) * perPage)
-      .limit(perPage);
-    const count = await query.clone().count();
+  async findAllPositionsFromOneRote(rote: string) {
+    //Parse Object Id
+    const parseObject = new ParseObjectIdPipe();
+    //Business Rule
+    //Check if the rote exists
+    const r = this.roteService.findOne(parseObject.transform(rote));
 
-    return {
-      results,
-      count,
-    };
+    if (r) {
+      return null;
+    }
+
+    return await this.positionModel.find({ rote: rote });
+  }
+
+  /*
+  findOne(id: number) {
+    return `This action returns a #${id} position`;
+  }
+
+  update(id: number, updatePositionDto: UpdatePositionDto) {
+    return `This action updates a #${id} position`;
+  }
+  */
+
+  async removePositionsFromOneRote(rote: string) {
+    //Parse Object Id
+    const parseObject = new ParseObjectIdPipe();
+    //Business Rule
+    //Check if the rote exists
+    const r = this.roteService.findOne(parseObject.transform(rote));
+
+    if (r) {
+      return null;
+    }
+    return await this.positionModel.deleteMany({ rote: rote });
   }
 }

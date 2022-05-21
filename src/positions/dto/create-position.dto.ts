@@ -1,13 +1,22 @@
-import { IsNumber, Max, Min } from 'class-validator';
+import { Transform } from 'class-transformer';
+import { IsEnum, IsNotEmpty } from 'class-validator';
+import mongoose from 'mongoose';
+import { Position } from '../entities/position.entity';
+
+class Location {
+  @IsNotEmpty()
+  @IsEnum({ type: 'Point' })
+  type: string;
+
+  @IsNotEmpty()
+  coordinates: [number, number];
+}
 
 export class CreatePositionDto {
-  @IsNumber()
-  @Min(-90)
-  @Max(90)
-  latitude: number;
+  @IsNotEmpty()
+  location: Array<Location>;
 
-  @IsNumber()
-  @Min(-180)
-  @Max(180)
-  longitude: number;
+  @IsNotEmpty()
+  @Transform(({ value }) => new mongoose.Types.ObjectId(value))
+  rote: mongoose.Types.ObjectId;
 }

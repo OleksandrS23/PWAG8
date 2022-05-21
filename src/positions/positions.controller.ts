@@ -3,43 +3,51 @@ import {
   Get,
   Post,
   Body,
+  Patch,
   Param,
-  NotFoundException,
+  Delete,
   Query,
+  UseGuards,
 } from '@nestjs/common';
 import { PositionsService } from './positions.service';
 import { CreatePositionDto } from './dto/create-position.dto';
-import { VehiclesService } from 'src/vehicles/vehicles.service';
-import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
-import { Vehicle } from 'src/vehicles/schema/vehicles.schema';
-import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
+import { UpdatePositionDto } from './dto/update-position.dto';
+import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 
-@Controller('vehicles/:vehicle/positions')
+@Controller('positions')
 export class PositionsController {
-  constructor(
-    private readonly positionsService: PositionsService,
-    private readonly vehiclesService: VehiclesService,
-  ) {}
+  constructor(private readonly positionsService: PositionsService) {}
 
+  @UseGuards(JwtAuthGuard)
   @Post()
-  async create(
-    @Param('vehicle', ParseObjectIdPipe) vehicleId: string,
-    @Body() createPositionDto: CreatePositionDto,
-  ) {
-    const vehicle: Vehicle = await this.vehiclesService.findOne(vehicleId);
-    if (!vehicle) throw new NotFoundException();
-
-    return this.positionsService.create(vehicle, createPositionDto);
+  create(@Body() createPositionDto: CreatePositionDto) {
+    return this.positionsService.create(createPositionDto);
   }
 
+  @UseGuards(JwtAuthGuard)
   @Get()
-  async findAll(
-    @Param('vehicle', ParseObjectIdPipe) vehicleId: string,
-    @Query() { page, perPage }: PaginationParamsDto,
-  ) {
-    const vehicle: Vehicle = await this.vehiclesService.findOne(vehicleId);
-    if (!vehicle) throw new NotFoundException();
+  findAll(@Query('rote') rote: string) {
+    return this.positionsService.findAllPositionsFromOneRote(rote);
+  }
 
-    return this.positionsService.findAll(vehicle, page, perPage);
+  /*
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.positionsService.findOne(+id);
+  }
+
+  @Patch(':id')
+  update(
+    @Param('id') id: string,
+    @Body() updatePositionDto: UpdatePositionDto,
+  ) {
+    return this.positionsService.update(+id, updatePositionDto);
+  }
+  */
+
+  @UseGuards(JwtAuthGuard)
+  @Delete()
+  remove(@Query('rote') rote: string) {
+    return this.positionsService.removePositionsFromOneRote(rote);
   }
 }
