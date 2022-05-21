@@ -8,7 +8,9 @@ import {
   Delete,
   Query,
   Put,
+  UseGuards,
 } from '@nestjs/common';
+import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
 import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 import { AreaService } from './areas.service';
@@ -18,21 +20,25 @@ import { UpdateAreaDto } from './dto/update-area.dto';
 export class AreaController {
   constructor(private readonly areaService: AreaService) {}
 
+  @UseGuards(JwtAuthGuard)
   @Post()
   create(@Body() createAreaDto: CreateAreaDto) {
     return this.areaService.create(createAreaDto);
   }
 
+  @UseGuards(JwtAuthGuard)
   @Get()
   findAll(@Query() { page, perPage }: PaginationParamsDto) {
     return this.areaService.findAll(page, perPage);
   }
 
+  @UseGuards(JwtAuthGuard)
   @Get(':id')
   findOne(@Param('id', ParseObjectIdPipe) id: string) {
     return this.areaService.findOne(id);
   }
 
+  @UseGuards(JwtAuthGuard)
   @Put(':id')
   update(
     @Param('id', ParseObjectIdPipe) id: string,
@@ -41,6 +47,7 @@ export class AreaController {
     return this.areaService.update(id, updateAreaDto);
   }
 
+  @UseGuards(JwtAuthGuard)
   @Delete(':id')
   remove(@Param('id', ParseObjectIdPipe) id: string) {
     return this.areaService.remove(id);

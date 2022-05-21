@@ -1,6 +1,19 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import mongoose, { Document, Types } from 'mongoose';
 
+class Coordinate {
+  @Prop()
+  coordinates: Array<[number, number]>;
+}
+
+class Polygon {
+  @Prop({ enum: ['Polygon'] })
+  type: string;
+
+  @Prop()
+  coordinates: Array<Coordinate>;
+}
+
 @Schema({ timestamps: true })
 export class Area extends Document {
   @Prop()
@@ -10,7 +23,7 @@ export class Area extends Document {
   price: string;
 
   @Prop()
-  polygon: string;
+  polygon: Polygon;
 }
 
 export const AreaSchema = SchemaFactory.createForClass(Area);

@@ -12,11 +12,13 @@ class Location {
 
 @Schema({ timestamps: true })
 export class Position extends Document {
+  /*
   @Prop({
     type: Types.ObjectId,
     ref: Rote.name,
   })
   rote: string;
+  */
 
   @Prop()
   location: Location;

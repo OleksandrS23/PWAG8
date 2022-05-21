@@ -1,4 +1,9 @@
-import { Injectable, Query } from '@nestjs/common';
+import {
+  Injectable,
+  InternalServerErrorException,
+  NotFoundException,
+  Query,
+} from '@nestjs/common';
 import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
 
@@ -42,7 +47,9 @@ export class AreaService {
     //1º Check if exist the Area
     const area = this.areaModel.findById(id);
     if (!area) {
-      return null;
+      throw new NotFoundException(
+        "The Area doesn't exist's. Pleasy, choose a valid area",
+      );
     }
 
     return area;
@@ -51,10 +58,23 @@ export class AreaService {
   //Update the Rote
   async update(id: string, updateAreaDto: UpdateAreaDto): Promise<Area> {
     //Business Rule
+    //1º Check if exist the Area
+    const area = await this.areaModel
+      .findById(id, (err, result) => {
+        if (err) {
+          throw new InternalServerErrorException();
+        }
 
-    return this.areaModel.findByIdAndUpdate({ _id: id }, updateAreaDto, {
-      new: true,
-    });
+        return this.areaModel.findByIdAndUpdate({ _id: id }, updateAreaDto, {
+          new: true,
+        });
+      })
+      .clone()
+      .catch(function (err) {
+        throw new InternalServerErrorException(err);
+      });
+
+    return area;
   }
 
   //Delete the Rote

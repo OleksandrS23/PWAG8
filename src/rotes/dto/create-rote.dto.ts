@@ -1,4 +1,6 @@
+import { Transform } from 'class-transformer';
 import { IsPositive, IsBoolean, IsNotEmpty, IsOptional } from 'class-validator';
+import mongoose from 'mongoose';
 
 export class CreateRoteDto {
   @IsOptional()
@@ -27,8 +29,10 @@ export class CreateRoteDto {
   finish_flag: boolean;
 
   @IsNotEmpty()
-  user: string;
+  @Transform(({ value }) => new mongoose.Types.ObjectId(value))
+  user: mongoose.Types.ObjectId;
 
   @IsNotEmpty()
-  vehicle: string;
+  @Transform(({ value }) => new mongoose.Types.ObjectId(value))
+  vehicle: mongoose.Types.ObjectId;
 }
