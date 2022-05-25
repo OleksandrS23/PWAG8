@@ -1,0 +1,9 @@
+import mongoose, { Document } from 'mongoose';
+import { User } from 'src/users/schemas/user.schema';
+export declare class Wallet extends Document {
+    date: Date;
+    name: string;
+    user: User;
+    value: number;
+}
+export declare const WalletSchema: mongoose.Schema<Wallet, mongoose.Model<Wallet, any, any, any>, {}, {}>;
