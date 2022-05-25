@@ -34,17 +34,16 @@ export class Rote extends Document {
 
   //add the User Model
   @Prop({
-    type: Types.ObjectId,
+    type: mongoose.Schema.Types.ObjectId,
     ref: User.name,
   })
-  user: string;
-
-  //add the Vehicle Model
+  user: User;
+  
   @Prop({
-    type: Types.ObjectId,
-    ref: Vehicle.name,
+    type: mongoose.Schema.Types.ObjectId,
+    ref: Vehicle.name
   })
-  vehicle: string;
+  tipo: Vehicle;
 }
 
 export const RoteSchema = SchemaFactory.createForClass(Rote);

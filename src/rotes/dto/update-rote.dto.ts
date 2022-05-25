@@ -1,5 +1,4 @@
 import { PartialType } from '@nestjs/mapped-types';
-import { Position } from 'src/positions/entities/position.entity';
 import { CreateRoteDto } from './create-rote.dto';
 import {
   IsPositive,
