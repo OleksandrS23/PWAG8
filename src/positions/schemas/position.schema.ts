@@ -1,30 +1,23 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import mongoose, { Document, Types } from 'mongoose';
 import { Rote } from 'src/rotes/schema/rote.schema';
-
-class Location {
-  @Prop({ enum: ['Point'] })
-  type: string;
-
-  @Prop()
-  coordinates: [number, number];
-}
+import { Location } from 'src/utils/location.schema';
 
 @Schema({ timestamps: true })
 export class Position extends Document {
-  /*
-  @Prop({
-    type: Types.ObjectId,
-    ref: Rote.name,
-  })
-  rote: string;
-  */
 
   @Prop()
   location: Location;
 
   @Prop()
   timestamp: Date;
+
+  @Prop({
+    type: mongoose.Schema.Types.ObjectId,
+    ref: Rote.name
+  })
+  tipo: Rote;
+
 }
 
 export const PositionSchema = SchemaFactory.createForClass(Position);

@@ -1,7 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { Type } from 'class-transformer';
 import mongoose, { Document } from 'mongoose';
-import { Position } from 'src/positions/schemas/position.schema';
+import { Location } from 'src/utils/location.schema';
 import { User } from 'src/users/schemas/user.schema';
 import { VehicleType } from 'src/vehicleType/schema/vehicleType.schema';
 
@@ -35,7 +34,7 @@ export class Vehicle extends Document {
   utilizadorReserva: User;
 
   @Prop()
-  lastPosition?: Position;
+  lastPosition?: Location;
 }
 
 export const VehicleSchema = SchemaFactory.createForClass(Vehicle);
