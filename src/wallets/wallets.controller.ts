@@ -1,23 +1,27 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, NotFoundException, Query } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, NotFoundException, Query, UseGuards } from '@nestjs/common';
 import { WalletsService } from './wallets.service';
 import { CreateWalletDto } from './dto/create-wallet.dto';
 import { UpdateWalletDto } from './dto/update-wallet.dto';
 import { ParseObjectIdPipe } from '../utils/parse-object-id.pipe';
+import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 
 @Controller('wallets')
 export class WalletsController {
   constructor(private readonly walletsService: WalletsService) {}
 
+  @UseGuards(JwtAuthGuard)
   @Post()
   create(@Body() createWalletDto: CreateWalletDto) {
     return this.walletsService.create(createWalletDto);
   }
 
+  @UseGuards(JwtAuthGuard)
   @Get()
   findAll() {
     return this.walletsService.findAll();
   }
 
+  @UseGuards(JwtAuthGuard)
   @Get(':id')
   async findOne(@Param('id',ParseObjectIdPipe) id: string) {
     const wallet = await this.walletsService.findOne(id);
@@ -25,6 +29,7 @@ export class WalletsController {
     return wallet;
   }
 
+  @UseGuards(JwtAuthGuard)
   @Get()
   async findOneByUser(@Query('id',ParseObjectIdPipe) id: string) {
     const wallet = await this.walletsService.findOneByUser(id);
@@ -32,11 +37,13 @@ export class WalletsController {
     return wallet;
   }
 
+  @UseGuards(JwtAuthGuard)
   @Patch(':id')
   update(@Param('id',ParseObjectIdPipe) id: string, @Body() updateWalletDto: UpdateWalletDto) {
     return this.walletsService.update(id, updateWalletDto);
   }
 
+  @UseGuards(JwtAuthGuard)
   @Delete(':id')
   remove(@Param('id',ParseObjectIdPipe) id: string) {
     return this.walletsService.remove(id);

@@ -26,7 +26,7 @@ export class WalletsService {
   }
 
   async findOne(id: string) {
-    return this.walletModel.findById(id);
+    return this.walletModel.findById(id).populate("user");
   }
 
   async findOneByUser(id: string) {

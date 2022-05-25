@@ -11,6 +11,6 @@ export class CreateWalletDto {
     @Transform(({ value }) => new mongoose.Types.ObjectId(value))
     user: mongoose.Types.ObjectId;
 
-    @Length(6, 150)
+    @Length(0, 150)
     value: string;
 }
