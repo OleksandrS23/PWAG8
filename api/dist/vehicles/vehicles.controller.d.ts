@@ -1,0 +1,18 @@
+import { VehiclesService } from './vehicles.service';
+import { CreateVehiclesDto } from './dto/create-vehicles.dto';
+import { UpdateVehiclesDto } from './dto/update-vehicles.dto';
+import { DistanceFilterParamsDto } from './dto/distance-filter-params.dto';
+import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
+export declare class VehiclesController {
+    private readonly vehicleService;
+    constructor(vehicleService: VehiclesService);
+    create(createVehicleDto: CreateVehiclesDto): Promise<import("./schema/vehicles.schema").Vehicle>;
+    findAll({ page, perPage }: PaginationParamsDto, { latitude, longitude, maxDistance }: DistanceFilterParamsDto): Promise<{
+        results: Omit<import("./schema/vehicles.schema").Vehicle & {
+            _id: any;
+        }, never>[];
+    }>;
+    findOne(id: string): Promise<import("./schema/vehicles.schema").Vehicle>;
+    update(id: string, updateVehicleDto: UpdateVehiclesDto): Promise<import("./schema/vehicles.schema").Vehicle>;
+    remove(id: string): Promise<import("./schema/vehicles.schema").Vehicle>;
+}
