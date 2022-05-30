@@ -45,16 +45,18 @@ let VehiclesService = class VehiclesService {
             .clone()
             .skip((page - 1) * perPage)
             .limit(perPage)
-            .populate("tipo");
+            .populate('tipo');
         return {
             results,
         };
     }
     async findOne(id) {
-        return this.vehicleModel.findById(id).populate("tipo");
+        return this.vehicleModel.findById(id).populate('tipo');
     }
     async update(id, updateVehicleDto) {
-        return this.vehicleModel.findByIdAndUpdate(id, updateVehicleDto, { new: true });
+        return this.vehicleModel.findByIdAndUpdate(id, updateVehicleDto, {
+            new: true,
+        });
     }
     async remove(id) {
         return this.vehicleModel.findByIdAndDelete(id);
