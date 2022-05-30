@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, NotFoundException, Query, UseGuards,Request } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, NotFoundException, Query, UseGuards,Request, MethodNotAllowedException } from '@nestjs/common';
 import { WalletsService } from './wallets.service';
 import { CreateWalletDto } from './dto/create-wallet.dto';
 import { UpdateWalletDto } from './dto/update-wallet.dto';
@@ -52,7 +52,10 @@ export class WalletsController {
 
   @UseGuards(JwtAuthGuard)
   @Delete(':id')
-  remove(@Param('id',ParseObjectIdPipe) id: string) {
-    return this.walletsService.remove(id);
+  remove(@Param('id',ParseObjectIdPipe) id: string, @Request() { user }) {
+    if (!user.admin) throw new MethodNotAllowedException();
+    else {
+      return this.walletsService.remove(id);
+    }
   }
 }
