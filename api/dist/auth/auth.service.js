@@ -34,10 +34,7 @@ let AuthService = class AuthService {
         const payload = await this.validateUser(user.email, user.password);
         if (payload)
             return {
-                access_token: this.jwtService.sign({
-                    email: payload.email,
-                    id: payload._id,
-                }),
+                access_token: this.jwtService.sign(payload),
             };
         else
             return {
