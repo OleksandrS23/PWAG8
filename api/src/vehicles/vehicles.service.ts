@@ -46,7 +46,7 @@ export class VehiclesService {
       .clone()
       .skip((page - 1) * perPage)
       .limit(perPage)
-      .populate("tipo");
+      .populate('tipo');
 
     return {
       results,
@@ -55,11 +55,16 @@ export class VehiclesService {
   }
 
   async findOne(id: string): Promise<Vehicle> {
-    return this.vehicleModel.findById(id).populate("tipo");
+    return this.vehicleModel.findById(id).populate('tipo');
   }
 
-  async update(id: string, updateVehicleDto: UpdateVehiclesDto): Promise<Vehicle> {
-    return this.vehicleModel.findByIdAndUpdate(id, updateVehicleDto, {new: true});
+  async update(
+    id: string,
+    updateVehicleDto: UpdateVehiclesDto,
+  ): Promise<Vehicle> {
+    return this.vehicleModel.findByIdAndUpdate(id, updateVehicleDto, {
+      new: true,
+    });
   }
 
   async remove(id: string): Promise<Vehicle> {

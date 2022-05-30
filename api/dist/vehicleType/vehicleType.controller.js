@@ -23,8 +23,16 @@ let VehicleTypeController = class VehicleTypeController {
     constructor(vehicleTypeService) {
         this.vehicleTypeService = vehicleTypeService;
     }
-    async create(createVehicleTypeDto) {
-        return this.vehicleTypeService.create(createVehicleTypeDto);
+    async create(createVehicleTypeDto, { user }) {
+        if (!user.admin)
+            throw new common_1.MethodNotAllowedException();
+        else {
+            const result = await this.vehicleTypeService.create(createVehicleTypeDto);
+            if (result)
+                return result;
+            else
+                throw new common_1.NotFoundException();
+        }
     }
     async findAll() {
         return this.vehicleTypeService.findAll();
@@ -32,19 +40,36 @@ let VehicleTypeController = class VehicleTypeController {
     async findOne(id) {
         return this.vehicleTypeService.findOne(id);
     }
-    async update(id, updateVehicleTypeDto) {
-        return this.vehicleTypeService.update(id, updateVehicleTypeDto);
+    async update(id, updateVehicleTypeDto, { user }) {
+        if (!user.admin)
+            throw new common_1.MethodNotAllowedException();
+        else {
+            const result = await this.vehicleTypeService.update(id, updateVehicleTypeDto);
+            if (result)
+                return result;
+            else
+                throw new common_1.NotFoundException();
+        }
     }
-    async remove(id) {
-        return this.vehicleTypeService.remove(id);
+    async remove(id, { user }) {
+        if (!user.admin)
+            throw new common_1.MethodNotAllowedException();
+        else {
+            const result = await this.vehicleTypeService.remove(id);
+            if (result)
+                return result;
+            else
+                throw new common_1.NotFoundException();
+        }
     }
 };
 __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [create_vehicleType_dto_1.CreateVehicleTypeDto]),
+    __metadata("design:paramtypes", [create_vehicleType_dto_1.CreateVehicleTypeDto, Object]),
     __metadata("design:returntype", Promise)
 ], VehicleTypeController.prototype, "create", null);
 __decorate([
@@ -67,16 +92,18 @@ __decorate([
     (0, common_1.Patch)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
     __param(1, (0, common_1.Body)()),
+    __param(2, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, update_vehicleType_dto_1.UpdateVehicleTypeDto]),
+    __metadata("design:paramtypes", [String, update_vehicleType_dto_1.UpdateVehicleTypeDto, Object]),
     __metadata("design:returntype", Promise)
 ], VehicleTypeController.prototype, "update", null);
 __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Delete)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", Promise)
 ], VehicleTypeController.prototype, "remove", null);
 VehicleTypeController = __decorate([

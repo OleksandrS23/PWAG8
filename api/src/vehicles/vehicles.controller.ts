@@ -8,6 +8,9 @@ import {
   Delete,
   Query,
   UseGuards,
+  Request,
+  MethodNotAllowedException,
+  NotFoundException,
 } from '@nestjs/common';
 import { VehiclesService } from './vehicles.service';
 import { CreateVehiclesDto } from './dto/create-vehicles.dto';
@@ -23,8 +26,12 @@ export class VehiclesController {
 
   @UseGuards(JwtAuthGuard)
   @Post()
-  async create(@Body() createVehicleDto: CreateVehiclesDto) {
-    return this.vehicleService.create(createVehicleDto);
+  async create(
+    @Body() createVehicleDto: CreateVehiclesDto,
+    @Request() { user },
+  ) {
+    if (!user.admin) throw new MethodNotAllowedException();
+    else return this.vehicleService.create(createVehicleDto);
   }
 
   @UseGuards(JwtAuthGuard)
@@ -44,19 +51,38 @@ export class VehiclesController {
 
   @UseGuards(JwtAuthGuard)
   @Get(':id')
-  findOne(@Param('id', ParseObjectIdPipe) id: string) {
-    return this.vehicleService.findOne(id);
+  async findOne(@Param('id', ParseObjectIdPipe) id: string) {
+    const result = await this.vehicleService.findOne(id);
+    if (result) return result;
+    else throw new NotFoundException();
   }
 
   @UseGuards(JwtAuthGuard)
   @Patch(':id')
-  async update(@Param('id', ParseObjectIdPipe) id: string, @Body() updateVehicleDto: UpdateVehiclesDto) {
-    return this.vehicleService.update(id, updateVehicleDto);
+  async update(
+    @Param('id', ParseObjectIdPipe) id: string,
+    @Body() updateVehicleDto: UpdateVehiclesDto,
+    @Request() { user },
+  ) {
+    if (!user.admin) throw new MethodNotAllowedException();
+    else {
+      const result = await this.vehicleService.update(id, updateVehicleDto);
+      if (result) return result;
+      else throw new NotFoundException();
+    }
   }
 
   @UseGuards(JwtAuthGuard)
   @Delete(':id')
-  async remove(@Param('id', ParseObjectIdPipe) id: string) {
-    return this.vehicleService.remove(id);
+  async remove(
+    @Param('id', ParseObjectIdPipe) id: string,
+    @Request() { user },
+  ) {
+    if (!user.admin) throw new MethodNotAllowedException();
+    else {
+      const result = await this.vehicleService.remove(id);
+      if (result) return result;
+      else throw new NotFoundException();
+    }
   }
 }
