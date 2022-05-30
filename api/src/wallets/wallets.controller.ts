@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, NotFoundException, Query, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, NotFoundException, Query, UseGuards,Request } from '@nestjs/common';
 import { WalletsService } from './wallets.service';
 import { CreateWalletDto } from './dto/create-wallet.dto';
 import { UpdateWalletDto } from './dto/update-wallet.dto';
@@ -17,22 +17,29 @@ export class WalletsController {
 
   @UseGuards(JwtAuthGuard)
   @Get()
-  findAll() {
-    return this.walletsService.findAll();
+  async findAll(@Request() req) {
+    if(req.user.admin){
+      return this.walletsService.findAll();
+    }
+    else{
+    const wallet = await this.walletsService.findOneByUser(req.user.id);
+    if(!wallet) throw new NotFoundException();
+    return wallet;
+    }
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('user/:id')
+  async findOneByUser(@Param('id',ParseObjectIdPipe) id:string) {
+    const wallet = await this.walletsService.findOneByUser(id);
+    if(!wallet) throw new NotFoundException();
+    return wallet;
   }
 
   @UseGuards(JwtAuthGuard)
   @Get(':id')
   async findOne(@Param('id',ParseObjectIdPipe) id: string) {
     const wallet = await this.walletsService.findOne(id);
-    if(!wallet) throw new NotFoundException();
-    return wallet;
-  }
-
-  @UseGuards(JwtAuthGuard)
-  @Get()
-  async findOneByUser(@Query('id',ParseObjectIdPipe) id: string) {
-    const wallet = await this.walletsService.findOneByUser(id);
     if(!wallet) throw new NotFoundException();
     return wallet;
   }

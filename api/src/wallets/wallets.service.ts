@@ -30,7 +30,7 @@ export class WalletsService {
   }
 
   async findOneByUser(id: string) {
-    return this.walletModel.findOne({user:id});
+    return this.walletModel.find({user:id});
   }
 
   async update(id: string, updateWalletDto: UpdateWalletDto):Promise<Wallet>  {
