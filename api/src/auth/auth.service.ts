@@ -12,8 +12,12 @@ export class AuthService {
   async validateUser(email: string, pass: string): Promise<any> {
     const user = await this.usersService.findOneByEmail(email);
     if (user && user.password === pass) {
-      const { password, ...result } = user;
-      return result;
+      return {
+        id: user._id,
+        admin: user.userType === 'Admin',
+        name: user.name,
+        email: user.email,
+      };
     }
     return null;
   }
