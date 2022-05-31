@@ -1,0 +1,49 @@
+import React, { useState } from "react";
+import { Button, Form } from "react-bootstrap";
+import { center } from "../styles/center.module.css";
+import { useForm } from "react-hook-form";
+import { useRouter } from "next/router";
+
+export default function Login() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
+  const router = useRouter();
+
+  const onSubmit = (data) => {
+    console.log(data);
+    router.push("/");
+  };
+
+  return (
+    <div className={center}>
+      <Form onSubmit={handleSubmit(onSubmit)}>
+        <Form.Group className="mb-3" controlId="formBasicEmail">
+          <Form.Label>Email address</Form.Label>
+          <Form.Control
+            type="email"
+            placeholder="Enter email"
+            {...register("email")}
+          />
+        </Form.Group>
+
+        <Form.Group className="mb-3" controlId="formBasicPassword">
+          <Form.Label>Password</Form.Label>
+          <Form.Control
+            type="password"
+            placeholder="Password"
+            {...register("password", { required: true })}
+          />
+          <p style={{ color: "red" }}>
+            {errors.password?.type === "required" && "Password Required"}
+          </p>
+        </Form.Group>
+        <Button variant="primary" type="submit">
+          Login
+        </Button>
+      </Form>
+    </div>
+  );
+}
