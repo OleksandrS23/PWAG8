@@ -6,15 +6,25 @@ import { FilterRoteDto } from './dto/filters-rote.dto';
 export declare class RotesController {
     private readonly rotesService;
     constructor(rotesService: RotesService);
-    create(createRoteDto: CreateRoteDto): Promise<import("./schema/rote.schema").Rote>;
-    findAll({ page, perPage }: PaginationParamsDto, filterRote: FilterRoteDto): Promise<(import("./schema/rote.schema").Rote & {
+    create(createRoteDto: CreateRoteDto, { user }: {
+        user: any;
+    }): Promise<import("./schema/rote.schema").Rote>;
+    findAll({ page, perPage }: PaginationParamsDto, filterRote: FilterRoteDto, { user }: {
+        user: any;
+    }): Promise<Omit<Omit<import("./schema/rote.schema").Rote & {
         _id: any;
-    })[]>;
-    findOne(id: string): Promise<import("./schema/rote.schema").Rote & {
+    }, never>, never>[]>;
+    findOne(id: string, { user }: {
+        user: any;
+    }): Promise<Omit<Omit<import("./schema/rote.schema").Rote & {
         _id: any;
-    }>;
-    update(id: string, updateRoteDto: UpdateRoteDto): Promise<import("./schema/rote.schema").Rote>;
-    remove(id: string): Promise<import("./schema/rote.schema").Rote & {
+    }, never>, never>[]>;
+    update(id: string, updateRoteDto: UpdateRoteDto, { user }: {
+        user: any;
+    }): Promise<import("./schema/rote.schema").Rote>;
+    remove(id: string, { user }: {
+        user: any;
+    }): Promise<import("./schema/rote.schema").Rote & {
         _id: any;
     }>;
 }

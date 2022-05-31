@@ -5,19 +5,17 @@ import { Location } from 'src/utils/location.schema';
 
 @Schema({ timestamps: true })
 export class Position extends Document {
-
   @Prop()
-  location: Location;
+  location: Array<Location>;
 
   @Prop()
   timestamp: Date;
 
   @Prop({
     type: mongoose.Schema.Types.ObjectId,
-    ref: Rote.name
+    ref: Rote.name,
   })
-  tipo: Rote;
-
+  rote: Rote;
 }
 
 export const PositionSchema = SchemaFactory.createForClass(Position);
