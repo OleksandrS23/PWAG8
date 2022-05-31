@@ -73,7 +73,7 @@ let RotesService = class RotesService {
             .clone()
             .skip((page - 1) * perPage)
             .limit(perPage);
-        return { results };
+        return results;
     }
     async findOne(id) {
         const rote = this.roteModel.findById(id);

@@ -6,11 +6,9 @@ export declare class AreaService {
     private areaModel;
     constructor(areaModel: Model<Area>);
     create(createAreaDto: CreateAreaDto): Promise<Area>;
-    findAll(page: number, perPage: number): Promise<{
-        results: (Area & {
-            _id: any;
-        })[];
-    }>;
+    findAll(page: number, perPage: number): Promise<(Area & {
+        _id: any;
+    })[]>;
     findOne(id: string): Promise<Area & {
         _id: any;
     }>;

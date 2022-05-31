@@ -16,9 +16,6 @@ export class Vehicle extends Document {
   tipo: VehicleType;
 
   @Prop()
-  taxa: number;
-
-  @Prop()
   reservada: boolean;
 
   @Prop()

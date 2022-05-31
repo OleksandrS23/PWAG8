@@ -5,7 +5,6 @@ import { VehicleType } from 'src/vehicleType/schema/vehicleType.schema';
 export declare class Vehicle extends Document {
     nQuadro: string;
     tipo: VehicleType;
-    taxa: number;
     reservada: boolean;
     estado: string;
     tempoReservada: number;

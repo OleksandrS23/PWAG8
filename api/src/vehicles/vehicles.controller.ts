@@ -66,6 +66,7 @@ export class VehiclesController {
   ) {
     if (!user.admin) throw new MethodNotAllowedException();
     else {
+      updateVehicleDto.utilizadorReserva = user.id;
       const result = await this.vehicleService.update(id, updateVehicleDto);
       if (result) return result;
       else throw new NotFoundException();

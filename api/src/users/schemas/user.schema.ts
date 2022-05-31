@@ -10,7 +10,7 @@ export class User extends Document {
   @Prop()
   date: Date;
 
-  @Prop()
+  @Prop({ unique: true })
   email: string;
 
   @Prop()

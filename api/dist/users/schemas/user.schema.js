@@ -24,7 +24,7 @@ __decorate([
     __metadata("design:type", Date)
 ], User.prototype, "date", void 0);
 __decorate([
-    (0, mongoose_1.Prop)(),
+    (0, mongoose_1.Prop)({ unique: true }),
     __metadata("design:type", String)
 ], User.prototype, "email", void 0);
 __decorate([

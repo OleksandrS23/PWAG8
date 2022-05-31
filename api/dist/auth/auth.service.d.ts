@@ -7,9 +7,11 @@ export declare class AuthService {
     validateUser(email: string, pass: string): Promise<any>;
     login(user: any): Promise<{
         access_token: string;
+        user: any;
         error?: undefined;
     } | {
         error: boolean;
         access_token?: undefined;
+        user?: undefined;
     }>;
 }

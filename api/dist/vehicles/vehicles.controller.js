@@ -45,6 +45,7 @@ let VehiclesController = class VehiclesController {
         if (!user.admin)
             throw new common_1.MethodNotAllowedException();
         else {
+            updateVehicleDto.utilizadorReserva = user.id;
             const result = await this.vehicleService.update(id, updateVehicleDto);
             if (result)
                 return result;
