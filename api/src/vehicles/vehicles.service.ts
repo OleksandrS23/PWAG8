@@ -46,7 +46,7 @@ export class VehiclesService {
       .clone()
       .skip((page - 1) * perPage)
       .limit(perPage)
-      .populate('tipo');
+      .populate("tipo utilizadorReserva");
 
     return {
       results,
@@ -55,7 +55,7 @@ export class VehiclesService {
   }
 
   async findOne(id: string): Promise<Vehicle> {
-    return this.vehicleModel.findById(id).populate('tipo');
+    return this.vehicleModel.findById(id).populate("tipo utilizadorReserva");
   }
 
   async update(

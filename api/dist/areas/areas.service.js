@@ -31,7 +31,7 @@ let AreaService = class AreaService {
             .clone()
             .skip((page - 1) * perPage)
             .limit(perPage);
-        return { results };
+        return results;
     }
     async findOne(id) {
         const area = this.areaModel.findById(id);

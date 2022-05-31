@@ -17,10 +17,6 @@ const position_schema_1 = require("../../positions/schemas/position.schema");
 class UpdateVehiclesDto {
 }
 __decorate([
-    (0, class_validator_1.Min)(0),
-    __metadata("design:type", Number)
-], UpdateVehiclesDto.prototype, "taxa", void 0);
-__decorate([
     (0, class_validator_1.IsBoolean)(),
     __metadata("design:type", Boolean)
 ], UpdateVehiclesDto.prototype, "reservada", void 0);

@@ -5,9 +5,6 @@ import { Position } from 'src/positions/schemas/position.schema';
 import { VehicleType } from 'src/vehicleType/schema/vehicleType.schema';
 
 export class UpdateVehiclesDto {
-  @Min(0)
-  taxa: number;
-
   @IsBoolean()
   reservada: boolean;
 

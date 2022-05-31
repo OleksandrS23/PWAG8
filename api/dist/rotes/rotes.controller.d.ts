@@ -7,11 +7,9 @@ export declare class RotesController {
     private readonly rotesService;
     constructor(rotesService: RotesService);
     create(createRoteDto: CreateRoteDto): Promise<import("./schema/rote.schema").Rote>;
-    findAll({ page, perPage }: PaginationParamsDto, filterRote: FilterRoteDto): Promise<{
-        results: (import("./schema/rote.schema").Rote & {
-            _id: any;
-        })[];
-    }>;
+    findAll({ page, perPage }: PaginationParamsDto, filterRote: FilterRoteDto): Promise<(import("./schema/rote.schema").Rote & {
+        _id: any;
+    })[]>;
     findOne(id: string): Promise<import("./schema/rote.schema").Rote & {
         _id: any;
     }>;

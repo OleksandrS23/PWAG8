@@ -20,10 +20,6 @@ __decorate([
     __metadata("design:type", String)
 ], CreateVehiclesDto.prototype, "nQuadro", void 0);
 __decorate([
-    (0, class_validator_1.Min)(0),
-    __metadata("design:type", Number)
-], CreateVehiclesDto.prototype, "taxa", void 0);
-__decorate([
     (0, class_validator_1.IsNotEmpty)(),
     (0, class_transformer_1.Transform)(({ value }) => new mongoose_1.default.Types.ObjectId(value)),
     __metadata("design:type", mongoose_1.default.Types.ObjectId)

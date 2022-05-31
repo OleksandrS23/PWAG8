@@ -11,11 +11,9 @@ export declare class RotesService {
     private readonly vehicleService;
     constructor(roteModel: Model<RoteSch>, userService: UsersService, vehicleService: VehiclesService);
     create(createRotesDto: CreateRoteDto): Promise<Rote>;
-    findAll(page: number, perPage: number, filterRote: FilterRoteDto): Promise<{
-        results: (Rote & {
-            _id: any;
-        })[];
-    }>;
+    findAll(page: number, perPage: number, filterRote: FilterRoteDto): Promise<(Rote & {
+        _id: any;
+    })[]>;
     findOne(id: string): Promise<Rote & {
         _id: any;
     }>;

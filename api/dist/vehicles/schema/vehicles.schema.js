@@ -30,10 +30,6 @@ __decorate([
 ], Vehicle.prototype, "tipo", void 0);
 __decorate([
     (0, mongoose_1.Prop)(),
-    __metadata("design:type", Number)
-], Vehicle.prototype, "taxa", void 0);
-__decorate([
-    (0, mongoose_1.Prop)(),
     __metadata("design:type", Boolean)
 ], Vehicle.prototype, "reservada", void 0);
 __decorate([

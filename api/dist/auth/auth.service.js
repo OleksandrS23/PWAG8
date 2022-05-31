@@ -25,7 +25,7 @@ let AuthService = class AuthService {
                 id: user._id,
                 admin: user.userType === 'Admin',
                 name: user.name,
-                email: user.email,
+                email: user.email
             };
         }
         return null;
@@ -35,6 +35,7 @@ let AuthService = class AuthService {
         if (payload)
             return {
                 access_token: this.jwtService.sign(payload),
+                user: payload
             };
         else
             return {

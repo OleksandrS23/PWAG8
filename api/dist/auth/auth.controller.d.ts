@@ -5,10 +5,12 @@ export declare class AuthController {
     constructor(authService: AuthService);
     login(userLoginDto: UserLoginDto): Promise<{
         access_token: string;
+        user: any;
         error?: undefined;
     } | {
         error: boolean;
         access_token?: undefined;
+        user?: undefined;
     }>;
     getProfile(req: any): any;
 }

@@ -38,7 +38,7 @@ export class AreaService {
       .clone()
       .skip((page - 1) * perPage)
       .limit(perPage);
-    return { results };
+    return results;
   }
 
   //Return one Rote
