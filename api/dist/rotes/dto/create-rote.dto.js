@@ -14,6 +14,12 @@ const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 const mongoose_1 = require("mongoose");
 class CreateRoteDto {
+    constructor() {
+        this.cost = 0;
+        this.distance = 0;
+        this.duration = 0;
+        this.finish_flag = false;
+    }
 }
 __decorate([
     (0, class_validator_1.IsOptional)(),
@@ -28,17 +34,14 @@ __decorate([
     __metadata("design:type", Number)
 ], CreateRoteDto.prototype, "day", void 0);
 __decorate([
-    (0, class_validator_1.IsPositive)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Number)
 ], CreateRoteDto.prototype, "cost", void 0);
 __decorate([
-    (0, class_validator_1.IsPositive)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Number)
 ], CreateRoteDto.prototype, "distance", void 0);
 __decorate([
-    (0, class_validator_1.IsPositive)(),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Number)
 ], CreateRoteDto.prototype, "duration", void 0);
@@ -47,11 +50,6 @@ __decorate([
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", Boolean)
 ], CreateRoteDto.prototype, "finish_flag", void 0);
-__decorate([
-    (0, class_validator_1.IsNotEmpty)(),
-    (0, class_transformer_1.Transform)(({ value }) => new mongoose_1.default.Types.ObjectId(value)),
-    __metadata("design:type", mongoose_1.default.Types.ObjectId)
-], CreateRoteDto.prototype, "user", void 0);
 __decorate([
     (0, class_validator_1.IsNotEmpty)(),
     (0, class_transformer_1.Transform)(({ value }) => new mongoose_1.default.Types.ObjectId(value)),

@@ -1,5 +1,12 @@
 import { Transform } from 'class-transformer';
-import { IsPositive, IsBoolean, IsNotEmpty, IsOptional } from 'class-validator';
+import {
+  IsPositive,
+  IsBoolean,
+  IsNotEmpty,
+  IsOptional,
+  IsMimeType,
+  IsNumber,
+} from 'class-validator';
 import mongoose from 'mongoose';
 
 export class CreateRoteDto {
@@ -12,25 +19,18 @@ export class CreateRoteDto {
   @IsOptional()
   day: number;
 
-  @IsPositive()
   @IsOptional()
-  cost: number;
+  cost: number = 0;
 
-  @IsPositive()
   @IsOptional()
-  distance: number;
+  distance: number = 0;
 
-  @IsPositive()
   @IsOptional()
-  duration: number;
+  duration: number = 0;
 
   @IsBoolean()
   @IsNotEmpty()
-  finish_flag: boolean;
-
-  @IsNotEmpty()
-  @Transform(({ value }) => new mongoose.Types.ObjectId(value))
-  user: mongoose.Types.ObjectId;
+  finish_flag: boolean = false;
 
   @IsNotEmpty()
   @Transform(({ value }) => new mongoose.Types.ObjectId(value))

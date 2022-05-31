@@ -62,10 +62,10 @@ __decorate([
 __decorate([
     (0, mongoose_1.Prop)({
         type: mongoose_2.default.Schema.Types.ObjectId,
-        ref: vehicles_schema_1.Vehicle.name
+        ref: vehicles_schema_1.Vehicle.name,
     }),
     __metadata("design:type", vehicles_schema_1.Vehicle)
-], Rote.prototype, "tipo", void 0);
+], Rote.prototype, "vehicle", void 0);
 Rote = __decorate([
     (0, mongoose_1.Schema)({ timestamps: true })
 ], Rote);

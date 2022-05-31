@@ -7,6 +7,7 @@ import {
   Param,
   Delete,
   Query,
+  Request,
   UseGuards,
 } from '@nestjs/common';
 import { PositionsService } from './positions.service';
@@ -20,14 +21,14 @@ export class PositionsController {
 
   @UseGuards(JwtAuthGuard)
   @Post()
-  create(@Body() createPositionDto: CreatePositionDto) {
-    return this.positionsService.create(createPositionDto);
+  create(@Body() createPositionDto: CreatePositionDto, @Request() { user }) {
+    return this.positionsService.create(createPositionDto, user);
   }
 
   @UseGuards(JwtAuthGuard)
   @Get()
-  findAll(@Query('rote') rote: string) {
-    return this.positionsService.findAllPositionsFromOneRote(rote);
+  findAll(@Query('rote') rote: string, @Request() { user }) {
+    return this.positionsService.findAllPositionsFromOneRote(rote, user);
   }
 
   /*
@@ -44,10 +45,4 @@ export class PositionsController {
     return this.positionsService.update(+id, updatePositionDto);
   }
   */
-
-  @UseGuards(JwtAuthGuard)
-  @Delete()
-  remove(@Query('rote') rote: string) {
-    return this.positionsService.removePositionsFromOneRote(rote);
-  }
 }

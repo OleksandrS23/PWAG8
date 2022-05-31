@@ -14,15 +14,15 @@ import {
 
 export class UpdateRoteDto extends PartialType(CreateRoteDto) {
   @IsPositive()
-  @IsOptional()
+  @IsNotEmpty()
   cost: number;
 
   @IsPositive()
-  @IsOptional()
+  @IsNotEmpty()
   distance: number;
 
   @IsPositive()
-  @IsOptional()
+  @IsNotEmpty()
   duration: number;
 
   @IsBoolean()

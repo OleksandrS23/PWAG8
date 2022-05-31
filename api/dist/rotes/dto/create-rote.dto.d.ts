@@ -7,6 +7,5 @@ export declare class CreateRoteDto {
     distance: number;
     duration: number;
     finish_flag: boolean;
-    user: mongoose.Types.ObjectId;
     vehicle: mongoose.Types.ObjectId;
 }

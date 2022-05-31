@@ -17,17 +17,17 @@ class UpdateRoteDto extends (0, mapped_types_1.PartialType)(create_rote_dto_1.Cr
 }
 __decorate([
     (0, class_validator_1.IsPositive)(),
-    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", Number)
 ], UpdateRoteDto.prototype, "cost", void 0);
 __decorate([
     (0, class_validator_1.IsPositive)(),
-    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", Number)
 ], UpdateRoteDto.prototype, "distance", void 0);
 __decorate([
     (0, class_validator_1.IsPositive)(),
-    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", Number)
 ], UpdateRoteDto.prototype, "duration", void 0);
 __decorate([
