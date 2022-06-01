@@ -5,6 +5,7 @@ export declare class AuthService {
     private jwtService;
     constructor(usersService: UsersService, jwtService: JwtService);
     validateUser(email: string, pass: string): Promise<any>;
+    getInfo(id: string): Promise<any>;
     login(user: any): Promise<{
         access_token: string;
         user: any;

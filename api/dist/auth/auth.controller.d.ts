@@ -12,5 +12,5 @@ export declare class AuthController {
         access_token?: undefined;
         user?: undefined;
     }>;
-    getProfile(req: any): any;
+    getProfile(req: any): Promise<any>;
 }
