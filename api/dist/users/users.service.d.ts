@@ -14,6 +14,7 @@ export declare class UsersService {
     }>;
     findOneByEmail(email: string): Promise<User | undefined>;
     update(id: string, updateUserDto: UpdateUserDto): Promise<User>;
+    updateOne(filter: Object, updateUserDto: any): Promise<void>;
     remove(id: string): Promise<User & {
         _id: any;
     }>;

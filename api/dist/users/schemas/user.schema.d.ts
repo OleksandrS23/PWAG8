@@ -12,10 +12,11 @@ export declare enum userType {
     User = "User"
 }
 export declare class User extends Document {
-    date: Date;
     email: string;
+    date: Date;
     name: string;
     password: string;
     userType: userType;
+    myHash?: string;
 }
 export declare const UserSchema: import("mongoose").Schema<User, import("mongoose").Model<User, any, any, any>, {}, {}>;

@@ -27,6 +27,10 @@ let AuthController = class AuthController {
     getProfile(req) {
         return this.authService.getInfo(req.user.id);
     }
+    async logout(req) {
+        var _a;
+        return this.authService.logout((_a = req.body) === null || _a === void 0 ? void 0 : _a.email, req.headers.authorization.replace('Bearer', ''));
+    }
 };
 __decorate([
     (0, common_1.Post)('auth/login'),
@@ -43,6 +47,14 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", void 0)
 ], AuthController.prototype, "getProfile", null);
+__decorate([
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.Post)('auth/logout'),
+    __param(0, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], AuthController.prototype, "logout", null);
 AuthController = __decorate([
     (0, common_1.Controller)(),
     __metadata("design:paramtypes", [auth_service_1.AuthService])

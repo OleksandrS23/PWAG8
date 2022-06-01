@@ -22,6 +22,10 @@ __decorate([
     __metadata("design:type", String)
 ], CreateUserDto.prototype, "name", void 0);
 __decorate([
+    (0, class_validator_1.Length)(0, 150),
+    __metadata("design:type", String)
+], CreateUserDto.prototype, "date", void 0);
+__decorate([
     (0, class_validator_1.Length)(6, 150),
     __metadata("design:type", String)
 ], CreateUserDto.prototype, "password", void 0);
