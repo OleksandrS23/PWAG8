@@ -6,11 +6,11 @@ export enum userType {
 }
 @Schema({ timestamps: true })
 export class User extends Document {
-  @Prop()
-  date: Date;
-
   @Prop({ unique: true })
   email: string;
+
+  @Prop()
+  date: Date;
 
   @Prop()
   name: string;

@@ -7,6 +7,9 @@ export class CreateUserDto {
   @Length(4, 150)
   name: string;
 
+  @Length(0, 150)
+  date: string;
+
   @Length(6, 150)
   password: string;
 
