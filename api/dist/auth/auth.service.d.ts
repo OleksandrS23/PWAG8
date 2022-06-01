@@ -8,11 +8,16 @@ export declare class AuthService {
     getInfo(id: string): Promise<any>;
     login(user: any): Promise<{
         access_token: string;
+        refresh_token: string;
         user: any;
         error?: undefined;
     } | {
         error: boolean;
         access_token?: undefined;
+        refresh_token?: undefined;
         user?: undefined;
+    }>;
+    logout(email: string, token: string): Promise<void | {
+        error: boolean;
     }>;
 }

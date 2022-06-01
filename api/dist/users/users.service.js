@@ -22,7 +22,9 @@ let UsersService = class UsersService {
         this.userModel = userModel;
     }
     async create(createUserDto) {
-        const createdUser = new this.userModel(Object.assign(Object.assign({}, createUserDto), { date: new Date(), userType: user_schema_1.userType.Admin }));
+        console.log('AS');
+        console.log(createUserDto);
+        const createdUser = new this.userModel(Object.assign(Object.assign({}, createUserDto), { date: new Date(createUserDto.date), userType: user_schema_1.userType.Admin }));
         return createdUser.save();
     }
     async findAll() {
@@ -36,6 +38,9 @@ let UsersService = class UsersService {
     }
     async update(id, updateUserDto) {
         return this.userModel.findByIdAndUpdate(id, updateUserDto);
+    }
+    async updateOne(filter, updateUserDto) {
+        await this.userModel.updateOne(filter, updateUserDto);
     }
     async remove(id) {
         return this.userModel.findByIdAndDelete(id);

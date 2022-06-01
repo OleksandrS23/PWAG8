@@ -40,26 +40,15 @@ export class AuthService {
     const payload = await this.validateUser(user.email, user.password);
     if (payload) {
       const [access_token, refresh_token] = await Promise.all([
-        await this.jwtService.signAsync(
-          {
-            payload,
-          },
-          {
-            expiresIn: 60 * 15,
-          },
-        ),
-        await this.jwtService.signAsync(
-          {
-            payload,
-          },
-          {
-            expiresIn: 60 * 60 * 24 * 7,
-          },
-        ),
+        await this.jwtService.signAsync(payload, {
+          expiresIn: 60 * 15,
+        }),
+        await this.jwtService.signAsync(payload, {
+          expiresIn: 60 * 60 * 24 * 7,
+        }),
       ]);
 
       const myHash = await hash(refresh_token, 10);
-      console.log(myHash);
 
       await this.usersService.updateOne(
         { _id: payload.id },
@@ -79,7 +68,6 @@ export class AuthService {
 
   async logout(email: string, token: string) {
     try {
-      console.log(email, token);
       return this.usersService.updateOne(
         { email: email },
         { $set: { myHash: null } },
