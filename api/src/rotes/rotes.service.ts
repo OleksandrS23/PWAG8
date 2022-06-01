@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
 
@@ -10,6 +14,7 @@ import { UsersService } from './../users/users.service';
 import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 import { VehiclesService } from 'src/vehicles/vehicles.service';
 import { FilterRoteDto } from './dto/filters-rote.dto';
+import { PositionsService } from 'src/positions/positions.service';
 
 @Injectable()
 export class RotesService {
@@ -20,80 +25,81 @@ export class RotesService {
     private readonly vehicleService: VehiclesService,
   ) {}
 
-  async create(createRotesDto: CreateRoteDto): Promise<Rote> {
+  async create(createRotesDto: CreateRoteDto, user: any): Promise<Rote> {
     const parseObject = new ParseObjectIdPipe();
+    let errorList = new Array<String>();
 
     //Business Rules
+    //Validate fields
+    if (createRotesDto.cost && createRotesDto.cost < 0) {
+      errorList.push('Cost must be higher than zero.');
+    }
+
+    if (createRotesDto.distance && createRotesDto.distance < 0) {
+      errorList.push('Distance must be higher than zero.');
+    }
+
+    if (createRotesDto.duration && createRotesDto.duration < 0) {
+      errorList.push('Duration must be higher than zero.');
+    }
+
     //1º - Validate if the vehicle exists
     const vehicle = await this.vehicleService.findOne(
       parseObject.transform(createRotesDto.vehicle),
     );
+
     if (!vehicle) {
-      throw new NotFoundException({
-        message: "Vehicle doesn't exists, enter a valid vehicle.",
-      });
+      errorList.push("Vehicle doesn't exists, enter a valid vehicle.");
     }
 
     //2º - Validate if the user exists
-    const user = await this.userService.findOne(
-      parseObject.transform(createRotesDto.user),
-    );
+    const u = await this.userService.findOne(parseObject.transform(user.id));
 
-    if (!user) {
-      throw new NotFoundException({
-        message: "User doesn't exists, enter a valid user.",
+    if (!u) {
+      errorList.push("User doesn't exists, enter a valid user.");
+    }
+
+    if (errorList.length > 0) {
+      throw new BadRequestException({
+        message: errorList,
       });
     }
-
-    /*
-    var initRote = new Rote();
-    //convert date
-    //var initialDate = new Date(createRotesDto.initialDateRote);
-    const initDate = new Date();
-    initRote.initialDateRote = initDate;
-    initRote.year = +initDate.getFullYear().toString();
-    initRote.month = +initDate.getMonth().toString() + 1;
-    initRote.day = +initDate.getDate().toString();
-
-    //if finish flag is equals to true, then close the rote
-    if (createRotesDto.finish_flag) {
-      initRote.finalDateRote = initRote.initialDateRote;
-    }
-
-    initRote.cost = createRotesDto.cost;
-    initRote.distance = createRotesDto.distance;
-    initRote.duration = createRotesDto.duration;
-    initRote.finish_flag = createRotesDto.finish_flag;
-
-    initRote.user = createRotesDto.user.toString();
-    initRote.vehicle = createRotesDto.vehicle.toString();
-    */
 
     const initDate = new Date();
     const rote = {
       year: +initDate.getFullYear(),
       month: +initDate.getMonth() + 1,
       day: +initDate.getDate(),
+      initialDateRote: initDate,
+      finalDateRote: null,
       cost: createRotesDto.cost,
       distance: createRotesDto.distance,
       duration: createRotesDto.duration,
       finish_flag: createRotesDto.finish_flag,
-      user: createRotesDto.user.toString(),
-      vehicle: createRotesDto.vehicle.toString(),
+      user: user.id.toString(),
+      vehicle: vehicle,
     };
 
     const createRote = new this.roteModel(rote);
-    return createRote.save();
+    return await createRote.save();
   }
 
   //Return all the Rotes in the DB
   //Later will add filters to the service
-  async findAll(page: number, perPage: number, filterRote: FilterRoteDto) {
+  async findAll(
+    page: number,
+    perPage: number,
+    filterRote: FilterRoteDto,
+    user: any,
+  ) {
     var filter = {};
 
-    if (filterRote.user) {
-      console.log('Entrei no user id');
-      Object.assign(filter, { user: filterRote.user });
+    if (user.admin) {
+      if (filterRote.user) {
+        Object.assign(filter, { user: filterRote.user });
+      }
+    } else {
+      Object.assign(filter, { user: user.id });
     }
 
     if (filterRote.vehicle) {
@@ -108,38 +114,109 @@ export class RotesService {
     const query = this.roteModel.find(filter);
     const results = await query
       .clone()
+      .populate({
+        path: 'user',
+        select: '_id name userType',
+      })
+      .populate({
+        path: 'vehicle',
+        populate: { path: 'tipo' },
+      })
       .skip((page - 1) * perPage)
       .limit(perPage);
     return results;
   }
 
   //Return one Rote
-  async findOne(id: string) {
+  async findOne(id: string, user: any) {
+    var filter = {};
+
+    if (!user.admin) {
+      Object.assign(filter, { user: user.id });
+    }
+
+    Object.assign(filter, { _id: id });
+
     //Business Rule
     //1º Check if exist the Rote
-    const rote = this.roteModel.findById(id);
-    if (!rote) {
-      return null;
+    const rote = await this.roteModel
+      .find(filter)
+      .populate({ path: 'user', select: '_id name userType' })
+      .populate({ path: 'vehicle', populate: { path: 'tipo' } });
+
+    if (rote === undefined || rote.length == 0) {
+      throw new NotFoundException({
+        message: "The Rote doesn't exists, please enter a valid Rote",
+      });
     }
 
     return rote;
   }
 
   //Update the Rote
-  async update(id: string, updateRoteDto: UpdateRoteDto): Promise<Rote> {
+  async update(
+    id: string,
+    updateRoteDto: UpdateRoteDto,
+    user: any,
+  ): Promise<Rote> {
+    let errorList = new Array<String>();
     //Business Rule
-    //Finish_flag field only be update to false
+
     if (updateRoteDto.finish_flag) {
-      return null;
+      errorList.push('The flag finish only be updated to false.');
     }
 
-    return this.roteModel.findByIdAndUpdate({ _id: id }, updateRoteDto, {
-      new: true,
-    });
+    //Valid if the Rote Exists
+    var filter = {};
+
+    if (!user.admin) {
+      Object.assign(filter, { user: user.id });
+    }
+
+    Object.assign(filter, { _id: id });
+
+    const rote = await this.roteModel.find(filter);
+
+    if (rote === undefined || rote.length == 0) {
+      errorList.push("The Rote doesn't exists, please enter a valid Rote.");
+    }
+
+    if (errorList.length > 0) {
+      throw new BadRequestException({
+        message: errorList,
+      });
+    }
+
+    return this.roteModel
+      .findByIdAndUpdate({ _id: id }, updateRoteDto, {
+        new: true,
+      })
+      .populate({ path: 'user', select: '_id name userType' })
+      .populate({ path: 'vehicle', populate: { path: 'tipo' } });
   }
 
   //Delete the Rote
-  async remove(id: string) {
-    return this.roteModel.findByIdAndDelete({ _id: id });
+  async remove(id: string, user: any) {
+    //Valid if the Rote Exists
+    var filter = {};
+
+    if (!user.admin) {
+      Object.assign(filter, { user: user.id });
+    }
+
+    Object.assign(filter, { _id: id });
+
+    const rote = await this.roteModel.find(filter);
+
+    if (rote === undefined || rote.length == 0) {
+      throw new BadRequestException({
+        message: "The Rote doesn't exists, please enter a valid Rote.",
+      });
+    }
+
+    return this.roteModel
+      .findOneAndDelete(filter)
+      .populate({ path: 'user', select: '_id name userType' })
+      .populate({ path: 'vehicle', populate: { path: 'tipo' } });
   }
 }

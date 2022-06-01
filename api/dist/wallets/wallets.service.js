@@ -35,7 +35,7 @@ let WalletsService = class WalletsService {
         return this.walletModel.findById(id).populate("user");
     }
     async findOneByUser(id) {
-        return this.walletModel.findOne({ user: id });
+        return this.walletModel.find({ user: id });
     }
     async update(id, updateWalletDto) {
         return this.walletModel.findByIdAndUpdate(id, updateWalletDto);

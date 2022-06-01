@@ -13,12 +13,11 @@ exports.PositionSchema = exports.Position = void 0;
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
 const rote_schema_1 = require("../../rotes/schema/rote.schema");
-const location_schema_1 = require("../../utils/location.schema");
 let Position = class Position extends mongoose_2.Document {
 };
 __decorate([
     (0, mongoose_1.Prop)(),
-    __metadata("design:type", location_schema_1.Location)
+    __metadata("design:type", Array)
 ], Position.prototype, "location", void 0);
 __decorate([
     (0, mongoose_1.Prop)(),
@@ -27,10 +26,10 @@ __decorate([
 __decorate([
     (0, mongoose_1.Prop)({
         type: mongoose_2.default.Schema.Types.ObjectId,
-        ref: rote_schema_1.Rote.name
+        ref: rote_schema_1.Rote.name,
     }),
     __metadata("design:type", rote_schema_1.Rote)
-], Position.prototype, "tipo", void 0);
+], Position.prototype, "rote", void 0);
 Position = __decorate([
     (0, mongoose_1.Schema)({ timestamps: true })
 ], Position);

@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreatePositionDto } from './dto/create-position.dto';
 import { UpdatePositionDto } from './dto/update-position.dto';
 import { InjectModel } from '@nestjs/mongoose';
@@ -16,35 +16,57 @@ export class PositionsService {
   ) {}
 
   //Create Position
-  async create(createPositionDto: CreatePositionDto) {
+  async create(createPositionDto: CreatePositionDto, user: any) {
     //Parse Object Id
     const parseObject = new ParseObjectIdPipe();
     //Business Rule
     //Check if the rote exists
-    const rote = this.roteService.findOne(
+    await this.roteService.findOne(
       parseObject.transform(createPositionDto.rote),
+      user,
     );
 
-    if (rote) {
-      return null;
-    }
-
     const createPosition = new this.positionModel(createPositionDto);
-    return createPosition.save();
+    return (await createPosition.save()).populate({
+      path: 'rote',
+      populate: [
+        {
+          path: 'vehicle',
+          populate: { path: 'tipo' },
+        },
+        {
+          path: 'user',
+          select: '_id name userType',
+        },
+      ],
+    });
   }
 
-  async findAllPositionsFromOneRote(rote: string) {
+  async findAllPositionsFromOneRote(rote: string, user: any) {
     //Parse Object Id
     const parseObject = new ParseObjectIdPipe();
     //Business Rule
     //Check if the rote exists
-    const r = this.roteService.findOne(parseObject.transform(rote));
+    const r = await this.roteService.findOne(parseObject.transform(rote), user);
+    const p = await this.positionModel
+      .find(
+        {
+          rote: parseObject.transform(rote),
+        },
+        '_id location',
+      )
+      .exec();
 
-    if (r) {
-      return null;
-    }
-
-    return await this.positionModel.find({ rote: rote });
+    return {
+      rote: r[0],
+      locations: p.map(function (obj) {
+        return obj.location.map(function (cord) {
+          return cord.coordinates.map(function (xAndY) {
+            return xAndY;
+          });
+        });
+      }),
+    };
   }
 
   /*
@@ -62,11 +84,8 @@ export class PositionsService {
     const parseObject = new ParseObjectIdPipe();
     //Business Rule
     //Check if the rote exists
-    const r = this.roteService.findOne(parseObject.transform(rote));
-
-    if (r) {
-      return null;
-    }
-    return await this.positionModel.deleteMany({ rote: rote });
+    return await this.positionModel.deleteMany({
+      rote: parseObject.transform(rote),
+    });
   }
 }

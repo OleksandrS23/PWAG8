@@ -10,15 +10,15 @@ export declare class RotesService {
     private readonly userService;
     private readonly vehicleService;
     constructor(roteModel: Model<RoteSch>, userService: UsersService, vehicleService: VehiclesService);
-    create(createRotesDto: CreateRoteDto): Promise<Rote>;
-    findAll(page: number, perPage: number, filterRote: FilterRoteDto): Promise<(Rote & {
+    create(createRotesDto: CreateRoteDto, user: any): Promise<Rote>;
+    findAll(page: number, perPage: number, filterRote: FilterRoteDto, user: any): Promise<Omit<Omit<Rote & {
         _id: any;
-    })[]>;
-    findOne(id: string): Promise<Rote & {
+    }, never>, never>[]>;
+    findOne(id: string, user: any): Promise<Omit<Omit<Rote & {
         _id: any;
-    }>;
-    update(id: string, updateRoteDto: UpdateRoteDto): Promise<Rote>;
-    remove(id: string): Promise<Rote & {
+    }, never>, never>[]>;
+    update(id: string, updateRoteDto: UpdateRoteDto, user: any): Promise<Rote>;
+    remove(id: string, user: any): Promise<Rote & {
         _id: any;
     }>;
 }

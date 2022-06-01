@@ -26,14 +26,16 @@ let WalletsController = class WalletsController {
     create(createWalletDto) {
         return this.walletsService.create(createWalletDto);
     }
-    findAll() {
-        return this.walletsService.findAll();
-    }
-    async findOne(id) {
-        const wallet = await this.walletsService.findOne(id);
-        if (!wallet)
-            throw new common_1.NotFoundException();
-        return wallet;
+    async findAll(req) {
+        if (req.user.admin) {
+            return this.walletsService.findAll();
+        }
+        else {
+            const wallet = await this.walletsService.findOneByUser(req.user.id);
+            if (!wallet)
+                throw new common_1.NotFoundException();
+            return wallet;
+        }
     }
     async findOneByUser(id) {
         const wallet = await this.walletsService.findOneByUser(id);
@@ -41,11 +43,21 @@ let WalletsController = class WalletsController {
             throw new common_1.NotFoundException();
         return wallet;
     }
+    async findOne(id) {
+        const wallet = await this.walletsService.findOne(id);
+        if (!wallet)
+            throw new common_1.NotFoundException();
+        return wallet;
+    }
     update(id, updateWalletDto) {
         return this.walletsService.update(id, updateWalletDto);
     }
-    remove(id) {
-        return this.walletsService.remove(id);
+    remove(id, { user }) {
+        if (!user.admin)
+            throw new common_1.MethodNotAllowedException();
+        else {
+            return this.walletsService.remove(id);
+        }
     }
 };
 __decorate([
@@ -59,10 +71,19 @@ __decorate([
 __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Get)(),
+    __param(0, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
-    __metadata("design:returntype", void 0)
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
 ], WalletsController.prototype, "findAll", null);
+__decorate([
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.Get)('user/:id'),
+    __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], WalletsController.prototype, "findOneByUser", null);
 __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Get)(':id'),
@@ -71,14 +92,6 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", Promise)
 ], WalletsController.prototype, "findOne", null);
-__decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
-    (0, common_1.Get)(),
-    __param(0, (0, common_1.Query)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
-    __metadata("design:returntype", Promise)
-], WalletsController.prototype, "findOneByUser", null);
 __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Patch)(':id'),
@@ -92,8 +105,9 @@ __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Delete)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", void 0)
 ], WalletsController.prototype, "remove", null);
 WalletsController = __decorate([

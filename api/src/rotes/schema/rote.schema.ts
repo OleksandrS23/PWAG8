@@ -38,12 +38,12 @@ export class Rote extends Document {
     ref: User.name,
   })
   user: User;
-  
+
   @Prop({
     type: mongoose.Schema.Types.ObjectId,
-    ref: Vehicle.name
+    ref: Vehicle.name,
   })
-  tipo: Vehicle;
+  vehicle: Vehicle;
 }
 
 export const RoteSchema = SchemaFactory.createForClass(Rote);

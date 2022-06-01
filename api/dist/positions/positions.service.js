@@ -24,30 +24,48 @@ let PositionsService = class PositionsService {
         this.positionModel = positionModel;
         this.roteService = roteService;
     }
-    async create(createPositionDto) {
+    async create(createPositionDto, user) {
         const parseObject = new parse_object_id_pipe_1.ParseObjectIdPipe();
-        const rote = this.roteService.findOne(parseObject.transform(createPositionDto.rote));
-        if (rote) {
-            return null;
-        }
+        await this.roteService.findOne(parseObject.transform(createPositionDto.rote), user);
         const createPosition = new this.positionModel(createPositionDto);
-        return createPosition.save();
+        return (await createPosition.save()).populate({
+            path: 'rote',
+            populate: [
+                {
+                    path: 'vehicle',
+                    populate: { path: 'tipo' },
+                },
+                {
+                    path: 'user',
+                    select: '_id name userType',
+                },
+            ],
+        });
     }
-    async findAllPositionsFromOneRote(rote) {
+    async findAllPositionsFromOneRote(rote, user) {
         const parseObject = new parse_object_id_pipe_1.ParseObjectIdPipe();
-        const r = this.roteService.findOne(parseObject.transform(rote));
-        if (r) {
-            return null;
-        }
-        return await this.positionModel.find({ rote: rote });
+        const r = await this.roteService.findOne(parseObject.transform(rote), user);
+        const p = await this.positionModel
+            .find({
+            rote: parseObject.transform(rote),
+        }, '_id location')
+            .exec();
+        return {
+            rote: r[0],
+            locations: p.map(function (obj) {
+                return obj.location.map(function (cord) {
+                    return cord.coordinates.map(function (xAndY) {
+                        return xAndY;
+                    });
+                });
+            }),
+        };
     }
     async removePositionsFromOneRote(rote) {
         const parseObject = new parse_object_id_pipe_1.ParseObjectIdPipe();
-        const r = this.roteService.findOne(parseObject.transform(rote));
-        if (r) {
-            return null;
-        }
-        return await this.positionModel.deleteMany({ rote: rote });
+        return await this.positionModel.deleteMany({
+            rote: parseObject.transform(rote),
+        });
     }
 };
 PositionsService = __decorate([
