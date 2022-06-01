@@ -30,6 +30,18 @@ let AuthService = class AuthService {
         }
         return null;
     }
+    async getInfo(id) {
+        const user = await this.usersService.findOne(id);
+        if (user) {
+            return {
+                id: user._id,
+                admin: user.userType === 'Admin',
+                name: user.name,
+                email: user.email
+            };
+        }
+        return null;
+    }
     async login(user) {
         const payload = await this.validateUser(user.email, user.password);
         if (payload)

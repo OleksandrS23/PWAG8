@@ -25,7 +25,7 @@ let AuthController = class AuthController {
         return this.authService.login(userLoginDto);
     }
     getProfile(req) {
-        return req.user;
+        return this.authService.getInfo(req.user.id);
     }
 };
 __decorate([
