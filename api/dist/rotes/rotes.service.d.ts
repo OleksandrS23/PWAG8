@@ -14,9 +14,9 @@ export declare class RotesService {
     findAll(page: number, perPage: number, filterRote: FilterRoteDto, user: any): Promise<Omit<Omit<Rote & {
         _id: any;
     }, never>, never>[]>;
-    findOne(id: string, user: any): Promise<Omit<Omit<Rote & {
+    findOne(id: string, user: any): Promise<Rote & {
         _id: any;
-    }, never>, never>[]>;
+    }>;
     update(id: string, updateRoteDto: UpdateRoteDto, user: any): Promise<Rote>;
     remove(id: string, user: any): Promise<Rote & {
         _id: any;
