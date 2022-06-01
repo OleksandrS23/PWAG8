@@ -10,9 +10,7 @@ export declare class PositionsService {
         _id: any;
     }>;
     findAllPositionsFromOneRote(rote: string, user: any): Promise<{
-        rote: Omit<Omit<import("../rotes/schema/rote.schema").Rote & {
-            _id: any;
-        }, never>, never>;
+        rote: any;
         locations: number[][][];
     }>;
     removePositionsFromOneRote(rote: string): Promise<import("mongodb").DeleteResult>;

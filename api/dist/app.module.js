@@ -24,8 +24,8 @@ AppModule = __decorate([
     (0, common_1.Module)({
         imports: [
             users_module_1.UsersModule,
-            vehicles_module_1.VehiclesModule,
             vehicleType_module_1.VehicleTypeModule,
+            vehicles_module_1.VehiclesModule,
             rotes_module_1.RotesModule,
             positions_module_1.PositionsModule,
             aeras_module_1.AreaModule,
