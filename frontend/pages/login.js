@@ -1,10 +1,14 @@
-import React, { useState } from "react";
+import React from "react";
 import { Button, Form } from "react-bootstrap";
 import { center } from "../styles/center.module.css";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/router";
 
-export default function Login() {
+import { connect } from 'react-redux';
+
+import { login } from '../store/actions/auth';
+
+function Login(props) {
   const {
     register,
     handleSubmit,
@@ -13,8 +17,12 @@ export default function Login() {
   const router = useRouter();
 
   const onSubmit = (data) => {
-    console.log(data);
-    router.push("/");
+    props.login(data.email, data.password, err => {
+      if (err)
+        alert(err)
+      else
+        router.push("/");
+    })
   };
 
   return (
@@ -47,3 +55,20 @@ export default function Login() {
     </div>
   );
 }
+
+function mapStateToProps(state) {
+  return {
+    auth: state.auth
+  }
+}
+
+function mapDispatchToProp(dispatch) {
+  return {
+    login(email, password, cb) {
+      const action = login(email, password, cb)
+      dispatch(action)
+    }
+  }
+}
+
+export default connect(mapStateToProps, mapDispatchToProp)(Login)

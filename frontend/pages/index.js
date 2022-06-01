@@ -1,9 +1,29 @@
 import Head from "next/head";
 import Image from "next/image";
 import styles from "../styles/Home.module.css";
+import { useRouter } from "next/router";
 import { Container, Row, Col } from "react-bootstrap";
 
-export default function Home() {
+import React, { useEffect } from "react";
+import { connect } from 'react-redux';
+
+import { tokenValidation, logout } from '../store/actions/auth';
+
+function Home(props) {
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!props.auth.isLoggedIn) {
+      if (localStorage.getItem("token"))
+        tokenValidation(localStorage.getItem("token"), err => {
+          if (err)
+            router.push("/login");
+        })
+      else
+        router.push("/login");
+    }
+  });
+
   return (
     <div className={styles.container}>
       <Head>
@@ -15,7 +35,7 @@ export default function Home() {
       <Container fluid>
         <Row>
           <Col>
-            <p>Bootstrap Example</p>
+            <a href="#" onClick={props.logout}>LOGOUT</a>
           </Col>
         </Row>
       </Container>
@@ -76,3 +96,24 @@ export default function Home() {
     </div>
   );
 }
+
+function mapStateToProps(state) {
+  return {
+    auth: state.auth
+  }
+}
+
+function mapDispatchToProp(dispatch) {
+  return {
+    tokenValidation(token, cb) {
+      const action = tokenValidation(user, token, cb)
+      dispatch(action)
+    },
+    logout() {
+      const action = logout()
+      dispatch(action)
+    }
+  }
+}
+
+export default connect(mapStateToProps, mapDispatchToProp)(Home)
