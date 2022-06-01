@@ -8,6 +8,7 @@ async function bootstrap() {
         logger: ['log', 'verbose', 'error', 'warn'],
     });
     app.useGlobalPipes(new common_1.ValidationPipe({ whitelist: true, transform: true }));
+    app.enableCors();
     await app.listen(3000);
 }
 bootstrap();
