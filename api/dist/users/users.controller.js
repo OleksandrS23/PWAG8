@@ -29,14 +29,23 @@ let UsersController = class UsersController {
     async findAll() {
         return this.usersService.findAll();
     }
-    async findOne(id) {
-        const user = await this.usersService.findOne(id);
-        if (!user)
+    async findOne(id, { user }) {
+        if (!user.admin)
+            throw new common_1.UnauthorizedException();
+        const userResult = await this.usersService.findOne(id);
+        if (!userResult)
             throw new common_1.NotFoundException();
-        return user;
+        return userResult;
     }
-    async update(id, updateUserDto) {
+    async update(id, updateUserDto, { user }) {
+        if (!user.admin)
+            throw new common_1.UnauthorizedException();
         return this.usersService.update(id, updateUserDto);
+    }
+    async updateProfile(updateUserDto, { user }) {
+        if (!user.admin)
+            throw new common_1.UnauthorizedException();
+        return this.usersService.update(user.id, updateUserDto);
     }
     async remove(id) {
         return this.usersService.remove(id);
@@ -60,8 +69,9 @@ __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Get)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", Promise)
 ], UsersController.prototype, "findOne", null);
 __decorate([
@@ -69,10 +79,20 @@ __decorate([
     (0, common_1.Patch)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
     __param(1, (0, common_1.Body)()),
+    __param(2, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, update_user_dto_1.UpdateUserDto]),
+    __metadata("design:paramtypes", [String, update_user_dto_1.UpdateUserDto, Object]),
     __metadata("design:returntype", Promise)
 ], UsersController.prototype, "update", null);
+__decorate([
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.Patch)(),
+    __param(0, (0, common_1.Body)()),
+    __param(1, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [update_user_dto_1.UpdateUserDto, Object]),
+    __metadata("design:returntype", Promise)
+], UsersController.prototype, "updateProfile", null);
 __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Delete)(':id'),
