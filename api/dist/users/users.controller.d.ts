@@ -8,10 +8,17 @@ export declare class UsersController {
     findAll(): Promise<(import("./schemas/user.schema").User & {
         _id: any;
     })[]>;
-    findOne(id: string): Promise<import("./schemas/user.schema").User & {
+    findOne(id: string, { user }: {
+        user: any;
+    }): Promise<import("./schemas/user.schema").User & {
         _id: any;
     }>;
-    update(id: string, updateUserDto: UpdateUserDto): Promise<import("./schemas/user.schema").User>;
+    update(id: string, updateUserDto: UpdateUserDto, { user }: {
+        user: any;
+    }): Promise<import("./schemas/user.schema").User>;
+    updateProfile(updateUserDto: UpdateUserDto, { user }: {
+        user: any;
+    }): Promise<import("./schemas/user.schema").User>;
     remove(id: string): Promise<import("./schemas/user.schema").User & {
         _id: any;
     }>;
