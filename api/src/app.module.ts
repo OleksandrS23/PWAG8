@@ -13,8 +13,8 @@ import 'dotenv/config';
 @Module({
   imports: [
     UsersModule,
-    VehiclesModule,
     VehicleTypeModule,
+    VehiclesModule,
     RotesModule,
     PositionsModule,
     AreaModule,

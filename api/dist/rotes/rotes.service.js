@@ -107,10 +107,10 @@ let RotesService = class RotesService {
         }
         Object.assign(filter, { _id: id });
         const rote = await this.roteModel
-            .find(filter)
+            .findOne(filter)
             .populate({ path: 'user', select: '_id name userType' })
             .populate({ path: 'vehicle', populate: { path: 'tipo' } });
-        if (rote === undefined || rote.length == 0) {
+        if (!rote) {
             throw new common_1.NotFoundException({
                 message: "The Rote doesn't exists, please enter a valid Rote",
             });

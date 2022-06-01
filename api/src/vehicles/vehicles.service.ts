@@ -46,22 +46,23 @@ export class VehiclesService {
       .clone()
       .skip((page - 1) * perPage)
       .limit(perPage)
-      .populate("tipo utilizadorReserva");
+      .populate('tipo utilizadorReserva');
 
-    return {
-      results,
-      // TODO: lacks count
-    };
+    return results;
   }
 
   async findOne(id: string): Promise<Vehicle> {
-    return this.vehicleModel.findById(id).populate("tipo utilizadorReserva");
+    return this.vehicleModel.findById(id).populate('tipo utilizadorReserva');
   }
 
   async update(
     id: string,
     updateVehicleDto: UpdateVehiclesDto,
   ): Promise<Vehicle> {
+    if (updateVehicleDto.reservada === false) {
+      updateVehicleDto.utilizadorReserva = null;
+      updateVehicleDto.tempoReservada = null;
+    }
     return this.vehicleModel.findByIdAndUpdate(id, updateVehicleDto, {
       new: true,
     });

@@ -16,9 +16,9 @@ export declare class RotesController {
     }, never>, never>[]>;
     findOne(id: string, { user }: {
         user: any;
-    }): Promise<Omit<Omit<import("./schema/rote.schema").Rote & {
+    }): Promise<import("./schema/rote.schema").Rote & {
         _id: any;
-    }, never>, never>[]>;
+    }>;
     update(id: string, updateRoteDto: UpdateRoteDto, { user }: {
         user: any;
     }): Promise<import("./schema/rote.schema").Rote>;

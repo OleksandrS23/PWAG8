@@ -11,9 +11,7 @@ export declare class PositionsController {
     findAll(rote: string, { user }: {
         user: any;
     }): Promise<{
-        rote: Omit<Omit<import("../rotes/schema/rote.schema").Rote & {
-            _id: any;
-        }, never>, never>;
+        rote: any;
         locations: number[][][];
     }>;
 }
