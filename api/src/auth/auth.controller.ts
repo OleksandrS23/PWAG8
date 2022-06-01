@@ -24,4 +24,13 @@ export class AuthController {
   getProfile(@Request() req) {
     return this.authService.getInfo(req.user.id);
   }
+
+  @UseGuards(JwtAuthGuard)
+  @Post('auth/logout')
+  async logout(@Request() req) {
+    return this.authService.logout(
+      req.body?.email,
+      req.headers.authorization.replace('Bearer', ''),
+    );
+  }
 }

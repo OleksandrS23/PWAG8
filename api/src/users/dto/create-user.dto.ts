@@ -9,4 +9,6 @@ export class CreateUserDto {
 
   @Length(6, 150)
   password: string;
+
+  myHash?: string;
 }
