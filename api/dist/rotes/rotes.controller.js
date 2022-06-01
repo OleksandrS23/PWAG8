@@ -25,27 +25,29 @@ let RotesController = class RotesController {
     constructor(rotesService) {
         this.rotesService = rotesService;
     }
-    create(createRoteDto) {
-        return this.rotesService.create(createRoteDto);
+    create(createRoteDto, { user }) {
+        return this.rotesService.create(createRoteDto, user);
     }
-    findAll({ page, perPage }, filterRote) {
-        return this.rotesService.findAll(page, perPage, filterRote);
+    findAll({ page, perPage }, filterRote, { user }) {
+        return this.rotesService.findAll(page, perPage, filterRote, user);
     }
-    findOne(id) {
-        return this.rotesService.findOne(id);
+    findOne(id, { user }) {
+        return this.rotesService.findOne(id, user);
     }
-    update(id, updateRoteDto) {
-        return this.rotesService.update(id, updateRoteDto);
+    update(id, updateRoteDto, { user }) {
+        return this.rotesService.update(id, updateRoteDto, user);
     }
-    remove(id) {
-        return this.rotesService.remove(id);
+    remove(id, { user }) {
+        return this.rotesService.remove(id, user);
     }
 };
 __decorate([
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [create_rote_dto_1.CreateRoteDto]),
+    __metadata("design:paramtypes", [create_rote_dto_1.CreateRoteDto, Object]),
     __metadata("design:returntype", void 0)
 ], RotesController.prototype, "create", null);
 __decorate([
@@ -53,17 +55,19 @@ __decorate([
     (0, common_1.Get)(),
     __param(0, (0, common_1.Query)()),
     __param(1, (0, common_1.Query)()),
+    __param(2, (0, common_1.Request)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [pagination_params_dto_1.PaginationParamsDto,
-        filters_rote_dto_1.FilterRoteDto]),
+        filters_rote_dto_1.FilterRoteDto, Object]),
     __metadata("design:returntype", void 0)
 ], RotesController.prototype, "findAll", null);
 __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Get)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", void 0)
 ], RotesController.prototype, "findOne", null);
 __decorate([
@@ -71,16 +75,18 @@ __decorate([
     (0, common_1.Put)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
     __param(1, (0, common_1.Body)()),
+    __param(2, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, update_rote_dto_1.UpdateRoteDto]),
+    __metadata("design:paramtypes", [String, update_rote_dto_1.UpdateRoteDto, Object]),
     __metadata("design:returntype", void 0)
 ], RotesController.prototype, "update", null);
 __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Delete)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", void 0)
 ], RotesController.prototype, "remove", null);
 RotesController = __decorate([

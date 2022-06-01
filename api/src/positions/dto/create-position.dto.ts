@@ -1,7 +1,6 @@
 import { Transform } from 'class-transformer';
 import { IsEnum, IsNotEmpty } from 'class-validator';
 import mongoose from 'mongoose';
-import { Position } from '../entities/position.entity';
 
 class Location {
   @IsNotEmpty()

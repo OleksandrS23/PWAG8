@@ -20,9 +20,9 @@ export declare class WalletsService {
     findOne(id: string): Promise<Wallet & {
         _id: any;
     }>;
-    findOneByUser(id: string): Promise<Wallet & {
+    findOneByUser(id: string): Promise<(Wallet & {
         _id: any;
-    }>;
+    })[]>;
     update(id: string, updateWalletDto: UpdateWalletDto): Promise<Wallet>;
     remove(id: string): import("mongoose").Query<Wallet & {
         _id: any;

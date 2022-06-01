@@ -21,40 +21,31 @@ let PositionsController = class PositionsController {
     constructor(positionsService) {
         this.positionsService = positionsService;
     }
-    create(createPositionDto) {
-        return this.positionsService.create(createPositionDto);
+    create(createPositionDto, { user }) {
+        return this.positionsService.create(createPositionDto, user);
     }
-    findAll(rote) {
-        return this.positionsService.findAllPositionsFromOneRote(rote);
-    }
-    remove(rote) {
-        return this.positionsService.removePositionsFromOneRote(rote);
+    findAll(rote, { user }) {
+        return this.positionsService.findAllPositionsFromOneRote(rote, user);
     }
 };
 __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [create_position_dto_1.CreatePositionDto]),
+    __metadata("design:paramtypes", [create_position_dto_1.CreatePositionDto, Object]),
     __metadata("design:returntype", void 0)
 ], PositionsController.prototype, "create", null);
 __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Get)(),
     __param(0, (0, common_1.Query)('rote')),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", void 0)
 ], PositionsController.prototype, "findAll", null);
-__decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
-    (0, common_1.Delete)(),
-    __param(0, (0, common_1.Query)('rote')),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
-    __metadata("design:returntype", void 0)
-], PositionsController.prototype, "remove", null);
 PositionsController = __decorate([
     (0, common_1.Controller)('positions'),
     __metadata("design:paramtypes", [positions_service_1.PositionsService])

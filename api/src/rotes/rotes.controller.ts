@@ -8,6 +8,7 @@ import {
   Delete,
   Query,
   Put,
+  Request,
   UseGuards,
 } from '@nestjs/common';
 import { RotesService } from './rotes.service';
@@ -22,24 +23,30 @@ import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 export class RotesController {
   constructor(private readonly rotesService: RotesService) {}
 
+  // Create a Rote
+  @UseGuards(JwtAuthGuard)
   @Post()
-  create(@Body() createRoteDto: CreateRoteDto) {
-    return this.rotesService.create(createRoteDto);
+  create(@Body() createRoteDto: CreateRoteDto, @Request() { user }) {
+    return this.rotesService.create(createRoteDto, user);
   }
 
+  //Get all Rotes
+  //If you are admin returns all rotes
+  //Otherwise, returns only the user rotes
   @UseGuards(JwtAuthGuard)
   @Get()
   findAll(
     @Query() { page, perPage }: PaginationParamsDto,
     @Query() filterRote: FilterRoteDto,
+    @Request() { user },
   ) {
-    return this.rotesService.findAll(page, perPage, filterRote);
+    return this.rotesService.findAll(page, perPage, filterRote, user);
   }
 
   @UseGuards(JwtAuthGuard)
   @Get(':id')
-  findOne(@Param('id', ParseObjectIdPipe) id: string) {
-    return this.rotesService.findOne(id);
+  findOne(@Param('id', ParseObjectIdPipe) id: string, @Request() { user }) {
+    return this.rotesService.findOne(id, user);
   }
 
   @UseGuards(JwtAuthGuard)
@@ -47,13 +54,14 @@ export class RotesController {
   update(
     @Param('id', ParseObjectIdPipe) id: string,
     @Body() updateRoteDto: UpdateRoteDto,
+    @Request() { user },
   ) {
-    return this.rotesService.update(id, updateRoteDto);
+    return this.rotesService.update(id, updateRoteDto, user);
   }
 
   @UseGuards(JwtAuthGuard)
   @Delete(':id')
-  remove(@Param('id', ParseObjectIdPipe) id: string) {
-    return this.rotesService.remove(id);
+  remove(@Param('id', ParseObjectIdPipe) id: string, @Request() { user }) {
+    return this.rotesService.remove(id, user);
   }
 }

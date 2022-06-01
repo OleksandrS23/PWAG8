@@ -12,6 +12,6 @@ export declare class Rote extends Document {
     finalDateRote: Date;
     initialDateRote: Date;
     user: User;
-    tipo: Vehicle;
+    vehicle: Vehicle;
 }
 export declare const RoteSchema: mongoose.Schema<Rote, mongoose.Model<Rote, any, any, any>, {}, {}>;

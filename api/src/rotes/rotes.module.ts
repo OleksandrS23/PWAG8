@@ -5,6 +5,7 @@ import { Rote, RoteSchema } from './schema/rote.schema';
 import { MongooseModule } from '@nestjs/mongoose';
 import { UsersModule } from 'src/users/users.module';
 import { VehiclesModule } from 'src/vehicles/vehicles.module';
+import { PositionsModule } from 'src/positions/positions.module';
 
 @Module({
   imports: [

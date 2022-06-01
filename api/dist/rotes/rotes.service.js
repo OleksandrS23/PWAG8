@@ -26,18 +26,29 @@ let RotesService = class RotesService {
         this.userService = userService;
         this.vehicleService = vehicleService;
     }
-    async create(createRotesDto) {
+    async create(createRotesDto, user) {
         const parseObject = new parse_object_id_pipe_1.ParseObjectIdPipe();
+        let errorList = new Array();
+        if (createRotesDto.cost && createRotesDto.cost < 0) {
+            errorList.push('Cost must be higher than zero.');
+        }
+        if (createRotesDto.distance && createRotesDto.distance < 0) {
+            errorList.push('Distance must be higher than zero.');
+        }
+        if (createRotesDto.duration && createRotesDto.duration < 0) {
+            errorList.push('Duration must be higher than zero.');
+        }
         const vehicle = await this.vehicleService.findOne(parseObject.transform(createRotesDto.vehicle));
         if (!vehicle) {
-            throw new common_1.NotFoundException({
-                message: "Vehicle doesn't exists, enter a valid vehicle.",
-            });
+            errorList.push("Vehicle doesn't exists, enter a valid vehicle.");
         }
-        const user = await this.userService.findOne(parseObject.transform(createRotesDto.user));
-        if (!user) {
-            throw new common_1.NotFoundException({
-                message: "User doesn't exists, enter a valid user.",
+        const u = await this.userService.findOne(parseObject.transform(user.id));
+        if (!u) {
+            errorList.push("User doesn't exists, enter a valid user.");
+        }
+        if (errorList.length > 0) {
+            throw new common_1.BadRequestException({
+                message: errorList,
             });
         }
         const initDate = new Date();
@@ -45,21 +56,27 @@ let RotesService = class RotesService {
             year: +initDate.getFullYear(),
             month: +initDate.getMonth() + 1,
             day: +initDate.getDate(),
+            initialDateRote: initDate,
+            finalDateRote: null,
             cost: createRotesDto.cost,
             distance: createRotesDto.distance,
             duration: createRotesDto.duration,
             finish_flag: createRotesDto.finish_flag,
-            user: createRotesDto.user.toString(),
-            vehicle: createRotesDto.vehicle.toString(),
+            user: user.id.toString(),
+            vehicle: vehicle,
         };
         const createRote = new this.roteModel(rote);
-        return createRote.save();
+        return await createRote.save();
     }
-    async findAll(page, perPage, filterRote) {
+    async findAll(page, perPage, filterRote, user) {
         var filter = {};
-        if (filterRote.user) {
-            console.log('Entrei no user id');
-            Object.assign(filter, { user: filterRote.user });
+        if (user.admin) {
+            if (filterRote.user) {
+                Object.assign(filter, { user: filterRote.user });
+            }
+        }
+        else {
+            Object.assign(filter, { user: user.id });
         }
         if (filterRote.vehicle) {
             Object.assign(filter, { vehicle: filterRote.vehicle });
@@ -71,27 +88,77 @@ let RotesService = class RotesService {
         const query = this.roteModel.find(filter);
         const results = await query
             .clone()
+            .populate({
+            path: 'user',
+            select: '_id name userType',
+        })
+            .populate({
+            path: 'vehicle',
+            populate: { path: 'tipo' },
+        })
             .skip((page - 1) * perPage)
             .limit(perPage);
         return results;
     }
-    async findOne(id) {
-        const rote = this.roteModel.findById(id);
-        if (!rote) {
-            return null;
+    async findOne(id, user) {
+        var filter = {};
+        if (!user.admin) {
+            Object.assign(filter, { user: user.id });
+        }
+        Object.assign(filter, { _id: id });
+        const rote = await this.roteModel
+            .find(filter)
+            .populate({ path: 'user', select: '_id name userType' })
+            .populate({ path: 'vehicle', populate: { path: 'tipo' } });
+        if (rote === undefined || rote.length == 0) {
+            throw new common_1.NotFoundException({
+                message: "The Rote doesn't exists, please enter a valid Rote",
+            });
         }
         return rote;
     }
-    async update(id, updateRoteDto) {
+    async update(id, updateRoteDto, user) {
+        let errorList = new Array();
         if (updateRoteDto.finish_flag) {
-            return null;
+            errorList.push('The flag finish only be updated to false.');
         }
-        return this.roteModel.findByIdAndUpdate({ _id: id }, updateRoteDto, {
+        var filter = {};
+        if (!user.admin) {
+            Object.assign(filter, { user: user.id });
+        }
+        Object.assign(filter, { _id: id });
+        const rote = await this.roteModel.find(filter);
+        if (rote === undefined || rote.length == 0) {
+            errorList.push("The Rote doesn't exists, please enter a valid Rote.");
+        }
+        if (errorList.length > 0) {
+            throw new common_1.BadRequestException({
+                message: errorList,
+            });
+        }
+        return this.roteModel
+            .findByIdAndUpdate({ _id: id }, updateRoteDto, {
             new: true,
-        });
+        })
+            .populate({ path: 'user', select: '_id name userType' })
+            .populate({ path: 'vehicle', populate: { path: 'tipo' } });
     }
-    async remove(id) {
-        return this.roteModel.findByIdAndDelete({ _id: id });
+    async remove(id, user) {
+        var filter = {};
+        if (!user.admin) {
+            Object.assign(filter, { user: user.id });
+        }
+        Object.assign(filter, { _id: id });
+        const rote = await this.roteModel.find(filter);
+        if (rote === undefined || rote.length == 0) {
+            throw new common_1.BadRequestException({
+                message: "The Rote doesn't exists, please enter a valid Rote.",
+            });
+        }
+        return this.roteModel
+            .findOneAndDelete(filter)
+            .populate({ path: 'user', select: '_id name userType' })
+            .populate({ path: 'vehicle', populate: { path: 'tipo' } });
     }
 };
 RotesService = __decorate([
