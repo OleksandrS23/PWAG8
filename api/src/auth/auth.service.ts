@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { UsersService } from '../users/users.service';
 import { JwtService } from '@nestjs/jwt';
+import { hash } from 'bcrypt';
 
 @Injectable()
 export class AuthService {
@@ -16,7 +17,7 @@ export class AuthService {
         id: user._id,
         admin: user.userType === 'Admin',
         name: user.name,
-        email: user.email
+        email: user.email,
       };
     }
     return null;
@@ -29,7 +30,7 @@ export class AuthService {
         id: user._id,
         admin: user.userType === 'Admin',
         name: user.name,
-        email: user.email
+        email: user.email,
       };
     }
     return null;
@@ -37,14 +38,54 @@ export class AuthService {
 
   async login(user: any) {
     const payload = await this.validateUser(user.email, user.password);
-    if (payload)
+    if (payload) {
+      const [access_token, refresh_token] = await Promise.all([
+        await this.jwtService.signAsync(
+          {
+            payload,
+          },
+          {
+            expiresIn: 60 * 15,
+          },
+        ),
+        await this.jwtService.signAsync(
+          {
+            payload,
+          },
+          {
+            expiresIn: 60 * 60 * 24 * 7,
+          },
+        ),
+      ]);
+
+      const myHash = await hash(refresh_token, 10);
+      console.log(myHash);
+
+      await this.usersService.updateOne(
+        { _id: payload.id },
+        { $set: { myHash: myHash } },
+      );
+
       return {
-        access_token: this.jwtService.sign(payload),
-        user: payload
+        access_token,
+        refresh_token,
+        user: payload,
       };
-    else
+    } else
       return {
         error: true,
       };
+  }
+
+  async logout(email: string, token: string) {
+    try {
+      console.log(email, token);
+      return this.usersService.updateOne(
+        { email: email },
+        { $set: { myHash: null } },
+      );
+    } catch (e) {
+      return { error: true };
+    }
   }
 }
