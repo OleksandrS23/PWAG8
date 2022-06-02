@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
 
@@ -14,6 +14,7 @@ export class VehiclesService {
   ) {}
 
   async create(createVehicleDto: CreateVehiclesDto): Promise<Vehicle> {
+    console.log(createVehicleDto);
     const createdVehicle = new this.vehicleModel(createVehicleDto);
     return createdVehicle.save();
   }
@@ -70,5 +71,36 @@ export class VehiclesService {
 
   async remove(id: string): Promise<Vehicle> {
     return this.vehicleModel.findByIdAndDelete(id);
+  }
+
+  //Return all vehicles in a determinate range
+  async getVehiclesPerRange(
+    latitude: number,
+    longitude: number,
+    maxDistance: number,
+  ) {
+    //Validate if the fields are filled
+    console.log('Coordinates X:' + latitude);
+
+    if (!latitude || !longitude || !maxDistance) {
+      throw new NotFoundException({
+        message: 'All the fields are mandatory',
+      });
+    }
+
+    //Get the Vehicles
+    let condition = {
+      lastPosition: {
+        $near: {
+          $maxDistance: maxDistance,
+          $geometry: {
+            type: 'Point',
+            coordinates: [latitude, longitude],
+          },
+        },
+      },
+    };
+
+    return this.vehicleModel.find(condition);
   }
 }
