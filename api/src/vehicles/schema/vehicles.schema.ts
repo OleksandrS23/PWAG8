@@ -11,7 +11,7 @@ export class Vehicle extends Document {
 
   @Prop({
     type: mongoose.Schema.Types.ObjectId,
-    ref: VehicleType.name
+    ref: VehicleType.name,
   })
   tipo: VehicleType;
 
@@ -26,7 +26,7 @@ export class Vehicle extends Document {
 
   @Prop({
     type: mongoose.Schema.Types.ObjectId,
-    ref: User.name
+    ref: User.name,
   })
   utilizadorReserva: User;
 
@@ -35,4 +35,4 @@ export class Vehicle extends Document {
 }
 
 export const VehicleSchema = SchemaFactory.createForClass(Vehicle);
-VehicleSchema.index({ 'lastPosition.location': '2dsphere' });
+VehicleSchema.index({ lastPosition: '2dsphere' });

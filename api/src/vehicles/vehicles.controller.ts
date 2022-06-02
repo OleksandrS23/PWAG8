@@ -86,4 +86,16 @@ export class VehiclesController {
       else throw new NotFoundException();
     }
   }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('rangeVehicles')
+  async getVehiclesPerArea(
+    @Query() { latitude, longitude, maxDistance }: DistanceFilterParamsDto,
+  ) {
+    return this.vehicleService.getVehiclesPerRange(
+      latitude,
+      longitude,
+      maxDistance,
+    );
+  }
 }

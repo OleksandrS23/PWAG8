@@ -24,7 +24,7 @@ __decorate([
 __decorate([
     (0, mongoose_1.Prop)({
         type: mongoose_2.default.Schema.Types.ObjectId,
-        ref: vehicleType_schema_1.VehicleType.name
+        ref: vehicleType_schema_1.VehicleType.name,
     }),
     __metadata("design:type", vehicleType_schema_1.VehicleType)
 ], Vehicle.prototype, "tipo", void 0);
@@ -43,7 +43,7 @@ __decorate([
 __decorate([
     (0, mongoose_1.Prop)({
         type: mongoose_2.default.Schema.Types.ObjectId,
-        ref: user_schema_1.User.name
+        ref: user_schema_1.User.name,
     }),
     __metadata("design:type", user_schema_1.User)
 ], Vehicle.prototype, "utilizadorReserva", void 0);
@@ -56,5 +56,5 @@ Vehicle = __decorate([
 ], Vehicle);
 exports.Vehicle = Vehicle;
 exports.VehicleSchema = mongoose_1.SchemaFactory.createForClass(Vehicle);
-exports.VehicleSchema.index({ 'lastPosition.location': '2dsphere' });
+exports.VehicleSchema.index({ lastPosition: '2dsphere' });
 //# sourceMappingURL=vehicles.schema.js.map
