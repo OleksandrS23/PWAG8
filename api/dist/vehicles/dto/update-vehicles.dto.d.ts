@@ -1,10 +1,10 @@
 import mongoose from 'mongoose';
-import { Position } from 'src/positions/schemas/position.schema';
+import { Location } from 'src/utils/location.schema';
 export declare class UpdateVehiclesDto {
     reservada: boolean;
     estado: string;
     tempoReservada: number;
     utilizadorReserva: mongoose.Types.ObjectId;
-    lastPosition: Position;
+    lastPosition: Location;
     tipo: mongoose.Types.ObjectId;
 }

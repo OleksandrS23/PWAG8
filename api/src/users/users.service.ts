@@ -13,9 +13,6 @@ export class UsersService {
   ) {}
 
   async create(createUserDto: CreateUserDto): Promise<User> {
-    console.log('AS');
-    console.log(createUserDto);
-
     const createdUser = new this.userModel({
       ...createUserDto,
       date: new Date(createUserDto.date),

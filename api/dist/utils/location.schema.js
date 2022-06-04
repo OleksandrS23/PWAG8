@@ -10,15 +10,22 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Location = void 0;
-const mongoose_1 = require("@nestjs/mongoose");
+const class_validator_1 = require("class-validator");
 class Location {
 }
 __decorate([
-    (0, mongoose_1.Prop)({ enum: ['Point'] }),
+    (0, class_validator_1.IsDefined)(),
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsIn)(['Point']),
     __metadata("design:type", String)
 ], Location.prototype, "type", void 0);
 __decorate([
-    (0, mongoose_1.Prop)(),
+    (0, class_validator_1.IsDefined)(),
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.ArrayMinSize)(2),
+    (0, class_validator_1.ArrayMaxSize)(2),
+    (0, class_validator_1.IsNumber)({}, { each: true }),
     __metadata("design:type", Array)
 ], Location.prototype, "coordinates", void 0);
 exports.Location = Location;
