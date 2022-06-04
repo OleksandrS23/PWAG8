@@ -39,6 +39,7 @@ let AuthService = class AuthService {
                 admin: user.userType === 'Admin',
                 name: user.name,
                 email: user.email,
+                date: user.date
             };
         }
         return null;
