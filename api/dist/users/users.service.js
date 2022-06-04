@@ -22,8 +22,6 @@ let UsersService = class UsersService {
         this.userModel = userModel;
     }
     async create(createUserDto) {
-        console.log('AS');
-        console.log(createUserDto);
         const createdUser = new this.userModel(Object.assign(Object.assign({}, createUserDto), { date: new Date(createUserDto.date), userType: user_schema_1.userType.Admin }));
         return createdUser.save();
     }

@@ -27,6 +27,7 @@ __decorate([
 ], CreateVehiclesDto.prototype, "tipo", void 0);
 __decorate([
     (0, class_validator_1.ValidateNested)(),
+    (0, class_transformer_1.Type)(t => location_schema_1.Location),
     __metadata("design:type", location_schema_1.Location)
 ], CreateVehiclesDto.prototype, "lastPosition", void 0);
 exports.CreateVehiclesDto = CreateVehiclesDto;

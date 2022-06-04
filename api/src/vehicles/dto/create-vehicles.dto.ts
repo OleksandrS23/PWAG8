@@ -1,5 +1,5 @@
-import { Transform } from 'class-transformer';
-import { IsNotEmpty, Length, Min, ValidateNested } from 'class-validator';
+import { Transform, Type } from 'class-transformer';
+import { IsNotEmpty, Length, ValidateNested } from 'class-validator';
 import mongoose from 'mongoose';
 import { Location } from 'src/utils/location.schema';
 
@@ -12,5 +12,6 @@ export class CreateVehiclesDto {
   tipo: mongoose.Types.ObjectId;
 
   @ValidateNested()
+  @Type(t => Location)
   lastPosition: Location;
 }

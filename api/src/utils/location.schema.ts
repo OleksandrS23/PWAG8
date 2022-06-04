@@ -1,9 +1,24 @@
-import { Prop } from '@nestjs/mongoose';
+import {
+  ArrayMaxSize,
+  ArrayMinSize,
+  IsArray,
+  IsDefined,
+  IsIn,
+  IsNotEmpty,
+  IsNumber,
+} from 'class-validator';
 
 export class Location {
-  @Prop({ enum: ['Point'] })
+  @IsDefined()
+  @IsNotEmpty()
+  @IsIn(['Point'])
   type: string;
 
-  @Prop()
-  coordinates: [number, number];
+  @IsDefined()
+  @IsNotEmpty()
+  @IsArray()
+  @ArrayMinSize(2)
+  @ArrayMaxSize(2)
+  @IsNumber({}, { each: true })
+  coordinates: number[];
 }

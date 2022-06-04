@@ -14,7 +14,6 @@ export class VehiclesService {
   ) {}
 
   async create(createVehicleDto: CreateVehiclesDto): Promise<Vehicle> {
-    console.log(createVehicleDto);
     const createdVehicle = new this.vehicleModel(createVehicleDto);
     return createdVehicle.save();
   }
@@ -79,9 +78,6 @@ export class VehiclesService {
     longitude: number,
     maxDistance: number,
   ) {
-    //Validate if the fields are filled
-    console.log('Coordinates X:' + latitude);
-
     if (!latitude || !longitude || !maxDistance) {
       throw new NotFoundException({
         message: 'All the fields are mandatory',

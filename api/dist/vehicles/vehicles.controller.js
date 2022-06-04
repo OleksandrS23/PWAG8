@@ -18,6 +18,7 @@ const vehicles_service_1 = require("./vehicles.service");
 const create_vehicles_dto_1 = require("./dto/create-vehicles.dto");
 const update_vehicles_dto_1 = require("./dto/update-vehicles.dto");
 const distance_filter_params_dto_1 = require("./dto/distance-filter-params.dto");
+const pagination_params_dto_1 = require("../utils/pagination/pagination-params.dto");
 const parse_object_id_pipe_1 = require("../utils/parse-object-id.pipe");
 const jwt_auth_guard_1 = require("../auth/jwt-auth.guard");
 let VehiclesController = class VehiclesController {
@@ -29,6 +30,12 @@ let VehiclesController = class VehiclesController {
             throw new common_1.MethodNotAllowedException();
         else
             return this.vehicleService.create(createVehicleDto);
+    }
+    async findAll({ page, perPage }, { latitude, longitude, maxDistance }) {
+        return this.vehicleService.findAll(page, perPage, latitude, longitude, maxDistance);
+    }
+    async getVehiclesPerArea({ latitude, longitude, maxDistance }) {
+        return this.vehicleService.getVehiclesPerRange(latitude, longitude, maxDistance);
     }
     async findOne(id) {
         const result = await this.vehicleService.findOne(id);
@@ -60,9 +67,6 @@ let VehiclesController = class VehiclesController {
                 throw new common_1.NotFoundException();
         }
     }
-    async getVehiclesPerArea({ latitude, longitude, maxDistance }) {
-        return this.vehicleService.getVehiclesPerRange(latitude, longitude, maxDistance);
-    }
 };
 __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
@@ -73,6 +77,24 @@ __decorate([
     __metadata("design:paramtypes", [create_vehicles_dto_1.CreateVehiclesDto, Object]),
     __metadata("design:returntype", Promise)
 ], VehiclesController.prototype, "create", null);
+__decorate([
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.Get)(),
+    __param(0, (0, common_1.Query)()),
+    __param(1, (0, common_1.Query)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [pagination_params_dto_1.PaginationParamsDto,
+        distance_filter_params_dto_1.DistanceFilterParamsDto]),
+    __metadata("design:returntype", Promise)
+], VehiclesController.prototype, "findAll", null);
+__decorate([
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.Get)('range'),
+    __param(0, (0, common_1.Query)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [distance_filter_params_dto_1.DistanceFilterParamsDto]),
+    __metadata("design:returntype", Promise)
+], VehiclesController.prototype, "getVehiclesPerArea", null);
 __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Get)(':id'),
@@ -100,14 +122,6 @@ __decorate([
     __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", Promise)
 ], VehiclesController.prototype, "remove", null);
-__decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
-    (0, common_1.Get)('cansado'),
-    __param(0, (0, common_1.Query)()),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [distance_filter_params_dto_1.DistanceFilterParamsDto]),
-    __metadata("design:returntype", Promise)
-], VehiclesController.prototype, "getVehiclesPerArea", null);
 VehiclesController = __decorate([
     (0, common_1.Controller)('vehicles'),
     __metadata("design:paramtypes", [vehicles_service_1.VehiclesService])

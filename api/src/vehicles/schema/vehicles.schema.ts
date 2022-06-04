@@ -30,7 +30,9 @@ export class Vehicle extends Document {
   })
   utilizadorReserva: User;
 
-  @Prop()
+  @Prop({
+    type: Location
+  })
   lastPosition?: Location;
 }
 
