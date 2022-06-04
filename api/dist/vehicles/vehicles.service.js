@@ -63,6 +63,25 @@ let VehiclesService = class VehiclesService {
     async remove(id) {
         return this.vehicleModel.findByIdAndDelete(id);
     }
+    async getVehiclesPerRange(latitude, longitude, maxDistance) {
+        if (!latitude || !longitude || !maxDistance) {
+            throw new common_1.NotFoundException({
+                message: 'All the fields are mandatory',
+            });
+        }
+        let condition = {
+            lastPosition: {
+                $near: {
+                    $maxDistance: maxDistance,
+                    $geometry: {
+                        type: 'Point',
+                        coordinates: [latitude, longitude],
+                    },
+                },
+            },
+        };
+        return this.vehicleModel.find(condition);
+    }
 };
 VehiclesService = __decorate([
     (0, common_1.Injectable)(),

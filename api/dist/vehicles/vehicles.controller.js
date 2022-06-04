@@ -34,6 +34,9 @@ let VehiclesController = class VehiclesController {
     async findAll({ page, perPage }, { latitude, longitude, maxDistance }) {
         return this.vehicleService.findAll(page, perPage, latitude, longitude, maxDistance);
     }
+    async getVehiclesPerArea({ latitude, longitude, maxDistance }) {
+        return this.vehicleService.getVehiclesPerRange(latitude, longitude, maxDistance);
+    }
     async findOne(id) {
         const result = await this.vehicleService.findOne(id);
         if (result)
@@ -84,6 +87,14 @@ __decorate([
         distance_filter_params_dto_1.DistanceFilterParamsDto]),
     __metadata("design:returntype", Promise)
 ], VehiclesController.prototype, "findAll", null);
+__decorate([
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.Get)('range'),
+    __param(0, (0, common_1.Query)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [distance_filter_params_dto_1.DistanceFilterParamsDto]),
+    __metadata("design:returntype", Promise)
+], VehiclesController.prototype, "getVehiclesPerArea", null);
 __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Get)(':id'),

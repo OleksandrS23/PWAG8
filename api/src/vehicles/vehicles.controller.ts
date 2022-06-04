@@ -50,6 +50,18 @@ export class VehiclesController {
   }
 
   @UseGuards(JwtAuthGuard)
+  @Get('range')
+  async getVehiclesPerArea(
+    @Query() { latitude, longitude, maxDistance }: DistanceFilterParamsDto,
+  ) {
+    return this.vehicleService.getVehiclesPerRange(
+      latitude,
+      longitude,
+      maxDistance,
+    );
+  }
+
+  @UseGuards(JwtAuthGuard)
   @Get(':id')
   async findOne(@Param('id', ParseObjectIdPipe) id: string) {
     const result = await this.vehicleService.findOne(id);

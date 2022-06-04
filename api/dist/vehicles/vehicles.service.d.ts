@@ -12,4 +12,7 @@ export declare class VehiclesService {
     findOne(id: string): Promise<Vehicle>;
     update(id: string, updateVehicleDto: UpdateVehiclesDto): Promise<Vehicle>;
     remove(id: string): Promise<Vehicle>;
+    getVehiclesPerRange(latitude: number, longitude: number, maxDistance: number): Promise<(Vehicle & {
+        _id: any;
+    })[]>;
 }

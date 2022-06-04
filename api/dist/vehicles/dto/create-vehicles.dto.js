@@ -13,6 +13,7 @@ exports.CreateVehiclesDto = void 0;
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 const mongoose_1 = require("mongoose");
+const location_schema_1 = require("../../utils/location.schema");
 class CreateVehiclesDto {
 }
 __decorate([
@@ -24,5 +25,10 @@ __decorate([
     (0, class_transformer_1.Transform)(({ value }) => new mongoose_1.default.Types.ObjectId(value)),
     __metadata("design:type", mongoose_1.default.Types.ObjectId)
 ], CreateVehiclesDto.prototype, "tipo", void 0);
+__decorate([
+    (0, class_validator_1.ValidateNested)(),
+    (0, class_transformer_1.Type)(t => location_schema_1.Location),
+    __metadata("design:type", location_schema_1.Location)
+], CreateVehiclesDto.prototype, "lastPosition", void 0);
 exports.CreateVehiclesDto = CreateVehiclesDto;
 //# sourceMappingURL=create-vehicles.dto.js.map
