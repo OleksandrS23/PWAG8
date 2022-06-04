@@ -48,7 +48,9 @@ __decorate([
     __metadata("design:type", user_schema_1.User)
 ], Vehicle.prototype, "utilizadorReserva", void 0);
 __decorate([
-    (0, mongoose_1.Prop)(),
+    (0, mongoose_1.Prop)({
+        type: location_schema_1.Location
+    }),
     __metadata("design:type", location_schema_1.Location)
 ], Vehicle.prototype, "lastPosition", void 0);
 Vehicle = __decorate([
