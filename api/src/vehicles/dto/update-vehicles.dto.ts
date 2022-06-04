@@ -1,14 +1,19 @@
-import { Transform } from 'class-transformer';
-import { IsIn, IsBoolean, Min, ValidateNested, IsNotEmpty } from 'class-validator';
-import mongoose, { ObjectId } from 'mongoose';
-import { Position } from 'src/positions/schemas/position.schema';
-import { VehicleType } from 'src/vehicleType/schema/vehicleType.schema';
+import { Transform, Type } from 'class-transformer';
+import {
+  IsIn,
+  IsBoolean,
+  Min,
+  ValidateNested,
+  IsNotEmpty,
+} from 'class-validator';
+import mongoose from 'mongoose';
+import { Location } from 'src/utils/location.schema';
 
 export class UpdateVehiclesDto {
   @IsBoolean()
   reservada: boolean;
 
-  @IsIn(["Disponível", "Ocupada", "Avariada"])
+  @IsIn(['Disponível', 'Ocupada', 'Avariada'])
   estado: string;
 
   @Min(0)
@@ -18,7 +23,8 @@ export class UpdateVehiclesDto {
   utilizadorReserva: mongoose.Types.ObjectId;
 
   @ValidateNested()
-  lastPosition: Position
+  @Type((t) => Location)
+  lastPosition: Location;
 
   @IsNotEmpty()
   @Transform(({ value }) => new mongoose.Types.ObjectId(value))

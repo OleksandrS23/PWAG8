@@ -13,7 +13,7 @@ exports.UpdateVehiclesDto = void 0;
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 const mongoose_1 = require("mongoose");
-const position_schema_1 = require("../../positions/schemas/position.schema");
+const location_schema_1 = require("../../utils/location.schema");
 class UpdateVehiclesDto {
 }
 __decorate([
@@ -21,7 +21,7 @@ __decorate([
     __metadata("design:type", Boolean)
 ], UpdateVehiclesDto.prototype, "reservada", void 0);
 __decorate([
-    (0, class_validator_1.IsIn)(["Disponível", "Ocupada", "Avariada"]),
+    (0, class_validator_1.IsIn)(['Disponível', 'Ocupada', 'Avariada']),
     __metadata("design:type", String)
 ], UpdateVehiclesDto.prototype, "estado", void 0);
 __decorate([
@@ -34,7 +34,8 @@ __decorate([
 ], UpdateVehiclesDto.prototype, "utilizadorReserva", void 0);
 __decorate([
     (0, class_validator_1.ValidateNested)(),
-    __metadata("design:type", position_schema_1.Position)
+    (0, class_transformer_1.Type)((t) => location_schema_1.Location),
+    __metadata("design:type", location_schema_1.Location)
 ], UpdateVehiclesDto.prototype, "lastPosition", void 0);
 __decorate([
     (0, class_validator_1.IsNotEmpty)(),
