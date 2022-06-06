@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { connect } from 'react-redux';
-import Home from "./pages/Home";
+import Home from "./pages/App";
 import Login from "./pages/Login";
 
 import { tokenValidation, logout } from './store/actions/auth';
