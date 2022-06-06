@@ -1,8 +1,7 @@
 import {
     LOGIN_SUCCESS,
     LOGIN_FAIL,
-    LOGOUT,
-    SET_USER
+    LOGOUT
 } from "../types";
 
 import consts from '../consts';
