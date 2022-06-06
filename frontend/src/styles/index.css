@@ -1,0 +1,8 @@
+:root{
+    --cor-azul-fundo: #1E576B;
+    --cor-azul-escuro: #007EAA;
+}
+
+.app-container{
+    padding: 1rem 2rem;
+}
