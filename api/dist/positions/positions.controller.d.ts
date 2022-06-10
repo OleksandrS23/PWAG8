@@ -5,9 +5,7 @@ export declare class PositionsController {
     constructor(positionsService: PositionsService);
     create(createPositionDto: CreatePositionDto, { user }: {
         user: any;
-    }): Promise<import("./schemas/position.schema").Position & {
-        _id: any;
-    }>;
+    }): Promise<import("../rotes/schema/rote.schema").Rote>;
     findAll(rote: string, { user }: {
         user: any;
     }): Promise<{

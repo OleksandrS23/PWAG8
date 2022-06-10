@@ -12,6 +12,6 @@ export class CreateVehiclesDto {
   tipo: mongoose.Types.ObjectId;
 
   @ValidateNested()
-  @Type(t => Location)
+  @Type((t) => Location)
   lastPosition: Location;
 }

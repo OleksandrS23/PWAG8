@@ -36,7 +36,7 @@ __decorate([
 ], Area.prototype, "name", void 0);
 __decorate([
     (0, mongoose_1.Prop)(),
-    __metadata("design:type", String)
+    __metadata("design:type", Number)
 ], Area.prototype, "price", void 0);
 __decorate([
     (0, mongoose_1.Prop)(),
