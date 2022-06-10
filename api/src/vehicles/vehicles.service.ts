@@ -97,6 +97,6 @@ export class VehiclesService {
       },
     };
 
-    return this.vehicleModel.find(condition);
+    return this.vehicleModel.find(condition).populate('tipo');
   }
 }

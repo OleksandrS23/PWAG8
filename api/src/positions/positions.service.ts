@@ -6,6 +6,10 @@ import { Model } from 'mongoose';
 import { RotesService } from 'src/rotes/rotes.service';
 import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 import { Position } from './schemas/position.schema';
+import { AreaService } from 'src/areas/areas.service';
+import { Location } from 'src/utils/location.schema';
+import { getDistanceBetweenPoints } from 'get-distance-between-points';
+import { UpdateRoteDto } from 'src/rotes/dto/update-rote.dto';
 
 @Injectable()
 export class PositionsService {
@@ -13,6 +17,7 @@ export class PositionsService {
     @InjectModel(Position.name)
     private positionModel: Model<Position>,
     private readonly roteService: RotesService,
+    private readonly areaService: AreaService,
   ) {}
 
   //Create Position
@@ -21,26 +26,65 @@ export class PositionsService {
     const parseObject = new ParseObjectIdPipe();
     //Business Rule
     //Check if the rote exists
-    await this.roteService.findOne(
+    const r = await this.roteService.findOne(
       parseObject.transform(createPositionDto.rote),
       user,
     );
 
+    //Calculate the cost of the trip
+    let cost: number = r.cost;
+    let distance: number = r.distance;
+    let duration: number = r.duration;
+    let locationBefore = null;
+
+    for (let i = 0; i < createPositionDto.location.length; i++) {
+      if (i != 0) {
+        //calculate distance
+        let distanceBetween2Points = getDistanceBetweenPoints(
+          locationBefore.coordinates[0],
+          locationBefore.coordinates[1],
+          createPositionDto.location[i].coordinates[0],
+          createPositionDto.location[i].coordinates[1],
+        );
+
+        distance += distanceBetween2Points;
+      }
+
+      locationBefore = createPositionDto.location[i];
+
+      //Calculate the Cost
+      const a = await this.areaService.checkPointWithinArea(
+        createPositionDto.location[i],
+      );
+      cost += a;
+
+      //Calculate the duration
+      duration++;
+    }
+
+    //Create Position
     const createPosition = new this.positionModel(createPositionDto);
-    return (await createPosition.save()).populate({
-      path: 'rote',
-      populate: [
-        {
-          path: 'vehicle',
-          populate: { path: 'tipo' },
-        },
-        {
-          path: 'user',
-          select: '_id name userType',
-        },
-      ],
-    });
+    await createPosition.save();
+
+    //Update Route
+    const updateRote: UpdateRoteDto = new UpdateRoteDto();
+    updateRote.cost = parseFloat(cost.toFixed(2));
+    updateRote.distance = parseFloat(distance.toFixed(2));
+    updateRote.duration = duration;
+    updateRote.finish_flag = false;
+
+    return await this.roteService.update(
+      parseObject.transform(createPositionDto.rote),
+      updateRote,
+      user,
+    );
   }
+
+  /*
+  async testfunc(l) {
+    return await this.areaService.checkPointWithinArea(l);
+  }
+  */
 
   async findAllPositionsFromOneRote(rote: string, user: any) {
     //Parse Object Id

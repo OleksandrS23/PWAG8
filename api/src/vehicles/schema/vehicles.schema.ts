@@ -19,7 +19,7 @@ export class Vehicle extends Document {
   reservada: boolean;
 
   @Prop()
-  estado: string;
+  estado: string = 'Disponível';
 
   @Prop()
   tempoReservada: number;
@@ -31,7 +31,7 @@ export class Vehicle extends Document {
   utilizadorReserva: User;
 
   @Prop({
-    type: Location
+    type: Location,
   })
   lastPosition?: Location;
 }

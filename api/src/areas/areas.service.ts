@@ -16,6 +16,7 @@ import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto'
 import { CreateAreaDto } from './dto/create-area.dto';
 import { Area } from './schemas/area.schema';
 import { UpdateAreaDto } from './dto/update-area.dto';
+import { Location } from 'src/utils/location.schema';
 
 @Injectable()
 export class AreaService {
@@ -39,6 +40,26 @@ export class AreaService {
       .skip((page - 1) * perPage)
       .limit(perPage);
     return results;
+  }
+
+  async checkPointWithinArea(location: Location) {
+    const loc = {
+      polygon: {
+        $geoIntersects: {
+          $geometry: {
+            type: location.type,
+            coordinates: location.coordinates,
+          },
+        },
+      },
+    };
+
+    const a = await this.areaModel.findOne(loc);
+    if (a != null) {
+      return a.price;
+    }
+
+    return 0;
   }
 
   //Return one Rote

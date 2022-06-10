@@ -12,9 +12,9 @@ export declare class VehiclesController {
     findAll({ page, perPage }: PaginationParamsDto, { latitude, longitude, maxDistance }: DistanceFilterParamsDto): Promise<Omit<import("./schema/vehicles.schema").Vehicle & {
         _id: any;
     }, never>[]>;
-    getVehiclesPerArea({ latitude, longitude, maxDistance }: DistanceFilterParamsDto): Promise<(import("./schema/vehicles.schema").Vehicle & {
+    getVehiclesPerArea({ latitude, longitude, maxDistance }: DistanceFilterParamsDto): Promise<Omit<import("./schema/vehicles.schema").Vehicle & {
         _id: any;
-    })[]>;
+    }, never>[]>;
     findOne(id: string): Promise<import("./schema/vehicles.schema").Vehicle>;
     update(id: string, updateVehicleDto: UpdateVehiclesDto, { user }: {
         user: any;

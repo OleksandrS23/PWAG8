@@ -33,6 +33,23 @@ let AreaService = class AreaService {
             .limit(perPage);
         return results;
     }
+    async checkPointWithinArea(location) {
+        const loc = {
+            polygon: {
+                $geoIntersects: {
+                    $geometry: {
+                        type: location.type,
+                        coordinates: location.coordinates,
+                    },
+                },
+            },
+        };
+        const a = await this.areaModel.findOne(loc);
+        if (a != null) {
+            return a.price;
+        }
+        return 0;
+    }
     async findOne(id) {
         const area = this.areaModel.findById(id);
         if (!area) {

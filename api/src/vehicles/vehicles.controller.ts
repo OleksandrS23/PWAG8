@@ -49,7 +49,7 @@ export class VehiclesController {
     );
   }
 
-  @UseGuards(JwtAuthGuard)
+  //@UseGuards(JwtAuthGuard)
   @Get('range')
   async getVehiclesPerArea(
     @Query() { latitude, longitude, maxDistance }: DistanceFilterParamsDto,
