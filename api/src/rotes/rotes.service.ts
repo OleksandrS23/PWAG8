@@ -17,8 +17,6 @@ import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 import { VehiclesService } from 'src/vehicles/vehicles.service';
 import { FilterRoteDto } from './dto/filters-rote.dto';
 import { PositionsService } from 'src/positions/positions.service';
-import { Vehicle } from 'src/vehicles/schema/vehicles.schema';
-import { Position } from 'src/positions/schemas/position.schema';
 import { CreatePositionDto } from 'src/positions/dto/create-position.dto';
 
 @Injectable()
@@ -162,8 +160,16 @@ export class RotesService {
 
   //Close Route
   async closeRoute(id: string, user: any, position: CreatePositionDto) {
-    const parseObject = new ParseObjectIdPipe();
-    let errorList = new Array<String>();
+    const roteIsOpen = await this.roteModel.find({
+      finish_flag: false,
+      _id: id,
+    });
+    if (roteIsOpen) {
+      throw new BadRequestException({
+        message:
+          "The route is already Closed or isn't created yet. Please choose a valid route.",
+      });
+    }
 
     const rote = await this.positionService.create(position, user);
     rote.finish_flag = true;

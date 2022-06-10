@@ -120,8 +120,15 @@ let RotesService = class RotesService {
         return rote;
     }
     async closeRoute(id, user, position) {
-        const parseObject = new parse_object_id_pipe_1.ParseObjectIdPipe();
-        let errorList = new Array();
+        const roteIsOpen = await this.roteModel.find({
+            finish_flag: false,
+            _id: id,
+        });
+        if (roteIsOpen) {
+            throw new common_1.BadRequestException({
+                message: "The route is already Closed or isn't created yet. Please choose a valid route.",
+            });
+        }
         const rote = await this.positionService.create(position, user);
         rote.finish_flag = true;
         rote.finalDateRote = new Date();
