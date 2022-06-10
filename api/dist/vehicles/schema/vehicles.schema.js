@@ -16,6 +16,10 @@ const location_schema_1 = require("../../utils/location.schema");
 const user_schema_1 = require("../../users/schemas/user.schema");
 const vehicleType_schema_1 = require("../../vehicleType/schema/vehicleType.schema");
 let Vehicle = class Vehicle extends mongoose_2.Document {
+    constructor() {
+        super(...arguments);
+        this.estado = 'Disponível';
+    }
 };
 __decorate([
     (0, mongoose_1.Prop)(),
@@ -49,7 +53,7 @@ __decorate([
 ], Vehicle.prototype, "utilizadorReserva", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
-        type: location_schema_1.Location
+        type: location_schema_1.Location,
     }),
     __metadata("design:type", location_schema_1.Location)
 ], Vehicle.prototype, "lastPosition", void 0);

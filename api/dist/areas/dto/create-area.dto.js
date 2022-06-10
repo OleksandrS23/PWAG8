@@ -37,7 +37,7 @@ __decorate([
 __decorate([
     (0, class_validator_1.IsNotEmpty)(),
     (0, class_validator_1.IsPositive)(),
-    __metadata("design:type", String)
+    __metadata("design:type", Number)
 ], CreateAreaDto.prototype, "price", void 0);
 __decorate([
     (0, class_validator_1.IsNotEmpty)(),

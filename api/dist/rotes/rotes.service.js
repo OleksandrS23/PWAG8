@@ -20,11 +20,13 @@ const rote_schema_1 = require("./schema/rote.schema");
 const users_service_1 = require("./../users/users.service");
 const parse_object_id_pipe_1 = require("../utils/parse-object-id.pipe");
 const vehicles_service_1 = require("../vehicles/vehicles.service");
+const positions_service_1 = require("../positions/positions.service");
 let RotesService = class RotesService {
-    constructor(roteModel, userService, vehicleService) {
+    constructor(roteModel, vehicleService, userService, positionService) {
         this.roteModel = roteModel;
-        this.userService = userService;
         this.vehicleService = vehicleService;
+        this.userService = userService;
+        this.positionService = positionService;
     }
     async create(createRotesDto, user) {
         const parseObject = new parse_object_id_pipe_1.ParseObjectIdPipe();
@@ -58,15 +60,15 @@ let RotesService = class RotesService {
             day: +initDate.getDate(),
             initialDateRote: initDate,
             finalDateRote: null,
-            cost: createRotesDto.cost,
+            cost: vehicle.tipo.valor,
             distance: createRotesDto.distance,
             duration: createRotesDto.duration,
             finish_flag: createRotesDto.finish_flag,
-            user: user.id.toString(),
+            user: u,
             vehicle: vehicle,
         };
         const createRote = new this.roteModel(rote);
-        return await createRote.save();
+        return await await createRote.save();
     }
     async findAll(page, perPage, filterRote, user) {
         var filter = {};
@@ -117,6 +119,25 @@ let RotesService = class RotesService {
         }
         return rote;
     }
+    async closeRoute(id, user, position) {
+        const roteIsOpen = await this.roteModel.find({
+            finish_flag: false,
+            _id: id,
+        });
+        if (roteIsOpen) {
+            throw new common_1.BadRequestException({
+                message: "The route is already Closed or isn't created yet. Please choose a valid route.",
+            });
+        }
+        const rote = await this.positionService.create(position, user);
+        rote.finish_flag = true;
+        rote.finalDateRote = new Date();
+        rote.duration =
+            (rote.finalDateRote.getTime() - rote.initialDateRote.getTime()) / 1000;
+        const createRote = new this.roteModel(rote);
+        await createRote.save();
+        return true;
+    }
     async update(id, updateRoteDto, user) {
         let errorList = new Array();
         if (updateRoteDto.finish_flag) {
@@ -164,9 +185,11 @@ let RotesService = class RotesService {
 RotesService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, mongoose_2.InjectModel)(rote_schema_1.Rote.name)),
+    __param(3, (0, common_1.Inject)((0, common_1.forwardRef)(() => positions_service_1.PositionsService))),
     __metadata("design:paramtypes", [mongoose_1.Model,
+        vehicles_service_1.VehiclesService,
         users_service_1.UsersService,
-        vehicles_service_1.VehiclesService])
+        positions_service_1.PositionsService])
 ], RotesService);
 exports.RotesService = RotesService;
 //# sourceMappingURL=rotes.service.js.map

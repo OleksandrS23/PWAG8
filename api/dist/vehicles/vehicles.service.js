@@ -80,7 +80,7 @@ let VehiclesService = class VehiclesService {
                 },
             },
         };
-        return this.vehicleModel.find(condition);
+        return this.vehicleModel.find(condition).populate('tipo');
     }
 };
 VehiclesService = __decorate([

@@ -1,5 +1,7 @@
 import {
   BadRequestException,
+  forwardRef,
+  Inject,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -15,14 +17,17 @@ import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 import { VehiclesService } from 'src/vehicles/vehicles.service';
 import { FilterRoteDto } from './dto/filters-rote.dto';
 import { PositionsService } from 'src/positions/positions.service';
+import { CreatePositionDto } from 'src/positions/dto/create-position.dto';
 
 @Injectable()
 export class RotesService {
   constructor(
     @InjectModel(RoteSch.name)
     private roteModel: Model<RoteSch>,
-    private readonly userService: UsersService,
     private readonly vehicleService: VehiclesService,
+    private readonly userService: UsersService,
+    @Inject(forwardRef(() => PositionsService))
+    private readonly positionService: PositionsService,
   ) {}
 
   async create(createRotesDto: CreateRoteDto, user: any): Promise<Rote> {
@@ -72,16 +77,16 @@ export class RotesService {
       day: +initDate.getDate(),
       initialDateRote: initDate,
       finalDateRote: null,
-      cost: createRotesDto.cost,
+      cost: vehicle.tipo.valor,
       distance: createRotesDto.distance,
       duration: createRotesDto.duration,
       finish_flag: createRotesDto.finish_flag,
-      user: user.id.toString(),
+      user: u,
       vehicle: vehicle,
     };
 
     const createRote = new this.roteModel(rote);
-    return await createRote.save();
+    return await await createRote.save();
   }
 
   //Return all the Rotes in the DB
@@ -151,6 +156,31 @@ export class RotesService {
     }
 
     return rote;
+  }
+
+  //Close Route
+  async closeRoute(id: string, user: any, position: CreatePositionDto) {
+    const roteIsOpen = await this.roteModel.find({
+      finish_flag: false,
+      _id: id,
+    });
+    if (roteIsOpen) {
+      throw new BadRequestException({
+        message:
+          "The route is already Closed or isn't created yet. Please choose a valid route.",
+      });
+    }
+
+    const rote = await this.positionService.create(position, user);
+    rote.finish_flag = true;
+    rote.finalDateRote = new Date();
+    rote.duration =
+      (rote.finalDateRote.getTime() - rote.initialDateRote.getTime()) / 1000;
+
+    const createRote = new this.roteModel(rote);
+    await createRote.save();
+
+    return true;
   }
 
   //Update the Rote
