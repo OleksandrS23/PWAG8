@@ -1,8 +1,7 @@
 import {
     LOGIN_SUCCESS,
     LOGIN_FAIL,
-    LOGOUT,
-    SET_USER
+    LOGOUT
 } from "../types";
 
 import consts from '../consts';
@@ -63,7 +62,7 @@ export function tokenValidation(token, callback) {
                             token: token
                         }
                     });
-                    localStorage.setItem("token", res.data.access_token);
+                    localStorage.setItem("token", token);
                     callback();
                 }
             }).catch(err => {
