@@ -13,6 +13,7 @@ const positions_controller_1 = require("./positions.controller");
 const mongoose_1 = require("@nestjs/mongoose");
 const position_schema_1 = require("./schemas/position.schema");
 const rotes_module_1 = require("../rotes/rotes.module");
+const aeras_module_1 = require("../areas/aeras.module");
 let PositionsModule = class PositionsModule {
 };
 PositionsModule = __decorate([
@@ -22,6 +23,7 @@ PositionsModule = __decorate([
                 { name: position_schema_1.Position.name, schema: position_schema_1.PositionSchema },
             ]),
             rotes_module_1.RotesModule,
+            aeras_module_1.AreaModule,
         ],
         controllers: [positions_controller_1.PositionsController],
         providers: [positions_service_1.PositionsService],

@@ -14,6 +14,7 @@ const rote_schema_1 = require("./schema/rote.schema");
 const mongoose_1 = require("@nestjs/mongoose");
 const users_module_1 = require("../users/users.module");
 const vehicles_module_1 = require("../vehicles/vehicles.module");
+const positions_module_1 = require("../positions/positions.module");
 let RotesModule = class RotesModule {
 };
 RotesModule = __decorate([
@@ -22,6 +23,7 @@ RotesModule = __decorate([
             mongoose_1.MongooseModule.forFeature([{ name: rote_schema_1.Rote.name, schema: rote_schema_1.RoteSchema }]),
             users_module_1.UsersModule,
             vehicles_module_1.VehiclesModule,
+            (0, common_1.forwardRef)(() => positions_module_1.PositionsModule),
         ],
         controllers: [rotes_controller_1.RotesController],
         providers: [rotes_service_1.RotesService],

@@ -20,7 +20,7 @@ export class Area extends Document {
   name: string;
 
   @Prop()
-  price: string;
+  price: number;
 
   @Prop()
   polygon: Polygon;

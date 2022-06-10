@@ -88,7 +88,6 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehiclesController.prototype, "findAll", null);
 __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Get)('range'),
     __param(0, (0, common_1.Query)()),
     __metadata("design:type", Function),

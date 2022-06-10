@@ -18,6 +18,7 @@ import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
 import { FilterRoteDto } from './dto/filters-rote.dto';
 import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { CreatePositionDto } from 'src/positions/dto/create-position.dto';
 
 @Controller('rotes')
 export class RotesController {
@@ -47,6 +48,16 @@ export class RotesController {
   @Get(':id')
   findOne(@Param('id', ParseObjectIdPipe) id: string, @Request() { user }) {
     return this.rotesService.findOne(id, user);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Put(':id/close')
+  closeRoute(
+    @Param('id', ParseObjectIdPipe) id: string,
+    @Body() createPositionDto: CreatePositionDto,
+    @Request() { user },
+  ) {
+    return this.rotesService.closeRoute(id, user, createPositionDto);
   }
 
   @UseGuards(JwtAuthGuard)

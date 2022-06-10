@@ -3,6 +3,7 @@ import { CreateRoteDto } from './dto/create-rote.dto';
 import { UpdateRoteDto } from './dto/update-rote.dto';
 import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
 import { FilterRoteDto } from './dto/filters-rote.dto';
+import { CreatePositionDto } from 'src/positions/dto/create-position.dto';
 export declare class RotesController {
     private readonly rotesService;
     constructor(rotesService: RotesService);
@@ -19,6 +20,9 @@ export declare class RotesController {
     }): Promise<import("./schema/rote.schema").Rote & {
         _id: any;
     }>;
+    closeRoute(id: string, createPositionDto: CreatePositionDto, { user }: {
+        user: any;
+    }): Promise<boolean>;
     update(id: string, updateRoteDto: UpdateRoteDto, { user }: {
         user: any;
     }): Promise<import("./schema/rote.schema").Rote>;

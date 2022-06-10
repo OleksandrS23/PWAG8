@@ -19,28 +19,40 @@ const mongoose_2 = require("mongoose");
 const rotes_service_1 = require("../rotes/rotes.service");
 const parse_object_id_pipe_1 = require("../utils/parse-object-id.pipe");
 const position_schema_1 = require("./schemas/position.schema");
+const areas_service_1 = require("../areas/areas.service");
+const get_distance_between_points_1 = require("get-distance-between-points");
+const update_rote_dto_1 = require("../rotes/dto/update-rote.dto");
 let PositionsService = class PositionsService {
-    constructor(positionModel, roteService) {
+    constructor(positionModel, roteService, areaService) {
         this.positionModel = positionModel;
         this.roteService = roteService;
+        this.areaService = areaService;
     }
     async create(createPositionDto, user) {
         const parseObject = new parse_object_id_pipe_1.ParseObjectIdPipe();
-        await this.roteService.findOne(parseObject.transform(createPositionDto.rote), user);
+        const r = await this.roteService.findOne(parseObject.transform(createPositionDto.rote), user);
+        let cost = r.cost;
+        let distance = r.distance;
+        let duration = r.duration;
+        let locationBefore = null;
+        for (let i = 0; i < createPositionDto.location.length; i++) {
+            if (i != 0) {
+                let distanceBetween2Points = (0, get_distance_between_points_1.getDistanceBetweenPoints)(locationBefore.coordinates[0], locationBefore.coordinates[1], createPositionDto.location[i].coordinates[0], createPositionDto.location[i].coordinates[1]);
+                distance += distanceBetween2Points;
+            }
+            locationBefore = createPositionDto.location[i];
+            const a = await this.areaService.checkPointWithinArea(createPositionDto.location[i]);
+            cost += a;
+            duration++;
+        }
         const createPosition = new this.positionModel(createPositionDto);
-        return (await createPosition.save()).populate({
-            path: 'rote',
-            populate: [
-                {
-                    path: 'vehicle',
-                    populate: { path: 'tipo' },
-                },
-                {
-                    path: 'user',
-                    select: '_id name userType',
-                },
-            ],
-        });
+        await createPosition.save();
+        const updateRote = new update_rote_dto_1.UpdateRoteDto();
+        updateRote.cost = parseFloat(cost.toFixed(2));
+        updateRote.distance = parseFloat(distance.toFixed(2));
+        updateRote.duration = duration;
+        updateRote.finish_flag = false;
+        return await this.roteService.update(parseObject.transform(createPositionDto.rote), updateRote, user);
     }
     async findAllPositionsFromOneRote(rote, user) {
         const parseObject = new parse_object_id_pipe_1.ParseObjectIdPipe();
@@ -72,7 +84,8 @@ PositionsService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, mongoose_1.InjectModel)(position_schema_1.Position.name)),
     __metadata("design:paramtypes", [mongoose_2.Model,
-        rotes_service_1.RotesService])
+        rotes_service_1.RotesService,
+        areas_service_1.AreaService])
 ], PositionsService);
 exports.PositionsService = PositionsService;
 //# sourceMappingURL=positions.service.js.map

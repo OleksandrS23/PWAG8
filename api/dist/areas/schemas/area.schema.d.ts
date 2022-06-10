@@ -8,7 +8,7 @@ declare class Polygon {
 }
 export declare class Area extends Document {
     name: string;
-    price: string;
+    price: number;
     polygon: Polygon;
 }
 export declare const AreaSchema: mongoose.Schema<Area, mongoose.Model<Area, any, any, any>, {}, {}>;

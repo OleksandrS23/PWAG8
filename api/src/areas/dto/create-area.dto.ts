@@ -20,7 +20,7 @@ export class CreateAreaDto {
 
   @IsNotEmpty()
   @IsPositive()
-  price: string;
+  price: number;
 
   @IsNotEmpty()
   polygon: Polygon;

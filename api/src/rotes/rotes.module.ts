@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { RotesService } from './rotes.service';
 import { RotesController } from './rotes.controller';
 import { Rote, RoteSchema } from './schema/rote.schema';
@@ -12,6 +12,7 @@ import { PositionsModule } from 'src/positions/positions.module';
     MongooseModule.forFeature([{ name: Rote.name, schema: RoteSchema }]),
     UsersModule,
     VehiclesModule,
+    forwardRef(() => PositionsModule),
   ],
   controllers: [RotesController],
   providers: [RotesService],

@@ -7,7 +7,7 @@ declare class Polygon {
 }
 export declare class CreateAreaDto {
     name: string;
-    price: string;
+    price: number;
     polygon: Polygon;
 }
 export {};
