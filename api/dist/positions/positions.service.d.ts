@@ -11,7 +11,7 @@ export declare class PositionsService {
     create(createPositionDto: CreatePositionDto, user: any): Promise<import("../rotes/schema/rote.schema").Rote>;
     findAllPositionsFromOneRote(rote: string, user: any): Promise<{
         rote: any;
-        locations: number[][][];
+        locations: any;
     }>;
     removePositionsFromOneRote(rote: string): Promise<import("mongodb").DeleteResult>;
 }

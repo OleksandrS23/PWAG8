@@ -22,6 +22,7 @@ const position_schema_1 = require("./schemas/position.schema");
 const areas_service_1 = require("../areas/areas.service");
 const get_distance_between_points_1 = require("get-distance-between-points");
 const update_rote_dto_1 = require("../rotes/dto/update-rote.dto");
+const _ = require('lodash');
 let PositionsService = class PositionsService {
     constructor(positionModel, roteService, areaService) {
         this.positionModel = positionModel;
@@ -60,17 +61,20 @@ let PositionsService = class PositionsService {
         const p = await this.positionModel
             .find({
             rote: parseObject.transform(rote),
-        }, '_id location')
+        }, '_id location timestamp')
             .exec();
         return {
             rote: r[0],
-            locations: p.map(function (obj) {
+            locations: _.flattenDepth(p.map(function (obj) {
                 return obj.location.map(function (cord) {
-                    return cord.coordinates.map(function (xAndY) {
-                        return xAndY;
-                    });
+                    return {
+                        timestamp: obj.timestamp,
+                        point: cord.coordinates.map(function (xAndY) {
+                            return xAndY;
+                        }),
+                    };
                 });
-            }),
+            }), 1),
         };
     }
     async removePositionsFromOneRote(rote) {

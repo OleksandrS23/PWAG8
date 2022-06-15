@@ -8,7 +8,9 @@ export class Position extends Document {
   @Prop()
   location: Array<Location>;
 
-  @Prop()
+  @Prop({
+    default: new Date()
+  })
   timestamp: Date;
 
   @Prop({
