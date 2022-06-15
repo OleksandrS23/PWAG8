@@ -20,7 +20,9 @@ __decorate([
     __metadata("design:type", Array)
 ], Position.prototype, "location", void 0);
 __decorate([
-    (0, mongoose_1.Prop)(),
+    (0, mongoose_1.Prop)({
+        default: new Date()
+    }),
     __metadata("design:type", Date)
 ], Position.prototype, "timestamp", void 0);
 __decorate([

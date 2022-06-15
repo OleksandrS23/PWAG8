@@ -21,6 +21,7 @@ const users_service_1 = require("./../users/users.service");
 const parse_object_id_pipe_1 = require("../utils/parse-object-id.pipe");
 const vehicles_service_1 = require("../vehicles/vehicles.service");
 const positions_service_1 = require("../positions/positions.service");
+const geolib_1 = require("geolib");
 let RotesService = class RotesService {
     constructor(roteModel, vehicleService, userService, positionService) {
         this.roteModel = roteModel;
@@ -105,19 +106,108 @@ let RotesService = class RotesService {
     async findOne(id, user) {
         var filter = {};
         if (!user.admin) {
-            Object.assign(filter, { user: user.id });
+            Object.assign(filter, { user: new mongoose_1.default.Types.ObjectId(user.id) });
         }
-        Object.assign(filter, { _id: id });
-        const rote = await this.roteModel
-            .findOne(filter)
-            .populate({ path: 'user', select: '_id name userType' })
-            .populate({ path: 'vehicle', populate: { path: 'tipo' } });
-        if (!rote) {
+        Object.assign(filter, { _id: new mongoose_1.default.Types.ObjectId(id) });
+        const rote = await this.roteModel.aggregate([
+            {
+                $match: filter,
+            },
+            {
+                $lookup: {
+                    from: 'users',
+                    localField: 'user',
+                    foreignField: '_id',
+                    as: 'user',
+                },
+            },
+            {
+                $unwind: '$user',
+            },
+            {
+                $lookup: {
+                    from: 'vehicles',
+                    localField: 'vehicle',
+                    foreignField: '_id',
+                    as: 'vehicle',
+                },
+            },
+            {
+                $unwind: '$vehicle',
+            },
+            {
+                $lookup: {
+                    from: 'vehicletypes',
+                    localField: 'vehicle.tipo',
+                    foreignField: '_id',
+                    as: 'vehicle.tipo',
+                },
+            },
+            {
+                $unwind: '$vehicle.tipo',
+            },
+            {
+                $lookup: {
+                    from: 'positions',
+                    localField: '_id',
+                    foreignField: 'rote',
+                    as: 'positions',
+                },
+            },
+            {
+                $project: {
+                    _id: 1,
+                    year: 1,
+                    month: 1,
+                    day: 1,
+                    cost: 1,
+                    finish_flag: 1,
+                    user: {
+                        _id: 1,
+                        email: 1,
+                        name: 1,
+                    },
+                    vehicle: {
+                        _id: 1,
+                        nQuadro: 1,
+                        tipo: 1,
+                        estado: 1,
+                        lastPosition: 1,
+                        reservada: 1,
+                        tempoReservada: 1,
+                        utilizadorReserva: 1,
+                    },
+                    positions: 1,
+                },
+            },
+        ]);
+        if (!rote && !rote[0]) {
             throw new common_1.NotFoundException({
                 message: "The Rote doesn't exists, please enter a valid Rote",
             });
         }
-        return rote;
+        var currentPoint = null;
+        var distance = 0;
+        var maxTime = null;
+        var minTime = null;
+        if (rote[0].positions)
+            rote[0].positions.forEach((p) => {
+                if (!maxTime || p.createdAt > maxTime)
+                    maxTime = p.createdAt;
+                if (!minTime || p.createdAt < minTime)
+                    minTime = p.createdAt;
+                p.location.forEach((l) => {
+                    if (!currentPoint)
+                        currentPoint = l.coordinates;
+                    else
+                        distance += (0, geolib_1.getDistance)({ latitude: currentPoint[1], longitude: currentPoint[0] }, { latitude: l.coordinates[1], longitude: l.coordinates[0] });
+                });
+            });
+        rote[0].distance = distance;
+        rote[0].duration = Math.round((maxTime - minTime) / 1000);
+        rote[0].initialDateRote = minTime;
+        rote[0].finalDateRote = maxTime;
+        return rote[0];
     }
     async closeRoute(id, user, position) {
         const roteIsOpen = await this.roteModel.find({
