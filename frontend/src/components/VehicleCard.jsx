@@ -1,4 +1,4 @@
-import { Badge } from 'react-bootstrap';
+import { Badge, Col, Row } from 'react-bootstrap';
 import '../styles/vehicles.css';
 
 import cykelIcon from '../files/cykel_icon.png'
@@ -14,33 +14,35 @@ function VehicleCard({ vehicle }) {
                 return "success"
         }
     }
-    return <div className="vehicle-card">
-        <div>
-            <img width="60" src={cykelIcon} alt="Bicicleta" />
-        </div>
-        <div>
+    return <Row className="vehicle-card">
+        <Col className="img d-none d-sm-block">
+            <img width="80%" src={cykelIcon} alt="Bicicleta" />
+        </Col>
+        <Col xs={6} md={5}>
             <div>
                 <b>Quadro: </b>
                 {vehicle.nQuadro}
             </div>
-            <div>
+            {/*<div>
                 <b>Tipo: </b>
+                <br/>
                 {vehicle.tipo?.nome || "-"}
-            </div>
+            </div>*/}
             <div>
                 <b>Taxa: </b>
+                <br/>
                 {vehicle.tipo?.valor || 0}€
             </div>
-        </div>
-        <div style={{ textAlign: "center" }}>
+        </Col>
+        <Col style={{ textAlign: "center" }} xs={4} md={4}>
             <div>
                 <b>Estado:</b>
             </div>
             <div>
                 <Badge pill bg={getEstadoCor()}>{vehicle.estado || "Disponível"}</Badge>
             </div>
-        </div>
-    </div>
+        </Col>
+    </Row>
 }
 
 export default VehicleCard;
