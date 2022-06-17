@@ -21,15 +21,19 @@ const distance_filter_params_dto_1 = require("./dto/distance-filter-params.dto")
 const pagination_params_dto_1 = require("../utils/pagination/pagination-params.dto");
 const parse_object_id_pipe_1 = require("../utils/parse-object-id.pipe");
 const jwt_auth_guard_1 = require("../auth/jwt-auth.guard");
+const socket_service_1 = require("../websocket/socket.service");
 let VehiclesController = class VehiclesController {
-    constructor(vehicleService) {
+    constructor(vehicleService, socket) {
         this.vehicleService = vehicleService;
+        this.socket = socket;
     }
     async create(createVehicleDto, { user }) {
         if (!user.admin)
             throw new common_1.MethodNotAllowedException();
-        else
+        else {
+            this.socket.socket.emit("newVehicle", createVehicleDto.lastPosition);
             return this.vehicleService.create(createVehicleDto);
+        }
     }
     async findAll({ page, perPage, nQuadro }, { latitude, longitude, maxDistance }) {
         return this.vehicleService.findAll(page, perPage, latitude || null, longitude || null, maxDistance || null, nQuadro || null);
@@ -123,7 +127,8 @@ __decorate([
 ], VehiclesController.prototype, "remove", null);
 VehiclesController = __decorate([
     (0, common_1.Controller)('vehicles'),
-    __metadata("design:paramtypes", [vehicles_service_1.VehiclesService])
+    __metadata("design:paramtypes", [vehicles_service_1.VehiclesService,
+        socket_service_1.SocketService])
 ], VehiclesController);
 exports.VehiclesController = VehiclesController;
 //# sourceMappingURL=vehicles.controller.js.map
