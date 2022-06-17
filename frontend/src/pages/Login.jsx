@@ -2,11 +2,12 @@ import React from "react";
 import { Button, Form } from "react-bootstrap";
 import "../styles/login.css";
 import { useForm } from "react-hook-form";
+import PropTypes from 'prop-types'
 
 import { connect } from 'react-redux';
 import { login } from '../store/actions/auth';
 
-function Login(props) {
+function Login({ login }) {
     const {
         register,
         handleSubmit,
@@ -14,7 +15,7 @@ function Login(props) {
     } = useForm();
 
     const onSubmit = (data) => {
-        props.login(data.email, data.password, err => {
+        login(data.email, data.password, err => {
             if (err)
                 alert(err)
         })
@@ -64,6 +65,10 @@ function mapDispatchToProp(dispatch) {
             dispatch(action)
         }
     }
+}
+
+Login.propTypes = {
+    login: PropTypes.func
 }
 
 export default connect(mapStateToProps, mapDispatchToProp)(Login)

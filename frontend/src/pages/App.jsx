@@ -13,7 +13,7 @@ import ListVehicles from './Vehicles/ListVehicles';
 import AddVehicle from './Vehicles/AddVehicle';
 import UpdVehicle from './Vehicles/UpdVehicle';
 
-function App(props) {
+function App() {
     return <div style={{ display: "flex", flexDirection: "row" }}>
         <Router>
             <Menu />

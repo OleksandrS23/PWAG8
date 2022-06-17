@@ -1,6 +1,7 @@
 import { Badge, Col, Row } from 'react-bootstrap';
 import '../styles/vehicles.css';
 import { useNavigate } from 'react-router-dom';
+import PropTypes from 'prop-types'
 
 import cykelIcon from '../files/cykel_icon.png'
 
@@ -46,6 +47,10 @@ function VehicleCard({ vehicle }) {
             </div>
         </Col>
     </Row>
+}
+
+VehicleCard.propTypes = {
+    vehicle: PropTypes.string
 }
 
 export default VehicleCard;
