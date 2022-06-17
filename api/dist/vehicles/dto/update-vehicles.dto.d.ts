@@ -6,5 +6,4 @@ export declare class UpdateVehiclesDto {
     tempoReservada: number;
     utilizadorReserva: mongoose.Types.ObjectId;
     lastPosition: Location;
-    tipo: mongoose.Types.ObjectId;
 }

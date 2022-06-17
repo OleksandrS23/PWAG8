@@ -10,7 +10,7 @@ function AddVehicle() {
     let navigate = useNavigate();
 
     function GetVehiclesType() {
-        return useQuery("vehicles", async () => {
+        return useQuery("vehicleType", async () => {
             const { data } = await api.getData("vehicleType", {})
             return data;
         });
@@ -18,9 +18,7 @@ function AddVehicle() {
 
     const onSubmit = data => {
         api.postData("vehicles", data)
-            .then(res => {
-                navigate("/vehicles")
-            })
+            .then(() => navigate("/vehicles"))
             .catch(alert)
     };
 
@@ -57,9 +55,9 @@ function AddVehicle() {
                             <Form.Label>Estado:</Form.Label>
                             <Form.Select disabled>
                                 <option disabled>Seleccionar um estado</option>
-                                <option valur="Disponível">Disponível</option>
-                                <option valur="Ocupada" disabled>Ocupada</option>
-                                <option valur="Avariada">Avariada</option>
+                                <option value="Disponível">Disponível</option>
+                                <option value="Ocupada" disabled>Ocupada</option>
+                                <option value="Avariada">Avariada</option>
                             </Form.Select>
                         </Form.Group>
                     </Form>
