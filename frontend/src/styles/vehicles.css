@@ -7,6 +7,7 @@
     border-radius: 1rem;
     box-shadow: .1rem .3rem 1rem gray;
     margin: .5rem;
+    font-size: normal;
 }
 
 .vehicle-card > * {
@@ -14,4 +15,10 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
+}
+
+.vehicle-card > .img{
+    padding: 2%;
+    display: flex;
+    align-items: flex-start !important;
 }
