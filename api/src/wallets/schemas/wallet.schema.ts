@@ -6,10 +6,16 @@ import { User } from 'src/users/schemas/user.schema';
 export class Wallet extends Document {
 
   @Prop()
-  date: Date;
+  name: string;
 
   @Prop()
-  name: string;
+  cardNumber: number;
+
+  @Prop()
+  validDate: string;
+
+  @Prop()
+  cvc: number;
 
   @Prop({
     type: mongoose.Schema.Types.ObjectId,

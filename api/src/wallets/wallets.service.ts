@@ -17,7 +17,12 @@ export class WalletsService {
     if (!isValidObjectId(createWalletDto.user)) {
       throw new BadRequestException('Invalid ObjectId');
     }
-    const createdWallet = new this.walletModel({...createWalletDto, date: new Date()});
+    const {validDate} =createWalletDto;
+    const arr = validDate.split("/");
+    if(+arr[0] <= 0 || +arr[0] >= 13 || +arr[1] <=0 || +arr[1] > 31){
+      throw new BadRequestException("Invalid Card Date")
+    }
+    const createdWallet = new this.walletModel({...createWalletDto});
     return createdWallet.save();
   }
 
@@ -29,7 +34,7 @@ export class WalletsService {
     return this.walletModel.findById(id).populate("user");
   }
 
-  async findOneByUser(id: string) {
+  async findByUser(id: string) {
     return this.walletModel.find({user:id});
   }
 
