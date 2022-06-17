@@ -24,6 +24,7 @@ export class VehiclesService {
     latitude?: number,
     longitude?: number,
     maxDistance?: number,
+    nQuadro?: string,
   ) {
     let findParams = {};
     if (!!latitude && !!longitude && !!maxDistance) {
@@ -39,6 +40,7 @@ export class VehiclesService {
         },
       };
     }
+    if (nQuadro) findParams['nQuadro'] = { $regex: nQuadro, $options: 'i' };
 
     const query = this.vehicleModel.find(findParams);
 

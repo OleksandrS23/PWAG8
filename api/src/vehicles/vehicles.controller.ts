@@ -37,15 +37,16 @@ export class VehiclesController {
   @UseGuards(JwtAuthGuard)
   @Get()
   async findAll(
-    @Query() { page, perPage }: PaginationParamsDto,
-    @Query() { latitude, longitude, maxDistance }: DistanceFilterParamsDto,
+    @Query() { page, perPage, nQuadro }: PaginationParamsDto,
+    @Query() { latitude, longitude, maxDistance }: DistanceFilterParamsDto
   ) {
     return this.vehicleService.findAll(
       page,
       perPage,
-      latitude,
-      longitude,
-      maxDistance,
+      latitude || null,
+      longitude || null,
+      maxDistance || null,
+      nQuadro || null,
     );
   }
 

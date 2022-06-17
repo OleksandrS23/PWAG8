@@ -1,4 +1,4 @@
-import { IsNumber, Min, IsOptional, Max } from 'class-validator';
+import { IsNumber, Min, IsOptional, Max, IsString } from 'class-validator';
 import { Type } from 'class-transformer';
 
 export class PaginationParamsDto {
@@ -14,4 +14,9 @@ export class PaginationParamsDto {
   @Min(1)
   @Max(50)
   perPage: number = 15;
+
+  @IsOptional()
+  @Type(() => String)
+  @IsString()
+  nQuadro: string;
 }

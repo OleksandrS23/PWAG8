@@ -33,5 +33,11 @@ __decorate([
     (0, class_validator_1.Max)(50),
     __metadata("design:type", Number)
 ], PaginationParamsDto.prototype, "perPage", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_transformer_1.Type)(() => String),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], PaginationParamsDto.prototype, "nQuadro", void 0);
 exports.PaginationParamsDto = PaginationParamsDto;
 //# sourceMappingURL=pagination-params.dto.js.map
