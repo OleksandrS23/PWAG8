@@ -4,33 +4,31 @@ import api from "../../store/helpers/api";
 import {
     useQuery
 } from "react-query";
-import { Button, Col, Form, Row } from "react-bootstrap";
+import { Button, Col, Form, FormControl, Row } from "react-bootstrap";
 import { useState } from "react";
 
-import _ from 'lodash';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faAdd, faSearch } from "@fortawesome/free-solid-svg-icons";
+import { faAdd } from "@fortawesome/free-solid-svg-icons";
 import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 
 function ListVehicles() {
+    const [pesquisa, setPesquisa] = useState(null);
     const [page, setPage] = useState(1);
     const [perPage, setPerPage] = useState(8);
     const { status, data, error } = GetVehicles();
-    const [pesquisa, setPesquisa] = useState();
     let navigate = useNavigate();
 
     function GetVehicles() {
-        return useQuery(["vehicles", page], async () => {
-            const { data } = await api.getData("vehicles", { page: page, perPage: perPage })
+        return useQuery(["vehicles", page, pesquisa, perPage], async () => {
+            const { data } = await api.getData("vehicles", { page: page, perPage: perPage, nQuadro: pesquisa })
             return data;
         });
     }
 
-    function reducePesquisa(el) {
-        if (!pesquisa)
-            return true
-        return el.nQuadro.includes(pesquisa);
-    }
+    useEffect(() => {
+        setPage(1);
+    }, [pesquisa])
 
     return <Row>
         <Col>
@@ -52,7 +50,7 @@ function ListVehicles() {
                 ) : status === "error" ? (
                     <span>Error: {error.message}</span>
                 ) :
-                    _.filter(data, reducePesquisa).map(v => <Col xl={4} md={6} xs={12}><VehicleCard vehicle={v} /></Col>)
+                    data.map(v => <Col xl={4} md={6} xs={12}><VehicleCard vehicle={v} /></Col>)
                 }
             </Row>
             <Row>
@@ -61,6 +59,11 @@ function ListVehicles() {
                     <Button variant="outline-primary" onClick={e => setPage(p => p - 1)} disabled={page <= 1} >{"<"}</Button>
                     <span> Página {page} </span>
                     <Button variant="outline-primary" onClick={e => setPage(p => p + 1)} disabled={!data || data.length < perPage} >{">"}</Button>
+                    <br />
+                    <small>
+                        Veículos por página:
+                        <FormControl type="number" min={1} step={1} value={perPage} onChange={({ target }) => setPerPage(target.value)} style={{ width: "4rem", margin: "1rem", display: "inline-block" }} />
+                    </small>
                 </center>
             </Row>
         </Col>

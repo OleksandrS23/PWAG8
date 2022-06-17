@@ -25,7 +25,7 @@ let VehiclesService = class VehiclesService {
         const createdVehicle = new this.vehicleModel(createVehicleDto);
         return createdVehicle.save();
     }
-    async findAll(page, perPage, latitude, longitude, maxDistance) {
+    async findAll(page, perPage, latitude, longitude, maxDistance, nQuadro) {
         let findParams = {};
         if (!!latitude && !!longitude && !!maxDistance) {
             findParams = {
@@ -40,6 +40,8 @@ let VehiclesService = class VehiclesService {
                 },
             };
         }
+        if (nQuadro)
+            findParams['nQuadro'] = { $regex: nQuadro, $options: 'i' };
         const query = this.vehicleModel.find(findParams);
         const results = await query
             .clone()

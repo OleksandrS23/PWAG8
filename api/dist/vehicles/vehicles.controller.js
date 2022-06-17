@@ -31,8 +31,8 @@ let VehiclesController = class VehiclesController {
         else
             return this.vehicleService.create(createVehicleDto);
     }
-    async findAll({ page, perPage }, { latitude, longitude, maxDistance }) {
-        return this.vehicleService.findAll(page, perPage, latitude, longitude, maxDistance);
+    async findAll({ page, perPage, nQuadro }, { latitude, longitude, maxDistance }) {
+        return this.vehicleService.findAll(page, perPage, latitude || null, longitude || null, maxDistance || null, nQuadro || null);
     }
     async getVehiclesPerArea({ latitude, longitude, maxDistance }) {
         return this.vehicleService.getVehiclesPerRange(latitude, longitude, maxDistance);
