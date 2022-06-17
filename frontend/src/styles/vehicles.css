@@ -10,6 +10,11 @@
     font-size: normal;
 }
 
+.vehicle-card:hover{
+    cursor: pointer;
+    opacity: .7;
+}
+
 .vehicle-card > * {
     padding: 0rem 1rem;
     display: flex;

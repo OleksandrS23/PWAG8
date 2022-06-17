@@ -1,9 +1,12 @@
 import { Badge, Col, Row } from 'react-bootstrap';
 import '../styles/vehicles.css';
+import { useNavigate } from 'react-router-dom';
 
 import cykelIcon from '../files/cykel_icon.png'
 
 function VehicleCard({ vehicle }) {
+    let navigate = useNavigate();
+
     function getEstadoCor() {
         switch (vehicle.estado) {
             case "Ocupada":
@@ -14,7 +17,7 @@ function VehicleCard({ vehicle }) {
                 return "success"
         }
     }
-    return <Row className="vehicle-card">
+    return <Row className="vehicle-card" onClick={e => navigate("/vehicles/" + vehicle._id)}>
         <Col className="img d-none d-sm-block">
             <img width="80%" src={cykelIcon} alt="Bicicleta" />
         </Col>
@@ -30,7 +33,7 @@ function VehicleCard({ vehicle }) {
             </div>*/}
             <div>
                 <b>Taxa: </b>
-                <br/>
+                <br />
                 {vehicle.tipo?.valor || 0}€
             </div>
         </Col>
