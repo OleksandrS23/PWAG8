@@ -17,9 +17,7 @@ export declare class RotesController {
     }, never>, never>[]>;
     findOne(id: string, { user }: {
         user: any;
-    }): Promise<import("./schema/rote.schema").Rote & {
-        _id: any;
-    }>;
+    }): Promise<any>;
     closeRoute(id: string, createPositionDto: CreatePositionDto, { user }: {
         user: any;
     }): Promise<boolean>;

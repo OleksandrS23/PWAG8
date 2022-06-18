@@ -19,10 +19,13 @@ import { DistanceFilterParamsDto } from './dto/distance-filter-params.dto';
 import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
 import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { SocketService } from 'src/websocket/socket.service';
 
 @Controller('vehicles')
 export class VehiclesController {
-  constructor(private readonly vehicleService: VehiclesService) {}
+  constructor(
+    private readonly vehicleService: VehiclesService,
+    private readonly socket: SocketService) {}
 
   @UseGuards(JwtAuthGuard)
   @Post()
@@ -31,21 +34,25 @@ export class VehiclesController {
     @Request() { user },
   ) {
     if (!user.admin) throw new MethodNotAllowedException();
-    else return this.vehicleService.create(createVehicleDto);
+    else {
+      this.socket.socket.emit("newVehicle", createVehicleDto.lastPosition)
+      return this.vehicleService.create(createVehicleDto);
+    }
   }
 
   @UseGuards(JwtAuthGuard)
   @Get()
   async findAll(
-    @Query() { page, perPage }: PaginationParamsDto,
-    @Query() { latitude, longitude, maxDistance }: DistanceFilterParamsDto,
+    @Query() { page, perPage, nQuadro }: PaginationParamsDto,
+    @Query() { latitude, longitude, maxDistance }: DistanceFilterParamsDto
   ) {
     return this.vehicleService.findAll(
       page,
       perPage,
-      latitude,
-      longitude,
-      maxDistance,
+      latitude || null,
+      longitude || null,
+      maxDistance || null,
+      nQuadro || null,
     );
   }
 

@@ -1,12 +1,12 @@
 
-import Maps from '../components/Maps';
+import Maps from '../../components/Maps';
 import { Col, Form, InputGroup, Row, Button } from "react-bootstrap";
-import api from "../store/helpers/api";
-import drawAreas from '../utils/drawAreas';
+import api from "../../store/helpers/api";
+import drawAreas from '../../utils/drawAreas';
 import { useQuery } from "react-query";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import '../styles/areas.css';
+import '../../styles/areas.css';
 import { useNavigate } from 'react-router-dom';
 
 function AddArea(props){
@@ -19,31 +19,21 @@ function AddArea(props){
     } = useForm();
     
     const onSubmit = (data) => {
-       const object = {
-            'name': data.name,
-            'price': data.price,
+        console.log(data)
+        const {name, price} = data;
+        const obj = {
+            'name' : name,
+            'price' : parseFloat(price),
             'polygon': {
                 'type': 'Polygon',
                 'coordinates': []
             }
-       };
-       saveArea(object)
+        }
+        api.postData("areas", obj)
+            .then(() => navigate("/areas"))
+            .catch(alert) 
     };
 
-    
-    //Save Area
-    async function saveArea(object){
-        console.log(object)
-       await api.postData("areas", object)
-                .then((value) => {
-                    navigate("/areas");
-                })
-                .catch((e) => {
-                    alert(e.response.data.message)
-                })
-       
-
-    }
 
     //Get all areas
     function GetAllAreas() {
@@ -78,12 +68,12 @@ function AddArea(props){
                                 {errors.name?.type === "required" && "Nome da Área é obrigatória!"}
                             </p>
                             <Form.Label>Preço:</Form.Label>
-                            <Form.Control type="number"
-                                        placeholder="Insira o preço da área"
+                            <Form.Control placeholder="Insira o preço da área"
                                         className="form-input" 
-                                        {...register("price", {required: true})}/>
+                                        {...register("price", {required: true, min: 0.001, maxLength: 4})}/>
                             <p style={{ color: "red" }}>
                                 {errors.price?.type === "required" && "Valor da Area é obrigatória!"}
+                                {errors.price?.type === "maxLength" && "Valor só pode ter 4 digitos com o '.'."}
                             </p>
                             <Button type="submit"
                                     className="btn-submit">GUARDAR</Button>

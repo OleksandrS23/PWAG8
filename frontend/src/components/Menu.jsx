@@ -6,7 +6,7 @@ import { faArrowLeft, faArrowRight, faBiking, faChartLine, faGlobe, faUser } fro
 import { Button } from 'react-bootstrap';
 import { useState } from 'react';
 
-function Menu(props) {
+function Menu() {
     const [open, setOpen] = useState(false);
     let navigate = useNavigate();
 

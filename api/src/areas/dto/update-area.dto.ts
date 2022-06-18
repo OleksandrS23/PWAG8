@@ -1,27 +1,12 @@
 import { IsEnum, IsNotEmpty, IsOptional, IsPositive } from 'class-validator';
-
-class Coordinate {
-  @IsNotEmpty()
-  coordinates: Array<[number, number]>;
-}
-
-class Polygon {
-  @IsNotEmpty()
-  @IsEnum({ type: 'Polygon' })
-  type: string;
-
-  @IsNotEmpty()
-  coordinates: Array<Coordinate>;
-}
+import { Transform } from 'class-transformer';
 
 export class UpdateAreaDto {
   @IsNotEmpty()
   name: string;
 
+  @Transform(({ value }) => parseFloat(value))
   @IsNotEmpty()
   @IsPositive()
   price: string;
-
-  @IsNotEmpty()
-  polygon: Polygon;
 }

@@ -97,7 +97,9 @@ export class AreaService {
         throw new InternalServerErrorException(err);
       });
 
-    return area;
+    return this.areaModel.findByIdAndUpdate({ _id: id }, updateAreaDto, {
+      new: true,
+    });
   }
 
   //Delete the Rote

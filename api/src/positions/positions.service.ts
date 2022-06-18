@@ -11,6 +11,8 @@ import { Location } from 'src/utils/location.schema';
 import { getDistanceBetweenPoints } from 'get-distance-between-points';
 import { UpdateRoteDto } from 'src/rotes/dto/update-rote.dto';
 
+const _ = require('lodash');
+
 @Injectable()
 export class PositionsService {
   constructor(
@@ -97,19 +99,25 @@ export class PositionsService {
         {
           rote: parseObject.transform(rote),
         },
-        '_id location',
+        '_id location timestamp',
       )
       .exec();
 
     return {
       rote: r[0],
-      locations: p.map(function (obj) {
-        return obj.location.map(function (cord) {
-          return cord.coordinates.map(function (xAndY) {
-            return xAndY;
+      locations: _.flattenDepth(
+        p.map(function (obj) {
+          return obj.location.map(function (cord) {
+            return {
+              timestamp: obj.timestamp,
+              point: cord.coordinates.map(function (xAndY) {
+                return xAndY;
+              }),
+            };
           });
-        });
-      }),
+        }),
+        1,
+      ),
     };
   }
 

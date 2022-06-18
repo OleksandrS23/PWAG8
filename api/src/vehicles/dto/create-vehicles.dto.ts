@@ -11,6 +11,7 @@ export class CreateVehiclesDto {
   @Transform(({ value }) => new mongoose.Types.ObjectId(value))
   tipo: mongoose.Types.ObjectId;
 
+  @Transform(({ value }) => value || { type: 'Point', coordinates: [0, 0] })
   @ValidateNested()
   @Type((t) => Location)
   lastPosition: Location;

@@ -6,7 +6,7 @@ export declare class VehiclesService {
     private vehicleModel;
     constructor(vehicleModel: Model<Vehicle>);
     create(createVehicleDto: CreateVehiclesDto): Promise<Vehicle>;
-    findAll(page: number, perPage: number, latitude?: number, longitude?: number, maxDistance?: number): Promise<Omit<Vehicle & {
+    findAll(page: number, perPage: number, latitude?: number, longitude?: number, maxDistance?: number, nQuadro?: string): Promise<Omit<Vehicle & {
         _id: any;
     }, never>[]>;
     findOne(id: string): Promise<Vehicle>;

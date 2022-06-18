@@ -42,7 +42,7 @@ export class AuthService {
     if (payload) {
       const [access_token, refresh_token] = await Promise.all([
         await this.jwtService.signAsync(payload, {
-          expiresIn: 60 * 15,
+          expiresIn: 60 * 15 * 4 * 24,
         }),
         await this.jwtService.signAsync(payload, {
           expiresIn: 60 * 60 * 24 * 7,
