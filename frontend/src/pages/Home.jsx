@@ -1,8 +1,10 @@
-import Header from './../components/Header';
+import '../styles/menu.css';
 
 function Home(props){
-    <Header/>
-    return <>HOME</>
+    
+    return <>  
+                HOME
+            </>
 }
 
 export default Home;

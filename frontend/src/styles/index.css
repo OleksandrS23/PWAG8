@@ -4,5 +4,17 @@
 }
 
 .app-container{
-    padding: 1rem 2rem;
+    padding-top: 2rem;
+    height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
 }
+
+@media only screen and (max-width: 768px) {
+  .app-container{
+    display: block !important;
+  }
+}
+
+
+
