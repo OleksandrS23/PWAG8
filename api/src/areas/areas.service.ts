@@ -27,7 +27,9 @@ export class AreaService {
 
   //Create a Area
   async create(createAreaDto: CreateAreaDto): Promise<Area> {
+    var randomColor = Math.floor(Math.random() * 16777215).toString(16);
     const createArea = new this.areaModel(createAreaDto);
+    createArea.color = '#' + randomColor;
     return createArea.save();
   }
 

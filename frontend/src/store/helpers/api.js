@@ -42,7 +42,7 @@ const postData = (endpoint, data) => {
                 resolve(r);
             })
             .catch((err) => {
-                reject(new Error(err))
+                reject(err)
             })
     });
 };

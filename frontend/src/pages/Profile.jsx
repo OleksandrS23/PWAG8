@@ -1,5 +1,10 @@
+import Header from '../components/Header';
+
 function Profile(props){
-    return <>PROFILE</>
+    return <>   
+            <Header/>
+            PROFILE
+        </>
 }
 
 export default Profile;

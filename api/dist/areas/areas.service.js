@@ -22,7 +22,9 @@ let AreaService = class AreaService {
         this.areaModel = areaModel;
     }
     async create(createAreaDto) {
+        var randomColor = Math.floor(Math.random() * 16777215).toString(16);
         const createArea = new this.areaModel(createAreaDto);
+        createArea.color = '#' + randomColor;
         return createArea.save();
     }
     async findAll(page, perPage) {
