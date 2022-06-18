@@ -9,10 +9,14 @@ import { PositionsModule } from './positions/positions.module';
 import { RotesModule } from './rotes/rotes.module';
 import { AreaModule } from './areas/aeras.module';
 import 'dotenv/config';
+import { AppGateway } from './websocket/app.gateway';
+import { SocketModule } from './websocket/socket.module';
 
 @Module({
+  providers: [AppGateway],
   imports: [
     UsersModule,
+    SocketModule,
     VehicleTypeModule,
     VehiclesModule,
     RotesModule,

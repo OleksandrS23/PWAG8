@@ -38,12 +38,12 @@ const postData = (endpoint, data) => {
             },
             data: qs.stringify(data)
         })
-            .then((r) => {
-                resolve(r);
-            })
-            .catch((err) => {
-                reject(err)
-            })
+        .then((r) => {
+            resolve(r);
+        })
+        .catch((err) => {
+            reject(err)
+        })
     });
 };
 
@@ -51,6 +51,26 @@ const putData = (endpoint, data) => {
     return new Promise((resolve, reject) => {
         http({
             method: 'PUT',
+            url: consts.API_URL + endpoint,
+            headers: {
+                'Authorization': "Bearer " + store.getState().auth.token,
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            data: qs.stringify(data)
+        })
+            .then((r) => {
+                resolve(r);
+            })
+            .catch((err) => {
+                reject(new Error(err))
+            })
+    });
+};
+
+const patchData = (endpoint, data) => {
+    return new Promise((resolve, reject) => {
+        http({
+            method: 'PATCH',
             url: consts.API_URL + endpoint,
             headers: {
                 'Authorization': "Bearer " + store.getState().auth.token,
@@ -92,5 +112,6 @@ export default {
     getData: getData,
     postData: postData,
     putData: putData,
+    patchData: patchData,
     delData: delData
 }

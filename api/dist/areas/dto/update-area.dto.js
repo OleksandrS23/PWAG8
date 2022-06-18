@@ -11,23 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.UpdateAreaDto = void 0;
 const class_validator_1 = require("class-validator");
-class Coordinate {
-}
-__decorate([
-    (0, class_validator_1.IsNotEmpty)(),
-    __metadata("design:type", Array)
-], Coordinate.prototype, "coordinates", void 0);
-class Polygon {
-}
-__decorate([
-    (0, class_validator_1.IsNotEmpty)(),
-    (0, class_validator_1.IsEnum)({ type: 'Polygon' }),
-    __metadata("design:type", String)
-], Polygon.prototype, "type", void 0);
-__decorate([
-    (0, class_validator_1.IsNotEmpty)(),
-    __metadata("design:type", Array)
-], Polygon.prototype, "coordinates", void 0);
+const class_transformer_1 = require("class-transformer");
 class UpdateAreaDto {
 }
 __decorate([
@@ -35,13 +19,10 @@ __decorate([
     __metadata("design:type", String)
 ], UpdateAreaDto.prototype, "name", void 0);
 __decorate([
+    (0, class_transformer_1.Transform)(({ value }) => parseFloat(value)),
     (0, class_validator_1.IsNotEmpty)(),
     (0, class_validator_1.IsPositive)(),
     __metadata("design:type", String)
 ], UpdateAreaDto.prototype, "price", void 0);
-__decorate([
-    (0, class_validator_1.IsNotEmpty)(),
-    __metadata("design:type", Polygon)
-], UpdateAreaDto.prototype, "polygon", void 0);
 exports.UpdateAreaDto = UpdateAreaDto;
 //# sourceMappingURL=update-area.dto.js.map

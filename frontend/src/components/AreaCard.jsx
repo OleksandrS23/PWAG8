@@ -5,9 +5,11 @@ import '../styles/areas.css';
 import { useState } from 'react';
 import api from "../store/helpers/api";
 import { useQuery } from "react-query";
+import { useNavigate } from 'react-router-dom';
 
 
 function AreaCard(props){
+    let navigate = useNavigate();
     const [displaySubCard, setDisplaySubCard] = useState(false);
 
     function openCloseTask(task){
@@ -30,7 +32,7 @@ function AreaCard(props){
                 <div className={displaySubCard ? 'area-card-btn open' : 'area-card-btn close'}>
                     <button onClick={()=>openCloseTask(displaySubCard)}><FontAwesomeIcon icon={faChevronRight} /></button>
                     <div style={{display: displaySubCard ? 'flex' : 'none' }}>
-                        <button className="area-card-btn-spec update" onClick={(e)=>{console.log(e)}}>
+                        <button className="area-card-btn-spec update" onClick={(e)=>{navigate('/areas/' + props.areaInfo._id)}}>
                             <FontAwesomeIcon icon={faPen} />
                             <span className="labels">Atualizar</span>
                         </button>

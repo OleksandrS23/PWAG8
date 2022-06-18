@@ -73,7 +73,9 @@ let AreaService = class AreaService {
             .catch(function (err) {
             throw new common_1.InternalServerErrorException(err);
         });
-        return area;
+        return this.areaModel.findByIdAndUpdate({ _id: id }, updateAreaDto, {
+            new: true,
+        });
     }
     async remove(id) {
         return this.areaModel.findByIdAndDelete({ _id: id });

@@ -1,13 +1,13 @@
 import { connect } from 'react-redux';
-import Maps from '../components/Maps';
+import Maps from '../../components/Maps';
 import { useState } from "react";
 import { Col, Form, Row } from "react-bootstrap";
 import { useQuery } from "react-query";
-import api from "../store/helpers/api";
-import AreaCard from '../components/AreaCard';
+import api from "../../store/helpers/api";
+import AreaCard from '../../components/AreaCard';
 import _ from 'lodash';
 import { useNavigate } from 'react-router-dom';
-import drawAreas from '../utils/drawAreas';
+import drawAreas from '../../utils/drawAreas';
 
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -38,17 +38,18 @@ function Areas(props) {
     }
 
     
-    async function deleteArea(id){
-        const info = await api.delData("areas/" + id, {})
-        if(info.status === 200){
+    function deleteArea(id){
+        api.delData("areas/" + id, {})
+           .then(() => {
             setAreas(areas.filter(function(t){
                 return t._id != id}
             ));
-        }else{
+           })
+           .catch((e) => {
             alert("Algo correu mal ao remover a área.")
-        }
-
+           });
     }
+
 
     return <>
             {status === "loading" ? (

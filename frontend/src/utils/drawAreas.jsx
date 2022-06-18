@@ -2,7 +2,7 @@
 function drawAreas(areas, map, showInfo){
     if (areas != null){
         areas.map((a) => {
-            if(a.polygon != null){
+            if(a.polygon.coordinates != null){
                 const coord = a.polygon.coordinates.map((c) =>{
                 const ll = c.map((latLng) => {
                         return {lat: latLng[1], lng: latLng[0]}

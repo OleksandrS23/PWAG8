@@ -10,6 +10,6 @@ export declare class PositionsController {
         user: any;
     }): Promise<{
         rote: any;
-        locations: number[][][];
+        locations: any;
     }>;
 }

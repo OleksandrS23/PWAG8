@@ -17,6 +17,7 @@ const location_schema_1 = require("../../utils/location.schema");
 class UpdateVehiclesDto {
 }
 __decorate([
+    (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsBoolean)(),
     __metadata("design:type", Boolean)
 ], UpdateVehiclesDto.prototype, "reservada", void 0);
@@ -25,22 +26,20 @@ __decorate([
     __metadata("design:type", String)
 ], UpdateVehiclesDto.prototype, "estado", void 0);
 __decorate([
+    (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.Min)(0),
     __metadata("design:type", Number)
 ], UpdateVehiclesDto.prototype, "tempoReservada", void 0);
 __decorate([
+    (0, class_validator_1.IsOptional)(),
     (0, class_transformer_1.Transform)(({ value }) => new mongoose_1.default.Types.ObjectId(value)),
     __metadata("design:type", mongoose_1.default.Types.ObjectId)
 ], UpdateVehiclesDto.prototype, "utilizadorReserva", void 0);
 __decorate([
+    (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.ValidateNested)(),
     (0, class_transformer_1.Type)((t) => location_schema_1.Location),
     __metadata("design:type", location_schema_1.Location)
 ], UpdateVehiclesDto.prototype, "lastPosition", void 0);
-__decorate([
-    (0, class_validator_1.IsNotEmpty)(),
-    (0, class_transformer_1.Transform)(({ value }) => new mongoose_1.default.Types.ObjectId(value)),
-    __metadata("design:type", mongoose_1.default.Types.ObjectId)
-], UpdateVehiclesDto.prototype, "tipo", void 0);
 exports.UpdateVehiclesDto = UpdateVehiclesDto;
 //# sourceMappingURL=update-vehicles.dto.js.map

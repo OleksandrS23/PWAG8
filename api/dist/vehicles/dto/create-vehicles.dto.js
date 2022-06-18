@@ -26,6 +26,7 @@ __decorate([
     __metadata("design:type", mongoose_1.default.Types.ObjectId)
 ], CreateVehiclesDto.prototype, "tipo", void 0);
 __decorate([
+    (0, class_transformer_1.Transform)(({ value }) => value || { type: 'Point', coordinates: [0, 0] }),
     (0, class_validator_1.ValidateNested)(),
     (0, class_transformer_1.Type)((t) => location_schema_1.Location),
     __metadata("design:type", location_schema_1.Location)
