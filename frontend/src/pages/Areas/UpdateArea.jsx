@@ -1,10 +1,9 @@
 
 import Maps from '../../components/Maps';
-import { Col, Form, InputGroup, Row, Button } from "react-bootstrap";
+import { Form, Button } from "react-bootstrap";
 import api from "../../store/helpers/api";
 import drawAreas from '../../utils/drawAreas';
 import { useQuery } from "react-query";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import '../../styles/areas.css';
 import { useNavigate } from 'react-router-dom';
@@ -61,7 +60,9 @@ function UpdateArea(props){
                           style={{width: '100%'}}>
                         <Form.Group className="mb-3 search">
                             <Form.Label>Nome da Área:</Form.Label>
-                            <Form.Label>{data.name}</Form.Label>
+                            <br />
+                            <Form.Label className="form-custom-label">{data.name}</Form.Label>
+                            <br />
                             <Form.Label>Preço:</Form.Label>
                             <Form.Control placeholder="Insira o preço da área"
                                         className="form-input" 

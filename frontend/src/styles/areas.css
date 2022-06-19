@@ -13,6 +13,8 @@
 
 .ctn-areas{
   display: initial;
+  height: 56vh; 
+  overflow-y: auto;
 }
 .ctn-all-area{
   display: flex; 
@@ -130,6 +132,12 @@
   margin: 1rem 0;
 }
 
+.form-custom-label{
+  padding: 1rem 0rem;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
 @media only screen and (max-width: 381px) {
 
   .area-card-name{
@@ -153,10 +161,12 @@
   .ctn-all-area{
     flex-wrap: wrap; 
   }
-  
+
   .ctn-areas{
     display: flex;
     flex-wrap: wrap;
+    height: 100%;
+    overflow-y: initial;
   }
 
 }

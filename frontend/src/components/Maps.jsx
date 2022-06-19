@@ -2,7 +2,9 @@ import React from "react";
 import '../styles/maps.css';
 import { GoogleMap, useJsApiLoader } from '@react-google-maps/api';
 import * as ReactDOMServer from 'react-dom/server';
-
+import { reduceRight } from "lodash";
+import { useState } from "react";
+import { useEffect } from "react";
 
 const containerStyle = {
   height: '100%',
@@ -15,7 +17,6 @@ const center = {
 };
 
 const options = {
-    zoom: 12,
     zoomControl: false,
     mapTypeControl: false,
     scaleControl: false,
@@ -34,18 +35,44 @@ function Maps(props) {
 
     
     var infoWindow = isLoaded ? new window.google.maps.InfoWindow() : null;
-    const [map, setMap] = React.useState(null);
+    const [map, setMap] = useState(null);
+    const [firstPoint, setFirstPoint] = useState(true);
+    let poly = null;
 
     const onLoad = React.useCallback(function callback(map) {
+        poly = new window.google.maps.Polyline;
         const bounds = new window.google.maps.LatLngBounds(center);
-
         map.fitBounds(bounds);
-        setMap(map)
+
+        if(props.polyline){
+            //initialize a polyline
+            poly = new window.google.maps.Polyline({
+                strokeColor: '#000',
+                strokeOpacity: 1,
+                strokeWeight: 3
+            });
+
+            poly.setMap(map)
+            map.addListener("click", addLatLng);
+        }
+        
+        setMap(map);
     }, []);
 
     const onUnmount = React.useCallback(function callback(map) {
         setMap(null)
     }, []);
+
+    //Add Points in the map
+    function addLatLng(event) {
+        const path = poly.getPath();
+
+        // Because path is an MVCArray, we can simply append a new coordinate
+        // and it will automatically appear.
+        path.push(event.latLng);
+
+        props.getPath(event.latLng.toJSON());
+    }
 
     //Show info of the Area
     function showInfo(event, areaInfo){
@@ -75,7 +102,7 @@ function Maps(props) {
             { /* Child components, such as markers, info windows, etc. */ }
 
             {props.areas != null ? (
-               props.drawAreas(props.areas, map, showInfo)
+                props.drawAreas(props.areas, map, showInfo)
             ) : null}
 
         </GoogleMap>

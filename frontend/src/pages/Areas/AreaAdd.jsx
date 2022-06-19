@@ -1,6 +1,5 @@
-
 import Maps from '../../components/Maps';
-import { Col, Form, InputGroup, Row, Button } from "react-bootstrap";
+import { Form, Button } from "react-bootstrap";
 import api from "../../store/helpers/api";
 import drawAreas from '../../utils/drawAreas';
 import { useQuery } from "react-query";
@@ -11,6 +10,7 @@ import { useNavigate } from 'react-router-dom';
 
 function AddArea(props){
     let navigate = useNavigate();
+    const [polyline, setPolyline] = useState([]);
     const { status, data, error } = GetAllAreas();
     const {
         register,
@@ -19,21 +19,35 @@ function AddArea(props){
     } = useForm();
     
     const onSubmit = (data) => {
-        console.log(data)
         const {name, price} = data;
-        const obj = {
-            'name' : name,
-            'price' : parseFloat(price),
-            'polygon': {
-                'type': 'Polygon',
-                'coordinates': []
+        polyline.push(polyline[0]);
+        if(polyline.length > 1){
+            const arrayPoli = []
+            polyline.map((latlng) => {
+                arrayPoli.push([parseFloat(latlng.lng), parseFloat(latlng.lat)]);
+            })
+            const obj = {
+                'name' : name,
+                'price' : parseFloat(price),
+                'polygon': {
+                    'type': 'Polygon',
+                    'coordinates': [arrayPoli]
+                }
             }
+            api.postData("areas", obj)
+                .then(() => navigate("/areas"))
+                .catch(alert) 
+        }else{
+            alert('Desenho da área é obrigatório.');
         }
-        api.postData("areas", obj)
-            .then(() => navigate("/areas"))
-            .catch(alert) 
+
     };
 
+    //Get Polyline 
+    function pathPolylines (latLng){
+        polyline.push(latLng);
+        setPolyline(polyline);
+    }
 
     //Get all areas
     function GetAllAreas() {
@@ -51,7 +65,10 @@ function AddArea(props){
             ) : (
             <>
             <Maps areas = {data} 
-                  drawAreas = {drawAreas} />
+                  drawAreas = {drawAreas}
+                  polyline
+                  getPath = {pathPolylines}
+                   />
             
             <div className="ctn-all-area">
                 <div className="ctn_search">

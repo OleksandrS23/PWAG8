@@ -6,7 +6,7 @@ export declare class AreaController {
     private readonly areaService;
     constructor(areaService: AreaService);
     create(createAreaDto: CreateAreaDto): Promise<import("./schemas/area.schema").Area>;
-    findAll({ page, perPage }: PaginationParamsDto): Promise<(import("./schemas/area.schema").Area & {
+    findAll({ page, perPage, nQuadro }: PaginationParamsDto): Promise<(import("./schemas/area.schema").Area & {
         _id: any;
     })[]>;
     findOne(id: string): Promise<import("./schemas/area.schema").Area & {
