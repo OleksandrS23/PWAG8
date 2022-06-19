@@ -19,7 +19,7 @@ export class WalletsService {
     }
     const {validDate} =createWalletDto;
     const arr = validDate.split("/");
-    if(+arr[0] <= 0 || +arr[0] >= 13 || +arr[1] <=0 || +arr[1] > 31){
+    if(+arr[0] <= 0 || +arr[0] >= 13 || +arr[1] <=22){
       throw new BadRequestException("Invalid Card Date")
     }
     const createdWallet = new this.walletModel({...createWalletDto});
