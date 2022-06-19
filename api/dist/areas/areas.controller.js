@@ -27,8 +27,8 @@ let AreaController = class AreaController {
     create(createAreaDto) {
         return this.areaService.create(createAreaDto);
     }
-    findAll({ page, perPage }) {
-        return this.areaService.findAll(page, perPage);
+    findAll({ page, perPage, nQuadro }) {
+        return this.areaService.findAll(page, perPage, nQuadro);
     }
     findOne(id) {
         return this.areaService.findOne(id);

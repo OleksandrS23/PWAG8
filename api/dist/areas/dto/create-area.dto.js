@@ -16,6 +16,7 @@ class Coordinate {
 }
 __decorate([
     (0, class_validator_1.IsNotEmpty)(),
+    (0, class_transformer_1.Transform)(({ value }) => [parseFloat(value[0]), parseFloat(value[1])]),
     __metadata("design:type", Array)
 ], Coordinate.prototype, "coordinates", void 0);
 class Polygon {

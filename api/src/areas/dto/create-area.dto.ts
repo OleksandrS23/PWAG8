@@ -3,6 +3,7 @@ import { IsEnum, IsNotEmpty, IsPositive } from 'class-validator';
 
 class Coordinate {
   @IsNotEmpty()
+  @Transform(({ value }) => [parseFloat(value[0]), parseFloat(value[1])])
   coordinates: Array<[number, number]>;
 }
 

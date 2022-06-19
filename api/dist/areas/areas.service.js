@@ -22,13 +22,17 @@ let AreaService = class AreaService {
         this.areaModel = areaModel;
     }
     async create(createAreaDto) {
-        var randomColor = Math.floor(Math.random() * 16777215).toString(16);
+        let n = (Math.random() * 0xfffff * 1000000).toString(16);
+        const randomColor = '#' + n.slice(0, 6);
         const createArea = new this.areaModel(createAreaDto);
-        createArea.color = '#' + randomColor;
+        createArea.color = randomColor;
         return createArea.save();
     }
-    async findAll(page, perPage) {
-        const query = this.areaModel.find();
+    async findAll(page, perPage, areaName) {
+        let findParams = {};
+        if (areaName)
+            findParams['name'] = { $regex: areaName, $options: 'i' };
+        const query = this.areaModel.find(findParams);
         const results = await query
             .clone()
             .skip((page - 1) * perPage)
