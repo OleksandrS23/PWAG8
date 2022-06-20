@@ -22,7 +22,7 @@ export class WalletsController {
       return this.walletsService.findAll();
     }
     else{
-    const wallet = await this.walletsService.findOneByUser(req.user.id);
+    const wallet = await this.walletsService.findByUser(req.user.id);
     if(!wallet) throw new NotFoundException();
     return wallet;
     }
@@ -31,7 +31,7 @@ export class WalletsController {
   @UseGuards(JwtAuthGuard)
   @Get('user/:id')
   async findOneByUser(@Param('id',ParseObjectIdPipe) id:string) {
-    const wallet = await this.walletsService.findOneByUser(id);
+    const wallet = await this.walletsService.findByUser(id);
     if(!wallet) throw new NotFoundException();
     return wallet;
   }
