@@ -36,7 +36,7 @@ function Areas(props) {
 
      useEffect(() => {
         setPage(1);
-    }, [pesquisa])
+    }, [pesquisa, areas])
 
     function deleteArea(id){
         api.delData("areas/" + id, {})
