@@ -7,7 +7,7 @@ export declare class AreaService {
     private areaModel;
     constructor(areaModel: Model<Area>);
     create(createAreaDto: CreateAreaDto): Promise<Area>;
-    findAll(page: number, perPage: number): Promise<(Area & {
+    findAll(page: number, perPage: number, areaName?: string): Promise<(Area & {
         _id: any;
     })[]>;
     checkPointWithinArea(location: Location): Promise<number>;

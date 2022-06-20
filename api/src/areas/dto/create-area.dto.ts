@@ -1,7 +1,9 @@
+import { Transform } from 'class-transformer';
 import { IsEnum, IsNotEmpty, IsPositive } from 'class-validator';
 
 class Coordinate {
   @IsNotEmpty()
+  @Transform(({ value }) => [parseFloat(value[0]), parseFloat(value[1])])
   coordinates: Array<[number, number]>;
 }
 
@@ -18,6 +20,7 @@ export class CreateAreaDto {
   @IsNotEmpty()
   name: string;
 
+  @Transform(({ value }) => parseFloat(value))
   @IsNotEmpty()
   @IsPositive()
   price: number;

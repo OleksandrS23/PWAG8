@@ -17,21 +17,21 @@ function Menu() {
             </div>
             <div className='menu-item' onClick={e => navigate("/")}>
                 <b><FontAwesomeIcon icon={faChartLine} /></b>
-                {open && <span>Home</span>}
+                {open && <span className="span-mobile">Home</span>}
             </div>
-            <div className='menu-item' onClick={e => navigate("/vehicles")}>
-                <b><FontAwesomeIcon icon={faBiking} /></b>
-                {open && <span>Vehicles</span>}
+            <div className='menu-item mob-center' onClick={e => navigate("/vehicles")}>
+                <b className='mob-center'><FontAwesomeIcon icon={faBiking} /></b>
+                {open && <span className="span-mobile">Vehicles</span>}
             </div>
             <div className='menu-item' onClick={e => navigate("/areas")}>
                 <b><FontAwesomeIcon icon={faGlobe} /></b>
-                {open && <span>Areas</span>}
+                {open && <span className="span-mobile">Areas</span>}
             </div>
         </div>
-        <div>
-            <div className='menu-item' onClick={e => navigate("/profile")}>
-                <b><FontAwesomeIcon icon={faUser} /></b>
-                {open && <span>Profile</span>}
+        <div id="ic_profile">
+            <div className='menu-item mob-profile' onClick={e => navigate("/profile")}>
+                <b className='mob-profile'><FontAwesomeIcon icon={faUser} /></b>
+                {open && <span className="span-mobile">Profile</span>}
             </div>
         </div>
     </div >

@@ -26,10 +26,10 @@ export class AreaController {
     return this.areaService.create(createAreaDto);
   }
 
-  @UseGuards(JwtAuthGuard)
+  //@UseGuards(JwtAuthGuard)
   @Get()
-  findAll(@Query() { page, perPage }: PaginationParamsDto) {
-    return this.areaService.findAll(page, perPage);
+  findAll(@Query() { page, perPage, nQuadro }: PaginationParamsDto) {
+    return this.areaService.findAll(page, perPage, nQuadro);
   }
 
   @UseGuards(JwtAuthGuard)
