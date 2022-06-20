@@ -58,12 +58,9 @@ function Areas(props) {
     }
 
     return <>
-            {status === "loading" ? (
-                "Loading..."
-            ) : status === "error" ? (
-                <span>Error: {error.message}</span>
-            ) : (
-            <>
+
+
+            
                 <Maps areas = {areas} 
                     drawAreas = {drawAreas}
                     initDrawMap = {null} />
@@ -80,13 +77,16 @@ function Areas(props) {
                         </button>
                     </div>
                     <div className="ctn-areas">
-                        {
-                            areas.map(v => 
-                                <Col key={v._id} xs={12} className="area-col" >
-                                    <AreaCard key={v._id} 
-                                            areaInfo={v}
-                                            deleteArea={deleteArea} />
-                                </Col>)
+                        {status === "loading" ? (
+                            "Loading..."
+                        ) : status === "error" ? (
+                            <span>Error: {error.message}</span>
+                        ) : areas.map(v =>
+                            <Col key={v._id} xs={12} className="area-col" >
+                                <AreaCard key={v._id}
+                                    areaInfo={v}
+                                    deleteArea={deleteArea} />
+                            </Col>)
                         }
                     </div>
                     <div>
@@ -103,9 +103,6 @@ function Areas(props) {
                         </center>
                     </div>
                 </div>
-            </>
-            )}
-
         </>
 }
 
