@@ -1,8 +1,7 @@
-import React, { Fragment } from "react";
+import React from "react";
 import '../styles/maps.css';
-import { GoogleMap, LoadScript, Marker, Polygon, useJsApiLoader, useLoadScript } from '@react-google-maps/api';
+import { GoogleMap, Polygon, useJsApiLoader } from '@react-google-maps/api';
 import * as ReactDOMServer from 'react-dom/server';
-import { reduceRight } from "lodash";
 import { useState } from "react";
 import { useEffect } from "react";
 
@@ -35,7 +34,6 @@ function Maps(props) {
 
     var infoWindow = isLoaded ? new window.google.maps.InfoWindow() : null;
     const [map, setMap] = useState(null);
-    const [firstPoint, setFirstPoint] = useState(true);
     let poly = null;
 
     const onLoad = React.useCallback(function callback(map) {
@@ -130,6 +128,7 @@ function Maps(props) {
                                 fillOpacity: 0.20,
                                 map: map
                             }}
+                            key={a._id}
                             onClick={(e) => showInfo(e, a)}
                         />
                 })

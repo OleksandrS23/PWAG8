@@ -22,7 +22,7 @@ function AddArea(props){
         polyline.push(polyline[0]);
         if(polyline.length > 1){
             const arrayPoli = []
-            polyline.map((latlng) => {
+            polyline.forEach((latlng) => {
                 arrayPoli.push([parseFloat(latlng.lng), parseFloat(latlng.lat)]);
             })
             const obj = {

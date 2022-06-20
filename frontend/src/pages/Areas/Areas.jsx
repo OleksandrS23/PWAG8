@@ -1,7 +1,7 @@
 import { connect } from 'react-redux';
 import Maps from '../../components/Maps';
 import { useState } from "react";
-import { Button, Col, Form, FormControl, Row } from "react-bootstrap";
+import { Button, Col, Form, FormControl } from "react-bootstrap";
 import { useQuery } from "react-query";
 import api from "../../store/helpers/api";
 import AreaCard from '../../components/AreaCard';
@@ -17,7 +17,7 @@ function Areas(props) {
     const [page, setPage] = useState(1);
     const [perPage, setPerPage] = useState(8);
 
-    let { status, data, error } = GetAllAreas();
+    let { status, error } = GetAllAreas();
     const [areas, setAreas] = useState([]);
 
     let navigate = useNavigate();
