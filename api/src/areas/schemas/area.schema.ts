@@ -23,6 +23,9 @@ export class Area extends Document {
   price: number;
 
   @Prop()
+  color: string;
+
+  @Prop()
   polygon: Polygon;
 }
 

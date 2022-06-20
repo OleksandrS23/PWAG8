@@ -4,10 +4,22 @@
 }
 
 .app-container{
+    padding-top: 2rem;
+    height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+  /*
     padding: 1rem 2rem;
     height: 100vh;
     max-height: 100vh;
     overflow-y: auto;
+  */
+}
+
+@media only screen and (max-width: 768px) {
+  .app-container{
+    display: block !important;
+  }
 }
 
 .form-feedback{

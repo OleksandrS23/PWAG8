@@ -1,5 +1,10 @@
+import '../styles/menu.css';
+
 function Home(props){
-    return <>HOME</>
+    
+    return <>  
+                HOME
+            </>
 }
 
 export default Home;

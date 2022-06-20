@@ -40,6 +40,10 @@ __decorate([
 ], Area.prototype, "price", void 0);
 __decorate([
     (0, mongoose_1.Prop)(),
+    __metadata("design:type", String)
+], Area.prototype, "color", void 0);
+__decorate([
+    (0, mongoose_1.Prop)(),
     __metadata("design:type", Polygon)
 ], Area.prototype, "polygon", void 0);
 Area = __decorate([
