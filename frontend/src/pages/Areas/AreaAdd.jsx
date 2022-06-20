@@ -1,7 +1,6 @@
 import Maps from '../../components/Maps';
 import { Form, Button } from "react-bootstrap";
 import api from "../../store/helpers/api";
-import drawAreas from '../../utils/drawAreas';
 import { useQuery } from "react-query";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -65,7 +64,6 @@ function AddArea(props){
             ) : (
             <>
             <Maps areas = {data} 
-                  drawAreas = {drawAreas}
                   polyline
                   getPath = {pathPolylines}
                    />
