@@ -5,9 +5,12 @@ import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 
 import { Container } from "react-bootstrap";
 import Menu from '../components/Menu';
+import Header from '../components/Header';
 
 import Profile from './Profile';
-import Areas from './Areas';
+import Areas from './Areas/Areas';
+import AddArea from './Areas/AreaAdd';
+import UpdateArea from './Areas/UpdateArea';
 import Home from './Home';
 import ListVehicles from './Vehicles/ListVehicles';
 import AddVehicle from './Vehicles/AddVehicle';
@@ -16,6 +19,7 @@ import UpdVehicle from './Vehicles/UpdVehicle';
 function App() {
     return <div style={{ display: "flex", flexDirection: "row" }}>
         <Router>
+            <Header />
             <Menu />
             <Container fluid className="app-container">
                 <Routes>
@@ -24,9 +28,14 @@ function App() {
                         <Route path="add" element={<AddVehicle />} />
                         <Route path=":id" element={<UpdVehicle />} />
                     </Route>
-                    <Route path="areas" element={<Areas />} />
+                    <Route path="areas">
+                        <Route index element={<Areas />} />
+                        <Route path="add" element={<AddArea/>} />
+                        <Route path=":id" element={<UpdateArea />} />
+                    </Route>
                     <Route path="profile" element={<Profile />} />
                     <Route path="*" element={<Home />} />
+
                 </Routes>
             </Container>
         </Router>

@@ -27,14 +27,21 @@ export class AreaService {
 
   //Create a Area
   async create(createAreaDto: CreateAreaDto): Promise<Area> {
+    let n = (Math.random() * 0xfffff * 1000000).toString(16);
+    const randomColor = '#' + n.slice(0, 6);
+
     const createArea = new this.areaModel(createAreaDto);
+    createArea.color = randomColor;
     return createArea.save();
   }
 
   //Return all the Areas in the DB
   //Later will add filters to the service
-  async findAll(page: number, perPage: number) {
-    const query = this.areaModel.find();
+  async findAll(page: number, perPage: number, areaName?: string) {
+    let findParams = {};
+    if (areaName) findParams['name'] = { $regex: areaName, $options: 'i' };
+
+    const query = this.areaModel.find(findParams);
     const results = await query
       .clone()
       .skip((page - 1) * perPage)
@@ -95,7 +102,9 @@ export class AreaService {
         throw new InternalServerErrorException(err);
       });
 
-    return area;
+    return this.areaModel.findByIdAndUpdate({ _id: id }, updateAreaDto, {
+      new: true,
+    });
   }
 
   //Delete the Rote

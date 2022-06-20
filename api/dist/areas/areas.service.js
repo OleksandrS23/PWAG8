@@ -22,11 +22,17 @@ let AreaService = class AreaService {
         this.areaModel = areaModel;
     }
     async create(createAreaDto) {
+        let n = (Math.random() * 0xfffff * 1000000).toString(16);
+        const randomColor = '#' + n.slice(0, 6);
         const createArea = new this.areaModel(createAreaDto);
+        createArea.color = randomColor;
         return createArea.save();
     }
-    async findAll(page, perPage) {
-        const query = this.areaModel.find();
+    async findAll(page, perPage, areaName) {
+        let findParams = {};
+        if (areaName)
+            findParams['name'] = { $regex: areaName, $options: 'i' };
+        const query = this.areaModel.find(findParams);
         const results = await query
             .clone()
             .skip((page - 1) * perPage)
@@ -71,7 +77,9 @@ let AreaService = class AreaService {
             .catch(function (err) {
             throw new common_1.InternalServerErrorException(err);
         });
-        return area;
+        return this.areaModel.findByIdAndUpdate({ _id: id }, updateAreaDto, {
+            new: true,
+        });
     }
     async remove(id) {
         return this.areaModel.findByIdAndDelete({ _id: id });

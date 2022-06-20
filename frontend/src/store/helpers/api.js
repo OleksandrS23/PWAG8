@@ -38,12 +38,12 @@ const postData = (endpoint, data) => {
             },
             data: qs.stringify(data)
         })
-            .then((r) => {
-                resolve(r);
-            })
-            .catch((err) => {
-                reject(new Error(err))
-            })
+        .then((r) => {
+            resolve(r);
+        })
+        .catch((err) => {
+            reject(err)
+        })
     });
 };
 
