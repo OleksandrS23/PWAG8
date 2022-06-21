@@ -50,7 +50,7 @@ let PositionsService = class PositionsService {
         await createPosition.save();
         const updateRote = new update_rote_dto_1.UpdateRoteDto();
         updateRote.cost = parseFloat(cost.toFixed(2));
-        updateRote.distance = parseFloat(distance.toFixed(2));
+        updateRote.distance = Math.round(distance);
         updateRote.duration = duration;
         updateRote.finish_flag = false;
         return await this.roteService.update(parseObject.transform(createPositionDto.rote), updateRote, user);
