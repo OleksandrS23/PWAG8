@@ -1,8 +1,10 @@
 import mongoose, { Document } from 'mongoose';
 import { User } from 'src/users/schemas/user.schema';
 export declare class Wallet extends Document {
-    date: Date;
     name: string;
+    cardNumber: number;
+    validDate: string;
+    cvc: number;
     user: User;
     value: number;
 }

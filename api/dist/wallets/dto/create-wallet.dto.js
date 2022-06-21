@@ -20,6 +20,18 @@ __decorate([
     __metadata("design:type", String)
 ], CreateWalletDto.prototype, "name", void 0);
 __decorate([
+    (0, class_validator_1.Matches)(/^([0-9]{16})$/),
+    __metadata("design:type", Number)
+], CreateWalletDto.prototype, "cardNumber", void 0);
+__decorate([
+    (0, class_validator_1.Matches)(/^([0-1][0-9]\/[0-9][0-9])$/),
+    __metadata("design:type", String)
+], CreateWalletDto.prototype, "validDate", void 0);
+__decorate([
+    (0, class_validator_1.Matches)(/^([0-9]{3})$/),
+    __metadata("design:type", Number)
+], CreateWalletDto.prototype, "cvc", void 0);
+__decorate([
     (0, class_validator_1.IsNotEmpty)(),
     (0, class_transformer_1.Transform)(({ value }) => new mongoose_1.default.Types.ObjectId(value)),
     __metadata("design:type", mongoose_1.default.Types.ObjectId)

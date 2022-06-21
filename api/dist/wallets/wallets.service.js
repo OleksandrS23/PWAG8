@@ -25,20 +25,28 @@ let WalletsService = class WalletsService {
         if (!(0, mongoose_1.isValidObjectId)(createWalletDto.user)) {
             throw new common_1.BadRequestException('Invalid ObjectId');
         }
-        const createdWallet = new this.walletModel(Object.assign(Object.assign({}, createWalletDto), { date: new Date() }));
+        const { validDate } = createWalletDto;
+        const arr = validDate.split('/');
+        if (+arr[0] <= 0 || +arr[0] >= 13 || +arr[1] <= 22) {
+            throw new common_1.BadRequestException('Invalid Card Date');
+        }
+        const createdWallet = new this.walletModel(Object.assign({}, createWalletDto));
         return createdWallet.save();
     }
     async findAll() {
         return this.walletModel.find();
     }
     async findOne(id) {
-        return this.walletModel.findById(id).populate("user");
+        return this.walletModel.findById(id).populate('user');
     }
-    async findOneByUser(id) {
+    async findByUser(id) {
         return this.walletModel.find({ user: id });
     }
     async update(id, updateWalletDto) {
         return this.walletModel.findByIdAndUpdate(id, updateWalletDto);
+    }
+    async addBalance(id, updateWalletDto) {
+        return this.walletModel.findOneAndUpdate({ _id: id }, { $inc: { value: updateWalletDto.value } });
     }
     remove(id) {
         return this.walletModel.findByIdAndDelete(id);
