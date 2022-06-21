@@ -211,7 +211,7 @@ let RotesService = class RotesService {
     }
     async closeRoute(id, user, position) {
         const roteIsOpen = await this.roteModel.find({
-            finish_flag: false,
+            finish_flag: true,
             _id: id,
         });
         if (roteIsOpen) {

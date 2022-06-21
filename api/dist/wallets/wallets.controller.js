@@ -31,14 +31,14 @@ let WalletsController = class WalletsController {
             return this.walletsService.findAll();
         }
         else {
-            const wallet = await this.walletsService.findOneByUser(req.user.id);
+            const wallet = await this.walletsService.findByUser(req.user.id);
             if (!wallet)
                 throw new common_1.NotFoundException();
             return wallet;
         }
     }
     async findOneByUser(id) {
-        const wallet = await this.walletsService.findOneByUser(id);
+        const wallet = await this.walletsService.findByUser(id);
         if (!wallet)
             throw new common_1.NotFoundException();
         return wallet;
@@ -49,7 +49,10 @@ let WalletsController = class WalletsController {
             throw new common_1.NotFoundException();
         return wallet;
     }
-    update(id, updateWalletDto) {
+    update(id, updateWalletDto, balance) {
+        if (balance) {
+            return this.walletsService.addBalance(id, updateWalletDto);
+        }
         return this.walletsService.update(id, updateWalletDto);
     }
     remove(id, { user }) {
@@ -97,8 +100,9 @@ __decorate([
     (0, common_1.Patch)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
     __param(1, (0, common_1.Body)()),
+    __param(2, (0, common_1.Query)('balance')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, update_wallet_dto_1.UpdateWalletDto]),
+    __metadata("design:paramtypes", [String, update_wallet_dto_1.UpdateWalletDto, Boolean]),
     __metadata("design:returntype", void 0)
 ], WalletsController.prototype, "update", null);
 __decorate([

@@ -71,7 +71,7 @@ export class PositionsService {
     //Update Route
     const updateRote: UpdateRoteDto = new UpdateRoteDto();
     updateRote.cost = parseFloat(cost.toFixed(2));
-    updateRote.distance = parseFloat(distance.toFixed(2));
+    updateRote.distance = Math.round(distance);
     updateRote.duration = duration;
     updateRote.finish_flag = false;
 

@@ -23,7 +23,7 @@ export declare class WalletsController {
     findOne(id: string): Promise<import("./schemas/wallet.schema").Wallet & {
         _id: any;
     }>;
-    update(id: string, updateWalletDto: UpdateWalletDto): Promise<import("./schemas/wallet.schema").Wallet>;
+    update(id: string, updateWalletDto: UpdateWalletDto, balance: boolean): Promise<import("./schemas/wallet.schema").Wallet>;
     remove(id: string, { user }: {
         user: any;
     }): import("mongoose").Query<import("./schemas/wallet.schema").Wallet & {
