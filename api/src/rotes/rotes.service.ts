@@ -228,7 +228,7 @@ export class RotesService {
       });
     }
 
-    //CALCULAR DISTANCIA E TEMPO
+    //Calculate time and distance
     var currentPoint = null;
     var distance = 0;
     var maxTime = null;
@@ -246,7 +246,7 @@ export class RotesService {
             );
         });
       });
-    
+
     rote[0].distance = distance;
     //em segundos
     rote[0].duration = Math.round((maxTime - minTime) / 1000);
@@ -258,8 +258,8 @@ export class RotesService {
 
   //Close Route
   async closeRoute(id: string, user: any, position: CreatePositionDto) {
-    const roteIsOpen = await this.roteModel.find({
-      finish_flag: false,
+    const roteIsOpen = await this.roteModel.findOne({
+      finish_flag: true,
       _id: id,
     });
     if (roteIsOpen) {
@@ -272,8 +272,7 @@ export class RotesService {
     const rote = await this.positionService.create(position, user);
     rote.finish_flag = true;
     rote.finalDateRote = new Date();
-    rote.duration =
-      (rote.finalDateRote.getTime() - rote.initialDateRote.getTime()) / 1000;
+    rote.duration = Math.round((rote.finalDateRote.getTime() - rote.initialDateRote.getTime()) / 1000)
 
     const createRote = new this.roteModel(rote);
     await createRote.save();

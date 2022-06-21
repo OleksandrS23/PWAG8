@@ -35,7 +35,7 @@ let AuthService = class AuthService {
         const user = await this.usersService.findOne(id);
         if (user) {
             return {
-                id: user._id,
+                _id: user._id,
                 admin: user.userType === 'Admin',
                 name: user.name,
                 email: user.email,
@@ -45,6 +45,7 @@ let AuthService = class AuthService {
         return null;
     }
     async login(user) {
+        console.log(user);
         const payload = await this.validateUser(user.email, user.password);
         if (payload) {
             const [access_token, refresh_token] = await Promise.all([
