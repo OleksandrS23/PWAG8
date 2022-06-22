@@ -38,7 +38,6 @@ export class AuthService {
   }
 
   async login(user: any) {
-    console.log(user);
     const payload = await this.validateUser(user.email, user.password);
     if (payload) {
       const [access_token, refresh_token] = await Promise.all([
