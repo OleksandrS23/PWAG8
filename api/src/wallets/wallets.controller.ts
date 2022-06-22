@@ -54,11 +54,12 @@ export class WalletsController {
     @Param('id', ParseObjectIdPipe) id: string,
     @Body() updateWalletDto: UpdateWalletDto,
     @Query('balance') balance: boolean,
+    @Request() { user },
   ) {
     if (balance) {
       return this.walletsService.addBalance(id, updateWalletDto);
     }
-    return this.walletsService.update(id, updateWalletDto);
+    return this.walletsService.update(id, updateWalletDto, user.id);
   }
 
   @UseGuards(JwtAuthGuard)
