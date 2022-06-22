@@ -6,9 +6,9 @@ import {
   Get,
   Body,
 } from '@nestjs/common';
-import { JwtAuthGuard } from './jwt-auth.guard';
 import { AuthService } from './auth.service';
 import { UserLoginDto } from './dto/user-login.dto';
+import { AuthGuard } from '@nestjs/passport';
 
 @Controller()
 export class AuthController {
@@ -19,13 +19,13 @@ export class AuthController {
     return this.authService.login(userLoginDto);
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Get('auth')
   getProfile(@Request() req) {
     return this.authService.getInfo(req.user.id);
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Post('auth/logout')
   async logout(@Request() req) {
     return this.authService.logout(

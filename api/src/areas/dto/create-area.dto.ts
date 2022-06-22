@@ -1,5 +1,5 @@
 import { Transform } from 'class-transformer';
-import { IsEnum, IsNotEmpty, IsPositive } from 'class-validator';
+import { IsEnum, IsNotEmpty, IsOptional, IsPositive } from 'class-validator';
 
 class Coordinate {
   @IsNotEmpty()

@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { UsersService } from '../users/users.service';
 import { JwtService } from '@nestjs/jwt';
 import { hash } from 'bcrypt';
+import * as firebase from 'firebase-admin';
 
 @Injectable()
 export class AuthService {
@@ -31,13 +32,15 @@ export class AuthService {
         admin: user.userType === 'Admin',
         name: user.name,
         email: user.email,
-        date: user.date
+        date: user.date,
       };
     }
     return null;
   }
 
   async login(user: any) {
+    return true;
+    /*
     console.log(user);
     const payload = await this.validateUser(user.email, user.password);
     if (payload) {
@@ -65,7 +68,7 @@ export class AuthService {
     } else
       return {
         error: true,
-      };
+      };*/
   }
 
   async logout(email: string, token: string) {
