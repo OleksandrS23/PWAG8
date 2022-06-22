@@ -19,13 +19,14 @@ import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto'
 import { FilterRoteDto } from './dto/filters-rote.dto';
 import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 import { CreatePositionDto } from 'src/positions/dto/create-position.dto';
+import { AuthGuard } from '@nestjs/passport';
 
 @Controller('rotes')
 export class RotesController {
   constructor(private readonly rotesService: RotesService) {}
 
   // Create a Rote
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Post()
   create(@Body() createRoteDto: CreateRoteDto, @Request() { user }) {
     return this.rotesService.create(createRoteDto, user);
@@ -34,7 +35,7 @@ export class RotesController {
   //Get all Rotes
   //If you are admin returns all rotes
   //Otherwise, returns only the user rotes
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Get()
   findAll(
     @Query() { page, perPage }: PaginationParamsDto,
@@ -44,13 +45,13 @@ export class RotesController {
     return this.rotesService.findAll(page, perPage, filterRote, user);
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Get(':id')
   findOne(@Param('id', ParseObjectIdPipe) id: string, @Request() { user }) {
     return this.rotesService.findOne(id, user);
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Put(':id/close')
   closeRoute(
     @Param('id', ParseObjectIdPipe) id: string,
@@ -60,7 +61,7 @@ export class RotesController {
     return this.rotesService.closeRoute(id, user, createPositionDto);
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Put(':id')
   update(
     @Param('id', ParseObjectIdPipe) id: string,
@@ -70,7 +71,7 @@ export class RotesController {
     return this.rotesService.update(id, updateRoteDto, user);
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Delete(':id')
   remove(@Param('id', ParseObjectIdPipe) id: string, @Request() { user }) {
     return this.rotesService.remove(id, user);

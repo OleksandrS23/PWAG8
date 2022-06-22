@@ -20,14 +20,16 @@ import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto'
 import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 import { SocketService } from 'src/websocket/socket.service';
+import { AuthGuard } from '@nestjs/passport';
 
 @Controller('vehicles')
 export class VehiclesController {
   constructor(
     private readonly vehicleService: VehiclesService,
-    private readonly socket: SocketService) {}
+    private readonly socket: SocketService,
+  ) {}
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Post()
   async create(
     @Body() createVehicleDto: CreateVehiclesDto,
@@ -35,16 +37,16 @@ export class VehiclesController {
   ) {
     if (!user.admin) throw new MethodNotAllowedException();
     else {
-      this.socket.socket.emit("newVehicle", createVehicleDto.lastPosition)
+      this.socket.socket.emit('newVehicle', createVehicleDto.lastPosition);
       return this.vehicleService.create(createVehicleDto);
     }
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Get()
   async findAll(
     @Query() { page, perPage, nQuadro }: PaginationParamsDto,
-    @Query() { latitude, longitude, maxDistance }: DistanceFilterParamsDto
+    @Query() { latitude, longitude, maxDistance }: DistanceFilterParamsDto,
   ) {
     return this.vehicleService.findAll(
       page,
@@ -56,7 +58,7 @@ export class VehiclesController {
     );
   }
 
-  //@UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Get('range')
   async getVehiclesPerArea(
     @Query() { latitude, longitude, maxDistance }: DistanceFilterParamsDto,
@@ -68,7 +70,7 @@ export class VehiclesController {
     );
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Get(':id')
   async findOne(@Param('id', ParseObjectIdPipe) id: string) {
     const result = await this.vehicleService.findOne(id);
@@ -76,7 +78,7 @@ export class VehiclesController {
     else throw new NotFoundException();
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Patch(':id')
   async update(
     @Param('id', ParseObjectIdPipe) id: string,
@@ -92,7 +94,7 @@ export class VehiclesController {
     }
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Delete(':id')
   async remove(
     @Param('id', ParseObjectIdPipe) id: string,

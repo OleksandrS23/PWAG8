@@ -16,12 +16,13 @@ import { CreateVehicleTypeDto } from './dto/create-vehicleType.dto';
 import { UpdateVehicleTypeDto } from './dto/update-vehicleType.dto';
 import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { AuthGuard } from '@nestjs/passport';
 
 @Controller('vehicleType')
 export class VehicleTypeController {
   constructor(private readonly vehicleTypeService: VehicleTypeService) {}
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Post()
   async create(
     @Body() createVehicleTypeDto: CreateVehicleTypeDto,
@@ -35,19 +36,19 @@ export class VehicleTypeController {
     }
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Get()
   async findAll() {
     return this.vehicleTypeService.findAll();
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Get(':id')
   async findOne(@Param('id', ParseObjectIdPipe) id: string) {
     return this.vehicleTypeService.findOne(id);
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Patch(':id')
   async update(
     @Param('id', ParseObjectIdPipe) id: string,
@@ -65,7 +66,7 @@ export class VehicleTypeController {
     }
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Delete(':id')
   async remove(
     @Param('id', ParseObjectIdPipe) id: string,
