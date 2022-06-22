@@ -1,25 +1,20 @@
 import { Transform } from 'class-transformer';
-import { IsNotEmpty, Length, Matches, Max} from 'class-validator';
+import { IsNotEmpty, Length, Matches, Max } from 'class-validator';
 import mongoose, { Types } from 'mongoose';
 
 export class CreateWalletDto {
+  @Length(4, 150)
+  name: string;
 
-    @Length(4, 150)
-    name: string;
+  @Matches(/^([0-9]{16})$/)
+  cardNumber: number;
 
-    @Matches(/^([0-9]{16})$/)
-    cardNumber: number;
+  @Matches(/^([0-1][0-9]\/[0-9][0-9])$/)
+  validDate: string;
 
-    @Matches(/^([0-1][0-9]\/[0-9][0-9])$/)
-    validDate: string;
+  @Matches(/^([0-9]{3})$/)
+  cvc: number;
 
-    @Matches(/^([0-9]{3})$/)
-    cvc: number;
-    
-    @IsNotEmpty()
-    @Transform(({ value }) => new mongoose.Types.ObjectId(value))
-    user: mongoose.Types.ObjectId;
-
-    @Length(0, 150)
-    value: string;
+  @Length(0, 150)
+  value: string;
 }
