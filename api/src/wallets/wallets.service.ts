@@ -13,8 +13,11 @@ export class WalletsService {
     private walletModel: Model<Wallet>,
   ) {}
 
-  async create(createWalletDto: CreateWalletDto): Promise<Wallet> {
-    if (!isValidObjectId(createWalletDto.user)) {
+  async create(
+    createWalletDto: CreateWalletDto,
+    user_id: string,
+  ): Promise<Wallet> {
+    if (!isValidObjectId(user_id)) {
       throw new BadRequestException('Invalid ObjectId');
     }
     const { validDate } = createWalletDto;
@@ -22,7 +25,10 @@ export class WalletsService {
     if (+arr[0] <= 0 || +arr[0] >= 13 || +arr[1] <= 22) {
       throw new BadRequestException('Invalid Card Date');
     }
-    const createdWallet = new this.walletModel({ ...createWalletDto });
+    const createdWallet = new this.walletModel({
+      user: user_id,
+      ...createWalletDto,
+    });
     return createdWallet.save();
   }
 

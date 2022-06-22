@@ -24,8 +24,9 @@ export class WalletsController {
 
   @UseGuards(JwtAuthGuard)
   @Post()
-  create(@Body() createWalletDto: CreateWalletDto) {
-    return this.walletsService.create(createWalletDto);
+  create(@Body() createWalletDto: CreateWalletDto, @Request() { user }) {
+    console.log(user);
+    return this.walletsService.create(createWalletDto, user.id);
   }
 
   @UseGuards(JwtAuthGuard)
@@ -38,14 +39,6 @@ export class WalletsController {
       if (!wallet) throw new NotFoundException();
       return wallet;
     }
-  }
-
-  @UseGuards(JwtAuthGuard)
-  @Get('user/:id')
-  async findOneByUser(@Param('id', ParseObjectIdPipe) id: string) {
-    const wallet = await this.walletsService.findByUser(id);
-    if (!wallet) throw new NotFoundException();
-    return wallet;
   }
 
   @UseGuards(JwtAuthGuard)
