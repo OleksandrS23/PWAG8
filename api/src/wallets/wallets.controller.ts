@@ -25,7 +25,6 @@ export class WalletsController {
   @UseGuards(JwtAuthGuard)
   @Post()
   create(@Body() createWalletDto: CreateWalletDto, @Request() { user }) {
-    console.log(user);
     return this.walletsService.create(createWalletDto, user.id);
   }
 
