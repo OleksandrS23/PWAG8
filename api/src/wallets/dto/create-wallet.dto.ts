@@ -1,5 +1,5 @@
 import { Transform } from 'class-transformer';
-import { IsNotEmpty, Length, Matches, Max } from 'class-validator';
+import { IsBoolean, IsNotEmpty, Length, Matches, Max } from 'class-validator';
 import mongoose, { Types } from 'mongoose';
 
 export class CreateWalletDto {
@@ -17,4 +17,7 @@ export class CreateWalletDto {
 
   @Length(0, 150)
   value: string;
+
+  @IsBoolean()
+  default?: boolean = false;
 }
