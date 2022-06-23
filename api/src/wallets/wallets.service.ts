@@ -44,7 +44,26 @@ export class WalletsService {
     return this.walletModel.find({ user: id });
   }
 
-  async update(id: string, updateWalletDto: UpdateWalletDto): Promise<Wallet> {
+  async update(
+    id: string,
+    updateWalletDto: UpdateWalletDto,
+    user_id: string,
+  ): Promise<Wallet> {
+    if (updateWalletDto.default == true) {
+      console.log(user_id);
+      this.walletModel.updateMany(
+        { user: user_id },
+        { $set: { default: false } },
+        { upsert: true },
+        function (err, docs) {
+          if (err) {
+            console.log(err);
+          } else {
+            console.log('Updated Docs : ', docs);
+          }
+        },
+      );
+    }
     return this.walletModel.findByIdAndUpdate(id, updateWalletDto);
   }
 
