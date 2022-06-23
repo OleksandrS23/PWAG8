@@ -1,11 +1,11 @@
 import { connect } from 'react-redux';
 import Maps from '../../components/Maps';
 import { useState } from "react";
-import { Button, Col, Form, FormControl, Row } from "react-bootstrap";
+import { Button, Col, Form, FormControl } from "react-bootstrap";
 import { useQuery } from "react-query";
 import api from "../../store/helpers/api";
 import AreaCard from '../../components/AreaCard';
-//wimport _ from 'lodash';
+//import _ from 'lodash';
 import { useNavigate } from 'react-router-dom';
 import drawAreas from '../../utils/drawAreas';
 
@@ -14,16 +14,15 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCirclePlus } from '@fortawesome/free-solid-svg-icons';
 import { useEffect } from "react";
 
-function Areas(props) {
+function Areas() {
     const [pesquisa, setPesquisa] = useState();
     const [page, setPage] = useState(1);
     const [perPage, setPerPage] = useState(8);
 
-    let { status, data, error } = GetAllAreas();
+    let { status, error } = GetAllAreas();
     const [areas, setAreas] = useState([]);
 
     let navigate = useNavigate();
-    
 
     //Get all areas
     function GetAllAreas() {
