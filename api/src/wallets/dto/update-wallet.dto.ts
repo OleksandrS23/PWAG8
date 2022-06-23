@@ -11,5 +11,5 @@ export class UpdateWalletDto {
 
   @IsOptional()
   @IsBoolean()
-  default?: boolean;
+  default?: Boolean;
 }

@@ -50,22 +50,32 @@ export class WalletsService {
     user_id: string,
   ): Promise<Wallet> {
     if (updateWalletDto.default == true) {
-      console.log(user_id);
       this.walletModel.updateMany(
-        { user: user_id },
+        { user: user_id, _id: { $ne: id } },
         { $set: { default: false } },
-        { upsert: true },
-        function (err, docs) {
-          if (err) {
-            console.log(err);
-          } else {
-            console.log('Updated Docs : ', docs);
-          }
-        },
+        { multi: true },
+        function (err, docs) {},
       );
     }
-    return this.walletModel.findByIdAndUpdate(id, updateWalletDto);
+    return this.walletModel.findByIdAndUpdate(id, updateWalletDto, {
+      new: true,
+    });
   }
+
+  /*
+        {
+          $set: {
+            default: {
+              _id: [
+                {
+                  case: id,
+                  then: true,
+                },
+              ],
+              default: false,
+            },
+          },
+        },*/
 
   async addBalance(
     id: string,
