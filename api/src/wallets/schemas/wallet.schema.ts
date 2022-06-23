@@ -26,7 +26,7 @@ export class Wallet extends Document {
   value: number;
 
   @Prop({ default: false })
-  default: boolean;
+  default: Boolean;
 }
 
 export const WalletSchema = SchemaFactory.createForClass(Wallet);
