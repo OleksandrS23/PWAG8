@@ -3,8 +3,6 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronRight, faPen, faEraser } from '@fortawesome/free-solid-svg-icons';
 import '../styles/areas.css';
 import { useState } from 'react';
-import api from "../store/helpers/api";
-import { useQuery } from "react-query";
 import { useNavigate } from 'react-router-dom';
 
 
