@@ -4,16 +4,13 @@ import '../styles/menu.css';
 
 const bars = [
     {
-        dataKey: "uv",
-        fill: "#ff0000"
+        dataKey: "uv"
     },
     {
-        dataKey: "pv",
-        fill: "#00ff00"
+        dataKey: "pv"
     },
     {
-        dataKey: "amt",
-        fill: "#0000ff"
+        dataKey: "amt"
     }
 ]
 
@@ -65,16 +62,16 @@ const data = [
 function Home() {
     return <Row style={{ width: "100%", height: "100%", margin: 0 }}>
         <Row>
-            <Col lg={4}>
-                <GraficoBarras dataKey="name" data={data} bars={bars} />
+            <Col lg={6}>
+                <GraficoBarras dataKey="name" data={data} bars={bars} multiYAxis={true} />
             </Col>
-            <Col lg={4}>
-                <GraficoBarras dataKey="name" data={data} bars={bars} />
+            <Col lg={6}>
+                <GraficoBarras dataKey="name" data={data} bars={bars} multiYAxis={false} />
             </Col>
         </Row>
         <Row>
-            <Col lg={4}>
-                <GraficoBarras dataKey="name" data={data} bars={bars} />
+            <Col lg={6}>
+                <GraficoBarras dataKey="name" data={data} bars={bars} multiYAxis={true} />
             </Col>
         </Row>
     </Row>
