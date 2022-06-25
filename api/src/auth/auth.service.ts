@@ -1,15 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { UsersService } from '../users/users.service';
-import { JwtService } from '@nestjs/jwt';
 import { hash } from 'bcrypt';
-import * as firebase from 'firebase-admin';
+import { getAuth, signInWithEmailAndPassword, signOut } from 'firebase/auth';
 
 @Injectable()
 export class AuthService {
-  constructor(
-    private usersService: UsersService,
-    private jwtService: JwtService,
-  ) {}
+  constructor(private usersService: UsersService) {}
 
   async validateUser(email: string, pass: string): Promise<any> {
     const user = await this.usersService.findOneByEmail(email);
@@ -25,7 +21,7 @@ export class AuthService {
   }
 
   async getInfo(id: string): Promise<any> {
-    const user = await this.usersService.findOne(id);
+    const user = await this.usersService.findByHash(id);
     if (user) {
       return {
         _id: user._id,
@@ -39,44 +35,41 @@ export class AuthService {
   }
 
   async login(user: any) {
-    return true;
-    /*
-    console.log(user);
-    const payload = await this.validateUser(user.email, user.password);
-    if (payload) {
-      const [access_token, refresh_token] = await Promise.all([
-        await this.jwtService.signAsync(payload, {
-          expiresIn: 60 * 15 * 4 * 24,
-        }),
-        await this.jwtService.signAsync(payload, {
-          expiresIn: 60 * 60 * 24 * 7,
-        }),
-      ]);
+    const auth = getAuth();
+    const userLogin = await signInWithEmailAndPassword(
+      auth,
+      user.email,
+      user.password,
+    )
+      .then((userCredential) => {
+        // Signed in
+        const user = userCredential.user;
+        return user;
+        // ...
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        throw new console.log(
+          'Error Code: ' + error.code,
+          'Error Message: ' + error.message,
+        );
+      });
 
-      const myHash = await hash(refresh_token, 10);
-
-      await this.usersService.updateOne(
-        { _id: payload.id },
-        { $set: { myHash: myHash } },
-      );
-
-      return {
-        access_token,
-        refresh_token,
-        user: payload,
-      };
-    } else
-      return {
-        error: true,
-      };*/
+    return userLogin;
   }
 
-  async logout(email: string, token: string) {
+  async logout(userId: string) {
+    //email: string, token: string~
     try {
-      return this.usersService.updateOne(
-        { email: email },
-        { $set: { myHash: null } },
-      );
+      const auth = getAuth();
+      await signOut(auth)
+        .then(() => {
+          console.log('Auth: ', auth);
+        })
+        .catch((error) => {
+          console.log(error);
+        });
     } catch (e) {
       return { error: true };
     }

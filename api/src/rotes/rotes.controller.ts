@@ -17,7 +17,6 @@ import { UpdateRoteDto } from './dto/update-rote.dto';
 import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
 import { FilterRoteDto } from './dto/filters-rote.dto';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 import { CreatePositionDto } from 'src/positions/dto/create-position.dto';
 import { AuthGuard } from '@nestjs/passport';
 

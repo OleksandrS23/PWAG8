@@ -5,23 +5,38 @@ import { CreateWalletDto } from './dto/create-wallet.dto';
 import { UpdateWalletDto } from './dto/update-wallet.dto';
 import { Wallet } from './schemas/wallet.schema';
 import { ParseObjectIdPipe } from '../utils/parse-object-id.pipe';
+import { NotFoundException } from '@nestjs/common';
+import { UsersService } from 'src/users/users.service';
 
 @Injectable()
 export class WalletsService {
   constructor(
     @InjectModel(Wallet.name)
     private walletModel: Model<Wallet>,
+    private readonly userService: UsersService,
   ) {}
 
-  async create(createWalletDto: CreateWalletDto): Promise<Wallet> {
+  async create(createWalletDto: CreateWalletDto, req: any): Promise<Wallet> {
+    //1º - Validate if the user exists
+    const u = await this.userService.findByHash(req.user.userId);
+    if (!u) {
+      throw new NotFoundException("The user doesn't exists.");
+    }
+
+    createWalletDto.user = u._id;
+
+    /*
     if (!isValidObjectId(createWalletDto.user)) {
       throw new BadRequestException('Invalid ObjectId');
     }
+    */
+
     const { validDate } = createWalletDto;
     const arr = validDate.split('/');
     if (+arr[0] <= 0 || +arr[0] >= 13 || +arr[1] <= 22) {
       throw new BadRequestException('Invalid Card Date');
     }
+
     const createdWallet = new this.walletModel({ ...createWalletDto });
     return createdWallet.save();
   }
@@ -35,16 +50,33 @@ export class WalletsService {
   }
 
   async findByUser(id: string) {
-    return this.walletModel.find({ user: id });
+    //1º - Validate if the user exists
+    const u = await this.userService.findByHash(id);
+    if (!u) {
+      throw new NotFoundException("The user doesn't exists.");
+    }
+
+    return this.walletModel.find({ user: u._id });
   }
 
-  async update(id: string, updateWalletDto: UpdateWalletDto): Promise<Wallet> {
+  async update(
+    id: string,
+    updateWalletDto: UpdateWalletDto,
+    req: any,
+  ): Promise<Wallet> {
+    //1º - Validate if the user exists
+    const u = await this.userService.findByHash(req.userId);
+    if (!u) {
+      throw new NotFoundException("The user doesn't exists.");
+    }
+    updateWalletDto.user = u._id;
     return this.walletModel.findByIdAndUpdate(id, updateWalletDto);
   }
 
   async addBalance(
     id: string,
     updateWalletDto: UpdateWalletDto,
+    req: any,
   ): Promise<Wallet> {
     return this.walletModel.findOneAndUpdate(
       { _id: id },
