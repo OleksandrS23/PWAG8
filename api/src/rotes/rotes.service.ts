@@ -59,7 +59,7 @@ export class RotesService {
     }
 
     //2º - Validate if the user exists
-    const u = await this.userService.findOne(parseObject.transform(user.id));
+    const u = await this.userService.findByHash(user.userId);
 
     if (!u) {
       errorList.push("User doesn't exists, enter a valid user.");
@@ -99,13 +99,28 @@ export class RotesService {
     user: any,
   ) {
     var filter = {};
+    let errorList = new Array<String>();
 
-    if (user.admin) {
+    //1º - Validate if the user exists
+    const u = await this.userService.findByHash(user.userId);
+    if (!u) {
+      errorList.push("User doesn't exists, enter a valid user.");
+    }
+
+    if (u.userType !== 'Admin') {
+      Object.assign(filter, { user: u._id });
+    } else {
       if (filterRote.user) {
         Object.assign(filter, { user: filterRote.user });
+      } else {
+        errorList.push('User must be filled.');
       }
-    } else {
-      Object.assign(filter, { user: user.id });
+    }
+
+    if (errorList.length > 0) {
+      throw new BadRequestException({
+        message: errorList,
+      });
     }
 
     if (filterRote.vehicle) {
@@ -137,8 +152,14 @@ export class RotesService {
   async findOne(id: string, user: any) {
     var filter = {};
 
-    if (!user.admin) {
-      Object.assign(filter, { user: new mongoose.Types.ObjectId(user.id) });
+    //1º - Validate if the user exists
+    const u = await this.userService.findByHash(user.userId);
+    if (!u) {
+      throw new NotFoundException("The user doesn't exists.");
+    }
+
+    if (user.userType != 'Admin') {
+      Object.assign(filter, { user: new mongoose.Types.ObjectId(u._id) });
     }
 
     Object.assign(filter, { _id: new mongoose.Types.ObjectId(id) });
@@ -262,6 +283,7 @@ export class RotesService {
       finish_flag: true,
       _id: id,
     });
+
     if (roteIsOpen) {
       throw new BadRequestException({
         message:
@@ -272,7 +294,9 @@ export class RotesService {
     const rote = await this.positionService.create(position, user);
     rote.finish_flag = true;
     rote.finalDateRote = new Date();
-    rote.duration = Math.round((rote.finalDateRote.getTime() - rote.initialDateRote.getTime()) / 1000)
+    rote.duration = Math.round(
+      (rote.finalDateRote.getTime() - rote.initialDateRote.getTime()) / 1000,
+    );
 
     const createRote = new this.roteModel(rote);
     await createRote.save();
@@ -296,8 +320,14 @@ export class RotesService {
     //Valid if the Rote Exists
     var filter = {};
 
-    if (!user.admin) {
-      Object.assign(filter, { user: user.id });
+    //1º - Validate if the user exists
+    const u = await this.userService.findByHash(user.userId);
+    if (!u) {
+      throw new NotFoundException("The user doesn't exists.");
+    }
+
+    if (user.userType != 'Admin') {
+      Object.assign(filter, { user: new mongoose.Types.ObjectId(u._id) });
     }
 
     Object.assign(filter, { _id: id });
@@ -327,8 +357,14 @@ export class RotesService {
     //Valid if the Rote Exists
     var filter = {};
 
-    if (!user.admin) {
-      Object.assign(filter, { user: user.id });
+    //1º - Validate if the user exists
+    const u = await this.userService.findByHash(user.userId);
+    if (!u) {
+      throw new NotFoundException("The user doesn't exists.");
+    }
+
+    if (user.userType != 'Admin') {
+      Object.assign(filter, { user: new mongoose.Types.ObjectId(u._id) });
     }
 
     Object.assign(filter, { _id: id });

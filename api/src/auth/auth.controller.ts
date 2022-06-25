@@ -22,15 +22,16 @@ export class AuthController {
   @UseGuards(AuthGuard('jwt'))
   @Get('auth')
   getProfile(@Request() req) {
-    return this.authService.getInfo(req.user.id);
+    return this.authService.getInfo(req.user.userId);
   }
 
   @UseGuards(AuthGuard('jwt'))
   @Post('auth/logout')
   async logout(@Request() req) {
     return this.authService.logout(
-      req.body?.email,
-      req.headers.authorization.replace('Bearer', ''),
+      //req.body?.email,
+      //req.headers.authorization.replace('Bearer', ''),
+      req.user.userId,
     );
   }
 }

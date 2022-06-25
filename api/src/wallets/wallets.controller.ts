@@ -16,7 +16,6 @@ import { WalletsService } from './wallets.service';
 import { CreateWalletDto } from './dto/create-wallet.dto';
 import { UpdateWalletDto } from './dto/update-wallet.dto';
 import { ParseObjectIdPipe } from '../utils/parse-object-id.pipe';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 import { AuthGuard } from '@nestjs/passport';
 
 @Controller('wallets')
@@ -25,8 +24,8 @@ export class WalletsController {
 
   @UseGuards(AuthGuard('jwt'))
   @Post()
-  create(@Body() createWalletDto: CreateWalletDto) {
-    return this.walletsService.create(createWalletDto);
+  create(@Body() createWalletDto: CreateWalletDto, @Request() req) {
+    return this.walletsService.create(createWalletDto, req);
   }
 
   @UseGuards(AuthGuard('jwt'))
@@ -63,11 +62,12 @@ export class WalletsController {
     @Param('id', ParseObjectIdPipe) id: string,
     @Body() updateWalletDto: UpdateWalletDto,
     @Query('balance') balance: boolean,
+    @Request() req,
   ) {
     if (balance) {
-      return this.walletsService.addBalance(id, updateWalletDto);
+      return this.walletsService.addBalance(id, updateWalletDto, req);
     }
-    return this.walletsService.update(id, updateWalletDto);
+    return this.walletsService.update(id, updateWalletDto, req);
   }
 
   @UseGuards(AuthGuard('jwt'))

@@ -4,6 +4,7 @@ import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { User, userType } from './schemas/user.schema';
+import { getAuth, createUserWithEmailAndPassword } from 'firebase/auth';
 
 @Injectable()
 export class UsersService {
@@ -12,13 +13,35 @@ export class UsersService {
     private userModel: Model<User>,
   ) {}
 
-  async create(createUserDto: CreateUserDto): Promise<User> {
-    const createdUser = new this.userModel({
-      ...createUserDto,
-      date: new Date(createUserDto.date),
-      userType: userType.Admin,
-    });
-    return createdUser.save();
+  async create(createUserDto: CreateUserDto): Promise<any> {
+    //: Promise<User> {
+    const auth = getAuth();
+    const user = await createUserWithEmailAndPassword(
+      auth,
+      createUserDto.email,
+      createUserDto.password,
+    )
+      .then((userCredential) => {
+        // Signed in
+        const user = userCredential.user;
+
+        const createdUser = new this.userModel({
+          ...createUserDto,
+          date: new Date(createUserDto.date),
+          userType: userType.Admin,
+          myHash: user.uid,
+        });
+        // ...
+        createdUser.save();
+        return user;
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        // ..
+      });
+
+    return user;
   }
 
   async findAll() {
@@ -27,6 +50,11 @@ export class UsersService {
 
   async findOne(id: string) {
     return this.userModel.findById(id);
+  }
+
+  //By Hash
+  async findByHash(id: string) {
+    return this.userModel.findOne({ myHash: id });
   }
 
   async findOneByEmail(email: string): Promise<User | undefined> {

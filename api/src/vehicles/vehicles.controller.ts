@@ -18,7 +18,6 @@ import { UpdateVehiclesDto } from './dto/update-vehicles.dto';
 import { DistanceFilterParamsDto } from './dto/distance-filter-params.dto';
 import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
 import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 import { SocketService } from 'src/websocket/socket.service';
 import { AuthGuard } from '@nestjs/passport';
 

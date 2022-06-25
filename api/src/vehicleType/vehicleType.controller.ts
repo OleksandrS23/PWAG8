@@ -15,7 +15,6 @@ import { VehicleTypeService } from './vehicleType.service';
 import { CreateVehicleTypeDto } from './dto/create-vehicleType.dto';
 import { UpdateVehicleTypeDto } from './dto/update-vehicleType.dto';
 import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 import { AuthGuard } from '@nestjs/passport';
 
 @Controller('vehicleType')

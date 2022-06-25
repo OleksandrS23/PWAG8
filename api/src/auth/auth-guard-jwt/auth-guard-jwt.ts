@@ -7,12 +7,11 @@ export class AuthGuardJWT extends PassportStrategy(Strategy) {
   constructor() {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
-      secrectOrKey: process.env.private_key,
+      secretOrKey: process.env.secret_key,
     });
   }
 
   async validate(payload) {
-    console.log(payload);
     const user = {
       userId: payload.user_id,
       email: payload.email,
