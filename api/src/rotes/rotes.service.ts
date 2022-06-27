@@ -93,7 +93,11 @@ export class RotesService {
 
     const updateVehicle: UpdateVehiclesDto = new UpdateVehiclesDto();
     updateVehicle.estado = 'Ocupado';
-    const updated = await this.vehicleService.update(vehicle.id, updateVehicle);
+    const updated = await this.vehicleService.update(
+      vehicle.id,
+      updateVehicle,
+      user,
+    );
     const createRote = new this.roteModel(rote);
     if (updated) {
       console.log(updated);
@@ -270,17 +274,19 @@ export class RotesService {
   }
 
   //Close Route
-  async closeRoute(id: string, user: any, position: CreatePositionDto) {
+  async closeRoute(id: string, position: CreatePositionDto, user: any) {
     const roteIsOpen = await this.roteModel.findOne({
       finish_flag: true,
       _id: id,
     });
+
     if (roteIsOpen) {
       throw new BadRequestException({
         message:
           "The route is already Closed or isn't created yet. Please choose a valid route.",
       });
     }
+
     position.rote = new mongoose.Types.ObjectId(id);
     const rote = await this.positionService.create(position, user);
     rote.finish_flag = true;
@@ -288,11 +294,13 @@ export class RotesService {
     rote.duration = Math.round(
       (rote.finalDateRote.getTime() - rote.initialDateRote.getTime()) / 1000,
     );
+
     const updateVehicle: UpdateVehiclesDto = new UpdateVehiclesDto();
     updateVehicle.estado = 'Disponível';
     const updated = await this.vehicleService.update(
       rote.vehicle._id,
       updateVehicle,
+      user,
     );
 
     if (updated) {
@@ -301,7 +309,6 @@ export class RotesService {
       return true;
     } else {
       throw new BadRequestException('Something went wrong. We are sorry ;(');
-      return false;
     }
   }
 
