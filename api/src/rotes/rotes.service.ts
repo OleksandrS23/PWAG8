@@ -103,6 +103,33 @@ export class RotesService {
     }
   }
 
+  async findWeek(page: number) {
+    const today = new Date();
+    const firstWeek = new Date(today.setDate(today.getDate() - 7 * page));
+    const lastWeek = new Date(today.setDate(today.getDate() + 7));
+    const filter = {
+      initialDateRote: {
+        $gte: firstWeek,
+        $lte: lastWeek,
+      },
+    };
+    const result = await this.roteModel.aggregate([
+      {
+        $match: filter
+      },
+      {
+        $group: {
+          _id: { $dateToString: { format: '%Y-%m-%d', date: '$initialDateRote' } },
+          totalTrips: {
+            $count: {},
+          },
+        },
+      },
+    ]);
+
+    return result;
+  }
+
   //Return all the Rotes in the DB
   //Later will add filters to the service
   async findAll(
