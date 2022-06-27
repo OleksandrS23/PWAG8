@@ -20,7 +20,7 @@ export default function TripsByWeek() {
             "Loading..."
         ) : status === "error" ? (
             <span>Error: {error.message}</span>
-        ) : (<div style={{ height: "80%" }}>
+        ) : (<div style={{ height: "20rem" }}>
             <div style={{ width: "100%", display: "flex", justifyContent: "space-between" }}>
                 <Button size="sm" variant="outline-primary" onClick={e => setPage(p => p + 1)} >{"<"}</Button>
                 <Button size="sm" variant="outline-primary" onClick={e => setPage(p => p - 1)} disabled={page <= 1} >{">"}</Button>

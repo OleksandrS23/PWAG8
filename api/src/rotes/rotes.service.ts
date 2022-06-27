@@ -115,11 +115,64 @@ export class RotesService {
     };
     const result = await this.roteModel.aggregate([
       {
-        $match: filter
+        $match: filter,
       },
       {
         $group: {
-          _id: { $dateToString: { format: '%Y-%m-%d', date: '$initialDateRote' } },
+          _id: {
+            $dateToString: { format: '%Y-%m-%d', date: '$initialDateRote' },
+          },
+          totalTrips: {
+            $count: {},
+          },
+        },
+      },
+    ]);
+
+    return result;
+  }
+
+  async findVehicleType(page: number) {
+    const today = new Date();
+    const firstWeek = new Date(today.setDate(today.getDate() - 7 * page));
+    const lastWeek = new Date(today.setDate(today.getDate() + 7));
+    const filter = {
+      initialDateRote: {
+        $gte: firstWeek,
+        $lte: lastWeek,
+      },
+    };
+    const result = await this.roteModel.aggregate([
+      {
+        $match: filter,
+      },
+      {
+        $lookup: {
+          from: 'vehicles',
+          localField: 'vehicle',
+          foreignField: '_id',
+          as: 'vehicle',
+        },
+      },
+      {
+        $lookup: {
+          from: 'vehicletypes',
+          localField: 'vehicle.tipo',
+          foreignField: '_id',
+          as: 'vehicletype',
+        },
+      },
+      {
+        $unwind: "$vehicletype"
+      },
+      {
+        $group: {
+          _id: {
+            day: {
+              $dateToString: { format: '%Y-%m-%d', date: '$initialDateRote' },
+            },
+            vehicleType: '$vehicletype',
+          },
           totalTrips: {
             $count: {},
           },
