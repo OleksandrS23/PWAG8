@@ -39,9 +39,13 @@ export class UsersController {
     @Param('id', ParseObjectIdPipe) id: string,
     @Request() { user },
   ) {
+    /*
     if (!user.admin) throw new UnauthorizedException();
     const userResult = await this.usersService.findOne(id);
     if (!userResult) throw new NotFoundException();
+    return userResult;
+    */
+    const userResult = await this.usersService.findOne(id);
     return userResult;
   }
 
@@ -50,10 +54,9 @@ export class UsersController {
   async update(
     @Param('id', ParseObjectIdPipe) id: string,
     @Body() updateUserDto: UpdateUserDto,
-    @Request() { user },
+    @Request() req,
   ) {
-    if (!user.admin) throw new UnauthorizedException();
-    return this.usersService.update(id, updateUserDto);
+    return this.usersService.update(id, updateUserDto, req);
   }
 
   @UseGuards(AuthGuard('jwt'))
@@ -62,8 +65,7 @@ export class UsersController {
     @Body() updateUserDto: UpdateUserDto,
     @Request() { user },
   ) {
-    if (!user.admin) throw new UnauthorizedException();
-    return this.usersService.update(user.id, updateUserDto);
+    return this.usersService.updateMyInfo(user.userId, updateUserDto);
   }
 
   @UseGuards(AuthGuard('jwt'))

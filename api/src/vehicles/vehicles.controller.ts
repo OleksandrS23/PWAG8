@@ -18,15 +18,11 @@ import { UpdateVehiclesDto } from './dto/update-vehicles.dto';
 import { DistanceFilterParamsDto } from './dto/distance-filter-params.dto';
 import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
 import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
-import { SocketService } from 'src/websocket/socket.service';
 import { AuthGuard } from '@nestjs/passport';
 
 @Controller('vehicles')
 export class VehiclesController {
-  constructor(
-    private readonly vehicleService: VehiclesService,
-    private readonly socket: SocketService,
-  ) {}
+  constructor(private readonly vehicleService: VehiclesService) {}
 
   @UseGuards(AuthGuard('jwt'))
   @Post()
@@ -34,11 +30,14 @@ export class VehiclesController {
     @Body() createVehicleDto: CreateVehiclesDto,
     @Request() { user },
   ) {
+    /*
     if (!user.admin) throw new MethodNotAllowedException();
     else {
-      this.socket.socket.emit('newVehicle', createVehicleDto.lastPosition);
-      return this.vehicleService.create(createVehicleDto);
+      return this.vehicleService.create(createVehicleDto, user);
+      this.socket.socket.emit('newVehicle', createVehicleDto.lastPosition); 
     }
+    */
+    return this.vehicleService.create(createVehicleDto, user);
   }
 
   @UseGuards(AuthGuard('jwt'))
@@ -87,9 +86,12 @@ export class VehiclesController {
     //if (!user.admin) throw new MethodNotAllowedException();
     //else {
     //updateVehicleDto.utilizadorReserva = user.id;
+    /*
     const result = await this.vehicleService.update(id, updateVehicleDto, user);
     if (result) return result;
     else throw new NotFoundException();
+    */
+    return this.vehicleService.update(id, updateVehicleDto, user);
     //}
   }
 
@@ -99,11 +101,14 @@ export class VehiclesController {
     @Param('id', ParseObjectIdPipe) id: string,
     @Request() { user },
   ) {
+    /*
     if (!user.admin) throw new MethodNotAllowedException();
     else {
       const result = await this.vehicleService.remove(id);
       if (result) return result;
       else throw new NotFoundException();
     }
+    */
+    return this.vehicleService.remove(id, user);
   }
 }

@@ -22,9 +22,11 @@ export class CreateWalletDto {
   @Matches(/^([0-9]{3})$/)
   cvc: number;
 
+  /*
   @IsOptional()
   //@Transform(({ value }) => new mongoose.Types.ObjectId(value))
   user: String;
+  */
 
   @Length(0, 150)
   value: string;

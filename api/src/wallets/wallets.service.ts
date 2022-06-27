@@ -51,14 +51,29 @@ export class WalletsService {
     return this.walletModel.findById(id).populate('user');
   }
 
-  async findByUser(id: string) {
-    //1º - Validate if the user exists
-    const u = await this.userService.findByHash(id);
+  async findByUser(id: string, req: any) {
+    //Get the user which execute the request
+    const u = await this.userService.findByHash(req.user.userId);
     if (!u) {
-      throw new NotFoundException("The user doesn't exists.");
+      throw new NotFoundException(
+        "The user which executes the request doesn't exists.",
+      );
     }
 
-    return this.walletModel.find({ user: u._id });
+    //Check if is an admin
+    if (u.userType !== 'Admin') {
+      throw new BadRequestException('The user is not an admin.');
+    }
+
+    //1º - Validate if the user exists
+    const userToGetWallet = await this.userService.findOne(id);
+    if (!userToGetWallet) {
+      throw new NotFoundException(
+        "The user which you request the wallet doesn't exists.",
+      );
+    }
+
+    return this.walletModel.find({ user: userToGetWallet._id });
   }
 
   async update(
@@ -108,10 +123,27 @@ export class WalletsService {
     return this.walletModel.findOneAndUpdate(
       { _id: id },
       { $inc: { value: updateWalletDto.value } },
+      { new: true },
     );
   }
 
-  remove(id: string) {
+  async remove(id: string, user: any) {
+    //Get the user which execute the request
+    const u = await this.userService.findByHash(user.userId);
+    if (!u) {
+      throw new NotFoundException(
+        "The user which executes the request doesn't exists.",
+      );
+    }
+
+    const w = await this.walletModel.findOne({ id: id, user: u._id });
+
+    if (!w) {
+      throw new NotFoundException(
+        "The wallet doesn't exists or the wallet to this user doesn't exists",
+      );
+    }
+
     return this.walletModel.findByIdAndDelete(id);
   }
 }
