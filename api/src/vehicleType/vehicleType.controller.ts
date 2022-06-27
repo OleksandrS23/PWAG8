@@ -27,12 +27,15 @@ export class VehicleTypeController {
     @Body() createVehicleTypeDto: CreateVehicleTypeDto,
     @Request() { user },
   ) {
+    /*
     if (!user.admin) throw new MethodNotAllowedException();
     else {
       const result = await this.vehicleTypeService.create(createVehicleTypeDto);
       if (result) return result;
       else throw new NotFoundException();
     }
+    */
+    return this.vehicleTypeService.create(createVehicleTypeDto, user);
   }
 
   @UseGuards(AuthGuard('jwt'))
@@ -54,15 +57,19 @@ export class VehicleTypeController {
     @Body() updateVehicleTypeDto: UpdateVehicleTypeDto,
     @Request() { user },
   ) {
+    /*
     if (!user.admin) throw new MethodNotAllowedException();
     else {
       const result = await this.vehicleTypeService.update(
         id,
         updateVehicleTypeDto,
+        user,
       );
       if (result) return result;
       else throw new NotFoundException();
     }
+    */
+    return this.vehicleTypeService.update(id, updateVehicleTypeDto, user);
   }
 
   @UseGuards(AuthGuard('jwt'))
@@ -71,11 +78,14 @@ export class VehicleTypeController {
     @Param('id', ParseObjectIdPipe) id: string,
     @Request() { user },
   ) {
+    /*
     if (!user.admin) throw new MethodNotAllowedException();
     else {
-      const result = await this.vehicleTypeService.remove(id);
+      const result = await this.vehicleTypeService.remove(id, user);
       if (result) return result;
       else throw new NotFoundException();
     }
+    */
+    return this.vehicleTypeService.remove(id, user);
   }
 }

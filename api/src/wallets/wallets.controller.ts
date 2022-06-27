@@ -28,6 +28,7 @@ export class WalletsController {
     return this.walletsService.create(createWalletDto, req);
   }
 
+  /*
   @UseGuards(AuthGuard('jwt'))
   @Get()
   async findAll(@Request() req) {
@@ -39,11 +40,15 @@ export class WalletsController {
       return wallet;
     }
   }
+  */
 
   @UseGuards(AuthGuard('jwt'))
   @Get('user/:id')
-  async findOneByUser(@Param('id', ParseObjectIdPipe) id: string) {
-    const wallet = await this.walletsService.findByUser(id);
+  async findOneByUser(
+    @Param('id', ParseObjectIdPipe) id: string,
+    @Request() req,
+  ) {
+    const wallet = await this.walletsService.findByUser(id, req);
     if (!wallet) throw new NotFoundException();
     return wallet;
   }
@@ -67,15 +72,12 @@ export class WalletsController {
     if (balance) {
       return this.walletsService.addBalance(id, updateWalletDto, req);
     }
-    return this.walletsService.update(id, updateWalletDto, req);
+    return this.walletsService.update(id, updateWalletDto, req.user);
   }
 
   @UseGuards(AuthGuard('jwt'))
   @Delete(':id')
   remove(@Param('id', ParseObjectIdPipe) id: string, @Request() { user }) {
-    if (!user.admin) throw new MethodNotAllowedException();
-    else {
-      return this.walletsService.remove(id);
-    }
+    return this.walletsService.remove(id, user);
   }
 }

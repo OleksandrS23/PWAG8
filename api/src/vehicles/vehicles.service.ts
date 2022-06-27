@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
 
@@ -6,6 +10,7 @@ import { CreateVehiclesDto } from './dto/create-vehicles.dto';
 import { UpdateVehiclesDto } from './dto/update-vehicles.dto';
 import { Vehicle } from './schema/vehicles.schema';
 import { UsersService } from 'src/users/users.service';
+import { SocketService } from 'src/websocket/socket.service';
 
 @Injectable()
 export class VehiclesService {
@@ -13,9 +18,28 @@ export class VehiclesService {
     @InjectModel(Vehicle.name)
     private vehicleModel: Model<Vehicle>,
     private readonly userService: UsersService,
+    private readonly socket: SocketService,
   ) {}
 
-  async create(createVehicleDto: CreateVehiclesDto): Promise<Vehicle> {
+  async create(
+    createVehicleDto: CreateVehiclesDto,
+    user: any,
+  ): Promise<Vehicle> {
+    //Get the user which execute the request
+    const u = await this.userService.findByHash(user.userId);
+    if (!u) {
+      throw new NotFoundException(
+        "The user which executes the request doesn't exists.",
+      );
+    }
+
+    //Check if is an admin
+    if (u.userType !== 'Admin') {
+      throw new BadRequestException('The user is not an admin.');
+    }
+
+    this.socket.socket.emit('newVehicle', createVehicleDto.lastPosition);
+
     const createdVehicle = new this.vehicleModel(createVehicleDto);
     return createdVehicle.save();
   }
@@ -83,7 +107,20 @@ export class VehiclesService {
     });
   }
 
-  async remove(id: string): Promise<Vehicle> {
+  async remove(id: string, user: any): Promise<Vehicle> {
+    //Get the user which execute the request
+    const u = await this.userService.findByHash(user.userId);
+    if (!u) {
+      throw new NotFoundException(
+        "The user which executes the request doesn't exists.",
+      );
+    }
+
+    //Check if is an admin
+    if (u.userType !== 'Admin') {
+      throw new BadRequestException('The user is not an admin.');
+    }
+
     return this.vehicleModel.findByIdAndDelete(id);
   }
 
