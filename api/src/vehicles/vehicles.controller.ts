@@ -84,13 +84,13 @@ export class VehiclesController {
     @Body() updateVehicleDto: UpdateVehiclesDto,
     @Request() { user },
   ) {
-    if (!user.admin) throw new MethodNotAllowedException();
-    else {
-      updateVehicleDto.utilizadorReserva = user.id;
-      const result = await this.vehicleService.update(id, updateVehicleDto);
-      if (result) return result;
-      else throw new NotFoundException();
-    }
+    //if (!user.admin) throw new MethodNotAllowedException();
+    //else {
+    //updateVehicleDto.utilizadorReserva = user.id;
+    const result = await this.vehicleService.update(id, updateVehicleDto, user);
+    if (result) return result;
+    else throw new NotFoundException();
+    //}
   }
 
   @UseGuards(AuthGuard('jwt'))

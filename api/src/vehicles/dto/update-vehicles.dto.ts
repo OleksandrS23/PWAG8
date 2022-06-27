@@ -23,8 +23,8 @@ export class UpdateVehiclesDto {
   tempoReservada: number;
 
   @IsOptional()
-  @Transform(({ value }) => new mongoose.Types.ObjectId(value))
-  utilizadorReserva: mongoose.Types.ObjectId;
+  //@Transform(({ value }) => new mongoose.Types.ObjectId(value))
+  utilizadorReserva: String;
 
   @IsOptional()
   @ValidateNested()

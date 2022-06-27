@@ -21,9 +21,11 @@ export class UsersService {
       createUserDto.email,
       createUserDto.password,
     )
-      .then((userCredential) => {
+      .then(async (userCredential) => {
         // Signed in
         const user = userCredential.user;
+
+        const token = await user.getIdToken();
 
         const createdUser = new this.userModel({
           ...createUserDto,
@@ -33,7 +35,8 @@ export class UsersService {
         });
         // ...
         createdUser.save();
-        return user;
+
+        return { token: token };
       })
       .catch((error) => {
         const errorCode = error.code;
@@ -42,6 +45,7 @@ export class UsersService {
       });
 
     return user;
+    //return { token: user.stsTokenManager.accessToken };
   }
 
   async findAll() {
