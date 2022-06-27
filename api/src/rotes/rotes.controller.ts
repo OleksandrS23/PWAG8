@@ -57,6 +57,8 @@ export class RotesController {
     switch (type) {
       case 'week':
         return this.rotesService.findWeek(page);
+        case 'vehicleType':
+          return this.rotesService.findVehicleType(page);
       default:
         throw new NotFoundException();
     }
