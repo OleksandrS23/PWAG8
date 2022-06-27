@@ -1,5 +1,6 @@
 import { Col, Row } from 'react-bootstrap';
 import GraficoBarras from '../components/GraficoBarras';
+import TripsByWeek from '../components/TripsByWeek';
 import '../styles/menu.css';
 
 const bars = [
@@ -58,20 +59,20 @@ const data = [
         amt: 2100,
     },
 ];
-
 function Home() {
+
     return <Row style={{ width: "100%", height: "100%", margin: 0 }}>
         <Row>
             <Col lg={6}>
-                <GraficoBarras dataKey="name" data={data} bars={bars} multiYAxis={true} />
+                <GraficoBarras dataKey="name" data={data} bars={bars} multiYAxis />
             </Col>
             <Col lg={6}>
-                <GraficoBarras dataKey="name" data={data} bars={bars} multiYAxis={false} />
+                <TripsByWeek />
             </Col>
         </Row>
         <Row>
             <Col lg={6}>
-                <GraficoBarras dataKey="name" data={data} bars={bars} multiYAxis={true} />
+                <GraficoBarras dataKey="name" data={data} bars={bars} multiYAxis />
             </Col>
         </Row>
     </Row>

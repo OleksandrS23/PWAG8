@@ -10,6 +10,7 @@ import {
   Put,
   Request,
   UseGuards,
+  NotFoundException,
 } from '@nestjs/common';
 import { RotesService } from './rotes.service';
 import { CreateRoteDto } from './dto/create-rote.dto';
@@ -42,6 +43,23 @@ export class RotesController {
     @Request() { user },
   ) {
     return this.rotesService.findAll(page, perPage, filterRote, user);
+  }
+
+  //Get all Rotes
+  //If you are admin returns all rotes
+  //Otherwise, returns only the user rotes
+  @UseGuards(JwtAuthGuard)
+  @Get('statistics/:type')
+  findWeek(
+    @Param('type') type: string,
+    @Query() { page }: PaginationParamsDto,
+  ) {
+    switch (type) {
+      case 'week':
+        return this.rotesService.findWeek(page);
+      default:
+        throw new NotFoundException();
+    }
   }
 
   @UseGuards(JwtAuthGuard)

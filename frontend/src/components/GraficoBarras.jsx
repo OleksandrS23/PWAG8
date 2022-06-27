@@ -1,5 +1,5 @@
 import React from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, AreaChart, Area } from 'recharts';
 import PropTypes from 'prop-types'
 
 const colors = [
@@ -13,9 +13,14 @@ const colors = [
     "#a05195",
 ]
 
-function GraficoBarras({ data, bars, dataKey, multiYAxis }) {
+function GraficoBarras({ data, bars, dataKey, multiYAxis, area }) {
+
+    const GraphType = area ? AreaChart : BarChart;
+    const GraphPartType = area ? Area : Bar;
+
+
     return <ResponsiveContainer width="100%" height="100%">
-        <BarChart
+        <GraphType
             width={500}
             height={300}
             data={data}
@@ -31,14 +36,14 @@ function GraficoBarras({ data, bars, dataKey, multiYAxis }) {
             <Tooltip />
             <Legend />
             {
-                bars.map((v, i) => <Bar yAxisId={multiYAxis ? v.dataKey : null} dataKey={v.dataKey} fill={v.fill || colors[i]} />)
+                bars.map((v, i) => <GraphPartType yAxisId={multiYAxis ? v.dataKey : null} dataKey={v.dataKey} fill={v.fill || colors[i]} />)
             }
             {
                 multiYAxis
                     ? bars.map((v, i) => <YAxis orientation={i % 2 === 0 ? "left" : "right"} yAxisId={v.dataKey} fill={v.fill || colors[i]} />)
                     : <YAxis yAxisId={null} />
             }
-        </BarChart>
+        </GraphType>
     </ResponsiveContainer>
 }
 
@@ -46,7 +51,8 @@ GraficoBarras.propTypes = {
     bars: PropTypes.array,
     dataKey: PropTypes.string,
     data: PropTypes.array,
-    multiYAxis: PropTypes.bool
+    multiYAxis: PropTypes.bool = false,
+    area: PropTypes.bool = false
 }
 
 export default GraficoBarras;
