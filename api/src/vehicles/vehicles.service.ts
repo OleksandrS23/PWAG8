@@ -5,12 +5,14 @@ import { InjectModel } from '@nestjs/mongoose';
 import { CreateVehiclesDto } from './dto/create-vehicles.dto';
 import { UpdateVehiclesDto } from './dto/update-vehicles.dto';
 import { Vehicle } from './schema/vehicles.schema';
+import { UsersService } from 'src/users/users.service';
 
 @Injectable()
 export class VehiclesService {
   constructor(
     @InjectModel(Vehicle.name)
     private vehicleModel: Model<Vehicle>,
+    private readonly userService: UsersService,
   ) {}
 
   async create(createVehicleDto: CreateVehiclesDto): Promise<Vehicle> {
@@ -60,11 +62,22 @@ export class VehiclesService {
   async update(
     id: string,
     updateVehicleDto: UpdateVehiclesDto,
+    user: any,
   ): Promise<Vehicle> {
     if (updateVehicleDto.reservada === false) {
       updateVehicleDto.utilizadorReserva = null;
       updateVehicleDto.tempoReservada = null;
+    } else {
+      //2º - Validate if the user exists
+      const u = await this.userService.findByHash(user.userId);
+
+      if (!u) {
+        throw new NotFoundException("The user doesn't exists.");
+      }
+
+      updateVehicleDto.utilizadorReserva = u._id;
     }
+
     return this.vehicleModel.findByIdAndUpdate(id, updateVehicleDto, {
       new: true,
     });

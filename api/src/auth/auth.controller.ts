@@ -5,10 +5,13 @@ import {
   UseGuards,
   Get,
   Body,
+  Query,
+  HttpCode,
 } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { UserLoginDto } from './dto/user-login.dto';
 import { AuthGuard } from '@nestjs/passport';
+import { ResetPassword } from './dto/reset-password.dto';
 
 @Controller()
 export class AuthController {
@@ -17,6 +20,12 @@ export class AuthController {
   @Post('auth/login')
   async login(@Body() userLoginDto: UserLoginDto) {
     return this.authService.login(userLoginDto);
+  }
+
+  @Post('auth/resetPassword')
+  @HttpCode(200)
+  async resetPassword(@Body() emailBody: ResetPassword) {
+    return this.authService.resetPassword(emailBody);
   }
 
   @UseGuards(AuthGuard('jwt'))

@@ -1,7 +1,14 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { UsersService } from '../users/users.service';
 import { hash } from 'bcrypt';
-import { getAuth, signInWithEmailAndPassword, signOut } from 'firebase/auth';
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  sendPasswordResetEmail,
+} from 'firebase/auth';
+import { UserLoginDto } from './dto/user-login.dto';
+import { ResetPassword } from './dto/reset-password.dto';
 
 @Injectable()
 export class AuthService {
@@ -41,22 +48,40 @@ export class AuthService {
       user.email,
       user.password,
     )
-      .then((userCredential) => {
+      .then(async (userCredential) => {
         // Signed in
         const user = userCredential.user;
-        return user;
+        const token = await user.getIdToken();
+        return { token: token, user: null };
         // ...
       })
       .catch((error) => {
         const errorCode = error.code;
         const errorMessage = error.message;
-        throw new console.log(
-          'Error Code: ' + error.code,
-          'Error Message: ' + error.message,
-        );
+        throw new BadRequestException({
+          'Error Code': error.code,
+          'Error Message': error.message,
+        });
       });
 
     return userLogin;
+  }
+
+  //Reset Password
+  async resetPassword(emailBody: ResetPassword) {
+    const auth = getAuth();
+    return await sendPasswordResetEmail(auth, emailBody.email)
+      .then((userInfo) => {
+        return true;
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        throw new BadRequestException({
+          'Error Code': error.code,
+          'Error Message': error.message,
+        });
+      });
   }
 
   async logout(userId: string) {
