@@ -19,6 +19,7 @@ import { FilterRoteDto } from './dto/filters-rote.dto';
 import { PositionsService } from 'src/positions/positions.service';
 import { CreatePositionDto } from 'src/positions/dto/create-position.dto';
 import { getDistance } from 'geolib';
+import { UpdateVehiclesDto } from 'src/vehicles/dto/update-vehicles.dto';
 
 @Injectable()
 export class RotesService {
@@ -56,10 +57,14 @@ export class RotesService {
 
     if (!vehicle) {
       errorList.push("Vehicle doesn't exists, enter a valid vehicle.");
+    } else {
+      if (vehicle.estado != 'Disponível') {
+        errorList.push('This vehicle is not available.');
+      }
     }
 
     //2º - Validate if the user exists
-    const u = await this.userService.findByHash(user.userId);
+    const u = await this.userService.findOne(parseObject.transform(user.id));
 
     if (!u) {
       errorList.push("User doesn't exists, enter a valid user.");
@@ -86,8 +91,16 @@ export class RotesService {
       vehicle: vehicle,
     };
 
+    const updateVehicle: UpdateVehiclesDto = new UpdateVehiclesDto();
+    updateVehicle.estado = 'Ocupado';
+    const updated = await this.vehicleService.update(vehicle.id, updateVehicle);
     const createRote = new this.roteModel(rote);
-    return await await createRote.save();
+    if (updated) {
+      console.log(updated);
+      return await createRote.save();
+    } else {
+      throw new BadRequestException('Something got wrong. We are sorry ;(');
+    }
   }
 
   //Return all the Rotes in the DB
@@ -99,28 +112,13 @@ export class RotesService {
     user: any,
   ) {
     var filter = {};
-    let errorList = new Array<String>();
 
-    //1º - Validate if the user exists
-    const u = await this.userService.findByHash(user.userId);
-    if (!u) {
-      errorList.push("User doesn't exists, enter a valid user.");
-    }
-
-    if (u.userType !== 'Admin') {
-      Object.assign(filter, { user: u._id });
-    } else {
+    if (user.admin) {
       if (filterRote.user) {
         Object.assign(filter, { user: filterRote.user });
-      } else {
-        errorList.push('User must be filled.');
       }
-    }
-
-    if (errorList.length > 0) {
-      throw new BadRequestException({
-        message: errorList,
-      });
+    } else {
+      Object.assign(filter, { user: user.id });
     }
 
     if (filterRote.vehicle) {
@@ -152,14 +150,8 @@ export class RotesService {
   async findOne(id: string, user: any) {
     var filter = {};
 
-    //1º - Validate if the user exists
-    const u = await this.userService.findByHash(user.userId);
-    if (!u) {
-      throw new NotFoundException("The user doesn't exists.");
-    }
-
-    if (user.userType != 'Admin') {
-      Object.assign(filter, { user: new mongoose.Types.ObjectId(u._id) });
+    if (!user.admin) {
+      Object.assign(filter, { user: new mongoose.Types.ObjectId(user.id) });
     }
 
     Object.assign(filter, { _id: new mongoose.Types.ObjectId(id) });
@@ -283,25 +275,34 @@ export class RotesService {
       finish_flag: true,
       _id: id,
     });
-
     if (roteIsOpen) {
       throw new BadRequestException({
         message:
           "The route is already Closed or isn't created yet. Please choose a valid route.",
       });
     }
-
+    position.rote = new mongoose.Types.ObjectId(id);
     const rote = await this.positionService.create(position, user);
     rote.finish_flag = true;
     rote.finalDateRote = new Date();
     rote.duration = Math.round(
       (rote.finalDateRote.getTime() - rote.initialDateRote.getTime()) / 1000,
     );
+    const updateVehicle: UpdateVehiclesDto = new UpdateVehiclesDto();
+    updateVehicle.estado = 'Disponível';
+    const updated = await this.vehicleService.update(
+      rote.vehicle._id,
+      updateVehicle,
+    );
 
-    const createRote = new this.roteModel(rote);
-    await createRote.save();
-
-    return true;
+    if (updated) {
+      const createRote = new this.roteModel(rote);
+      await createRote.save();
+      return true;
+    } else {
+      throw new BadRequestException('Something went wrong. We are sorry ;(');
+      return false;
+    }
   }
 
   //Update the Rote
@@ -320,14 +321,8 @@ export class RotesService {
     //Valid if the Rote Exists
     var filter = {};
 
-    //1º - Validate if the user exists
-    const u = await this.userService.findByHash(user.userId);
-    if (!u) {
-      throw new NotFoundException("The user doesn't exists.");
-    }
-
-    if (user.userType != 'Admin') {
-      Object.assign(filter, { user: new mongoose.Types.ObjectId(u._id) });
+    if (!user.admin) {
+      Object.assign(filter, { user: user.id });
     }
 
     Object.assign(filter, { _id: id });
@@ -357,14 +352,8 @@ export class RotesService {
     //Valid if the Rote Exists
     var filter = {};
 
-    //1º - Validate if the user exists
-    const u = await this.userService.findByHash(user.userId);
-    if (!u) {
-      throw new NotFoundException("The user doesn't exists.");
-    }
-
-    if (user.userType != 'Admin') {
-      Object.assign(filter, { user: new mongoose.Types.ObjectId(u._id) });
+    if (!user.admin) {
+      Object.assign(filter, { user: user.id });
     }
 
     Object.assign(filter, { _id: id });

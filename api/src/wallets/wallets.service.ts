@@ -23,8 +23,6 @@ export class WalletsService {
       throw new NotFoundException("The user doesn't exists.");
     }
 
-    createWalletDto.user = u._id;
-
     /*
     if (!isValidObjectId(createWalletDto.user)) {
       throw new BadRequestException('Invalid ObjectId');
@@ -37,7 +35,11 @@ export class WalletsService {
       throw new BadRequestException('Invalid Card Date');
     }
 
-    const createdWallet = new this.walletModel({ ...createWalletDto });
+    const createdWallet = new this.walletModel({
+      user: u._id,
+      ...createWalletDto,
+    });
+
     return createdWallet.save();
   }
 
@@ -69,9 +71,34 @@ export class WalletsService {
     if (!u) {
       throw new NotFoundException("The user doesn't exists.");
     }
-    updateWalletDto.user = u._id;
-    return this.walletModel.findByIdAndUpdate(id, updateWalletDto);
+
+    if (updateWalletDto.default == true) {
+      this.walletModel.updateMany(
+        { user: u._id, _id: { $ne: id } },
+        { $set: { default: false } },
+        { multi: true },
+        function (err, docs) {},
+      );
+    }
+    return this.walletModel.findByIdAndUpdate(id, updateWalletDto, {
+      new: true,
+    });
   }
+
+  /*
+        {
+          $set: {
+            default: {
+              _id: [
+                {
+                  case: id,
+                  then: true,
+                },
+              ],
+              default: false,
+            },
+          },
+        },*/
 
   async addBalance(
     id: string,

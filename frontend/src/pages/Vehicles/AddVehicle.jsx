@@ -17,7 +17,6 @@ function AddVehicle() {
     }
 
     const onSubmit = data => {
-        console.log(data);
         api.postData("vehicles", data)
             .then(() => navigate("/vehicles"))
             .catch(alert)
