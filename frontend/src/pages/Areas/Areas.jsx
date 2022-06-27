@@ -44,7 +44,6 @@ function Areas(props) {
             setAreas(areas.filter(function(t){return t._id !== id}));
            })
            .catch((e) => {
-            console.log(e)
             alert("Algo correu mal ao remover a área.")
            });
     }
