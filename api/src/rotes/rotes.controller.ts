@@ -45,9 +45,6 @@ export class RotesController {
     return this.rotesService.findAll(page, perPage, filterRote, user);
   }
 
-  //Get all Rotes
-  //If you are admin returns all rotes
-  //Otherwise, returns only the user rotes
   @UseGuards(JwtAuthGuard)
   @Get('statistics/:type')
   findWeek(
