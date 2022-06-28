@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { connect } from 'react-redux';
 import Home from "./pages/App";
 import Login from "./pages/Login";
+import PropTypes from 'prop-types';
 
 import { tokenValidation, logout } from './store/actions/auth';
 
@@ -26,6 +27,13 @@ function App(props) {
       <Home />
     )
 }
+
+App.propTypes = {
+  auth: PropTypes.object,
+  tokenValidation: PropTypes.func,
+  logout: PropTypes.func,
+}
+
 function mapStateToProps(state) {
   return {
     auth: state.auth
