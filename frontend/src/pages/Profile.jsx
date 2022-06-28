@@ -39,8 +39,9 @@ function Profile({ logout }) {
         ) : (
             <>
                 <Row style={{ width: "100%", padding: "3rem", justifyContent: "center", height: "fit-content" }}>
-                    <Col lg={4} style={{ fontSize: "10rem", alignItems: "center", justifyContent: "center", display: "flex", paddingBottom: "2rem" }}>
+                    <Col lg={4} style={{ fontSize: "10rem", alignItems: "center", justifyContent: "center", display: "flex", flexDirection: "column",paddingBottom: "2rem" }}>
                         <FontAwesomeIcon icon={faCircleUser} />
+                        <Button onClick={logout} variant="outline-danger" style={{ width: "fit-content", margin: "2rem", height: "fit-content" }}>Terminar Sessão</Button>
                     </Col>
                     <Col lg={4} style={{ dispaly: "flex", justifyContent: "center" }}>
                         <Form>
@@ -61,9 +62,6 @@ function Profile({ logout }) {
                             </center>
                         </Form>
                     </Col>
-                    <Row style={{ width: "100%", padding: "3rem", justifyContent: "center", height: "fit-content" }}>
-                        <Button onClick={logout} variant="danger" style={{ width: "fit-content", margin: "1rem", height: "fit-content" }}>Terminar Sessão</Button>
-                    </Row>
                 </Row>
             </>
         )
