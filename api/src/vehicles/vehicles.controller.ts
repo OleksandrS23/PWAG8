@@ -25,7 +25,8 @@ import { SocketService } from 'src/websocket/socket.service';
 export class VehiclesController {
   constructor(
     private readonly vehicleService: VehiclesService,
-    private readonly socket: SocketService) {}
+    private readonly socket: SocketService,
+  ) {}
 
   @UseGuards(JwtAuthGuard)
   @Post()
@@ -35,7 +36,7 @@ export class VehiclesController {
   ) {
     if (!user.admin) throw new MethodNotAllowedException();
     else {
-      this.socket.socket.emit("newVehicle", createVehicleDto.lastPosition)
+      this.socket.socket.emit('newVehicle', createVehicleDto.lastPosition);
       return this.vehicleService.create(createVehicleDto);
     }
   }
@@ -44,7 +45,7 @@ export class VehiclesController {
   @Get()
   async findAll(
     @Query() { page, perPage, nQuadro }: PaginationParamsDto,
-    @Query() { latitude, longitude, maxDistance }: DistanceFilterParamsDto
+    @Query() { latitude, longitude, maxDistance }: DistanceFilterParamsDto,
   ) {
     return this.vehicleService.findAll(
       page,
@@ -66,6 +67,19 @@ export class VehiclesController {
       longitude,
       maxDistance,
     );
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('statistics/:type')
+  findWeek(@Param('type') type: string) {
+    switch (type) {
+      case 'vehicleType':
+        return this.vehicleService.findVehicleType();
+      case 'status':
+        return this.vehicleService.findVehicleStatus();
+      default:
+        throw new NotFoundException();
+    }
   }
 
   @UseGuards(JwtAuthGuard)
