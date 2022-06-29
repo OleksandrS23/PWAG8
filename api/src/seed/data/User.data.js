@@ -10,7 +10,7 @@ userByDefault = {
 };
 userData.push(userByDefault);
 
-for (i = 0; i < 5; i++) {
+for (y = 0; y < 1; y++) {
   const user = {
     email: faker.internet.email(),
     date: faker.date.birthdate(),

@@ -6,25 +6,52 @@ const userData = require('./data/User.data');
 const vehicleTypesData = require('./data/Vehicle.data');
 const { Vehicle, VehicleType } = require('./schemas/Vehicle.schema');
 const Wallet = require('./schemas/Wallet.schema');
+const Rote = require('./schemas/Rote.schema');
+const Position = require('./schemas/Position.schema');
+const locations = require('./data/Locations.data')
+const { initializeApp } = require('firebase/app');
+const {
+  getAuth,
+  createUserWithEmailAndPassword
+} = require('firebase/auth');
 
 const NUMBER_WALLETS = 3;
 const NUMBER_VEHICLES = 10;
+const NUMBER_ROTES = 100;
+const NUMBER_POSITIONS = 10;
+const MAX_LOCATIONS =10;
+
+var firebaseConfig = {
+  apiKey: process.env.apiKey,
+  authDomain: 'fir-auth-dcb9f.firebaseapp.com',
+  projectId: process.env.project_id,
+  storageBucket: 'fir-auth-dcb9f.appspot.com',
+  messagingSenderId: '793102669717',
+  appId: process.env.apiApp,
+};
+//initialize Firebase
+initializeApp(firebaseConfig);
 
 mongoose
   .connect(process.env.CONNECTION_STRING)
-  .then(() => console.log('Connected...'))
+  .then(() => {
+    console.log('Connected...')
+    seedDB().then(() => {
+      mongoose.connection.close();
+    });
+  })
   .catch((err) => console.log(err));
 
 const seedDB = async () => {
-  /*  Create Vehicle */
+  /*  Create Vehicle && VehicleTypes*/
   await VehicleType.deleteMany({});
   await Vehicle.deleteMany({});
   for (const vt of vehicleTypesData) {
     const vhtype = await VehicleType.create(vt);
     const vehiclesData = [];
 
-    for (i = 0; i < NUMBER_VEHICLES; i++) {
-      const coordinates = faker.address.nearbyGPSCoordinate([30, 20]);
+    for (a = 0; a < NUMBER_VEHICLES; a++) {
+      const coordinates = faker.address.nearbyGPSCoordinate([40, -8]);
       const vehicle = {
         nQuadro: faker.random.alphaNumeric(10),
         reservada: false,
@@ -43,7 +70,7 @@ const seedDB = async () => {
       v.tipo = vhtype._id;
       const vehicle = await Vehicle.create(v);
 
-      console.log(vehicle);
+     // console.log(vehicle);
     }
   }
 
@@ -51,9 +78,27 @@ const seedDB = async () => {
   await Wallet.deleteMany({});
   await User.deleteMany({});
   for (const user of userData) {
-    const userInserted = await User.create(user);
+    
+    // const auth = getAuth();
+    // const userFB = await createUserWithEmailAndPassword(
+    //   auth,
+    //   user.email,
+    //   user.password,
+    // )
+    //   .then(async (userCredential) => {
+    //     const user = userCredential.user;
+    //     const token = await user.getIdToken();
+    //     return { token: token };
+    //   })
+    //   .catch((error) => {
+    //     const errorCode = error.code;
+    //     const errorMessage = error.message;
+    //   });
+
+     const userInserted = await User.create(user);
+
     const wallets = [];
-    for (i = 0; i < NUMBER_WALLETS; i++) {
+    for (b = 0; b < NUMBER_WALLETS; b++) {
       const wallet = {
         name: faker.random.word(),
         cardNumber: faker.random.numeric(16),
@@ -67,8 +112,43 @@ const seedDB = async () => {
     }
     await Wallet.insertMany(wallets);
   }
+
+  /* Create Rotes */
+   await Rote.deleteMany({})
+   const users= await User.find({})
+   const vehicles= await Vehicle.find({})
+   const Rotes = [];
+   for (c = 0; c < NUMBER_ROTES; c++) {
+     const rote ={
+       year:faker.date.between('2022-01-01T00:00:00.000Z','2022-06-29T00:00:00.000Z').getFullYear(),
+       month:faker.date.between('2022-01-01T00:00:00.000Z','2022-06-29T00:00:00.000Z').getMonth()+1,
+       day:faker.date.between('2022-01-01T00:00:00.000Z','2022-06-29T00:00:00.000Z').getDay(),
+       cost:faker.random.numeric(2),
+       distance:faker.random.numeric(5),
+       duration:faker.random.numeric(5),
+       finish_flag:true,
+       finalDateRote: faker.date.between('2022-01-01T00:00:00.000Z','2022-06-29T00:00:00.000Z'),
+       initialDateRote: faker.date.between('2022-01-01T00:00:00.000Z','2022-06-29T00:00:00.000Z'),
+       user: users[Math.floor(Math.random() * users.length)]._id,
+       vehicle : vehicles[Math.floor(Math.random() * vehicles.length)]._id,
+     }
+     Rotes.push(rote)
+   }
+   await Rote.insertMany(Rotes)
+
+   await Position.deleteMany({})
+   const rotes= await Rote.find({})
+   /* Create Positions */
+   const Positions = [];
+   for (d = 0; d < NUMBER_POSITIONS; d++) {
+    const position ={
+      location: locations(Math.floor(Math.random() * MAX_LOCATIONS)+1),
+      timestamp: faker.date.between('2022-01-01T00:00:00.000Z','2022-06-29T00:00:00.000Z'),
+      rote: rotes[Math.floor(Math.random() * rotes.length)]._id,
+    }
+    Positions.push(position)
+   }
+   await Position.insertMany(Positions)
 };
 
-seedDB().then(() => {
-  mongoose.connection.close();
-});
+
