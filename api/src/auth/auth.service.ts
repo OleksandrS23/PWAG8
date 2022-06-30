@@ -1,14 +1,18 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { UsersService } from '../users/users.service';
-import { JwtService } from '@nestjs/jwt';
 import { hash } from 'bcrypt';
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  sendPasswordResetEmail,
+} from 'firebase/auth';
+import { UserLoginDto } from './dto/user-login.dto';
+import { ResetPassword } from './dto/reset-password.dto';
 
 @Injectable()
 export class AuthService {
-  constructor(
-    private usersService: UsersService,
-    private jwtService: JwtService,
-  ) {}
+  constructor(private usersService: UsersService) {}
 
   async validateUser(email: string, pass: string): Promise<any> {
     const user = await this.usersService.findOneByEmail(email);
@@ -24,55 +28,73 @@ export class AuthService {
   }
 
   async getInfo(id: string): Promise<any> {
-    const user = await this.usersService.findOne(id);
+    const user = await this.usersService.findByHash(id);
     if (user) {
       return {
         _id: user._id,
         admin: user.userType === 'Admin',
         name: user.name,
         email: user.email,
-        date: user.date
+        date: user.date,
       };
     }
     return null;
   }
 
   async login(user: any) {
-    const payload = await this.validateUser(user.email, user.password);
-    if (payload) {
-      const [access_token, refresh_token] = await Promise.all([
-        await this.jwtService.signAsync(payload, {
-          expiresIn: 60 * 15 * 4 * 24,
-        }),
-        await this.jwtService.signAsync(payload, {
-          expiresIn: 60 * 60 * 24 * 7,
-        }),
-      ]);
+    const auth = getAuth();
+    const userLogin = await signInWithEmailAndPassword(
+      auth,
+      user.email,
+      user.password,
+    )
+      .then(async (userCredential) => {
+        // Signed in
+        const user = userCredential.user;
+        const token = await user.getIdToken();
+        return { token: token };
+        // ...
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        throw new BadRequestException({
+          'Error Code': error.code,
+          'Error Message': error.message,
+        });
+      });
 
-      const myHash = await hash(refresh_token, 10);
-
-      await this.usersService.updateOne(
-        { _id: payload.id },
-        { $set: { myHash: myHash } },
-      );
-
-      return {
-        access_token,
-        refresh_token,
-        user: payload,
-      };
-    } else
-      return {
-        error: true,
-      };
+    return userLogin;
   }
 
-  async logout(email: string, token: string) {
+  //Reset Password
+  async resetPassword(emailBody: ResetPassword) {
+    const auth = getAuth();
+    return await sendPasswordResetEmail(auth, emailBody.email)
+      .then((userInfo) => {
+        return true;
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        throw new BadRequestException({
+          'Error Code': error.code,
+          'Error Message': error.message,
+        });
+      });
+  }
+
+  async logout(userId: string) {
+    //email: string, token: string~
     try {
-      return this.usersService.updateOne(
-        { email: email },
-        { $set: { myHash: null } },
-      );
+      const auth = getAuth();
+      await signOut(auth)
+        .then(() => {
+          console.log('Auth: ', auth);
+        })
+        .catch((error) => {
+          console.log(error);
+        });
     } catch (e) {
       return { error: true };
     }

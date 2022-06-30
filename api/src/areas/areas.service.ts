@@ -87,24 +87,20 @@ export class AreaService {
   async update(id: string, updateAreaDto: UpdateAreaDto): Promise<Area> {
     //Business Rule
     //1º Check if exist the Area
-    const area = await this.areaModel
-      .findById(id, (err, result) => {
-        if (err) {
-          throw new InternalServerErrorException();
-        }
+    const area = await this.areaModel.findById(id);
 
-        return this.areaModel.findByIdAndUpdate({ _id: id }, updateAreaDto, {
-          new: true,
-        });
-      })
-      .clone()
-      .catch(function (err) {
-        throw new InternalServerErrorException(err);
-      });
+    if (!area) {
+      throw new NotFoundException("Area doesn't exists.");
+    }
 
+    return this.areaModel.findByIdAndUpdate({ _id: area._id }, updateAreaDto, {
+      new: true,
+    });
+    /*
     return this.areaModel.findByIdAndUpdate({ _id: id }, updateAreaDto, {
       new: true,
     });
+    */
   }
 
   //Delete the Rote
