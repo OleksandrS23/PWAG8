@@ -11,7 +11,7 @@ import { PositionsModule } from 'src/positions/positions.module';
   imports: [
     MongooseModule.forFeature([{ name: Rote.name, schema: RoteSchema }]),
     UsersModule,
-    VehiclesModule,
+    forwardRef(() => VehiclesModule),
     forwardRef(() => PositionsModule),
   ],
   controllers: [RotesController],
