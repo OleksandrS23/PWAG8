@@ -57,7 +57,7 @@ export class RotesController {
     @Body() createPositionDto: CreatePositionDto,
     @Request() { user },
   ) {
-    return this.rotesService.closeRoute(id, user, createPositionDto);
+    return this.rotesService.closeRoute(id, createPositionDto, user);
   }
 
   @UseGuards(AuthGuard('jwt'))
