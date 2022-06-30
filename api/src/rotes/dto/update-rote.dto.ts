@@ -13,18 +13,19 @@ import {
 } from 'class-validator';
 
 export class UpdateRoteDto extends PartialType(CreateRoteDto) {
+  /*´
+  @IsOptional()
   @IsPositive()
-  @IsNotEmpty()
   cost: number;
 
+  @IsOptional()
   @IsPositive()
-  @IsNotEmpty()
   distance: number;
 
+  @IsOptional()
   @IsPositive()
-  @IsNotEmpty()
   duration: number;
-
+  */
   @IsBoolean()
   @IsNotEmpty()
   finish_flag: boolean;
