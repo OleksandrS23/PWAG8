@@ -10,6 +10,8 @@ import { AreaService } from 'src/areas/areas.service';
 import { Location } from 'src/utils/location.schema';
 import { getDistanceBetweenPoints } from 'get-distance-between-points';
 import { UpdateRoteDto } from 'src/rotes/dto/update-rote.dto';
+import { UsersService } from 'src/users/users.service';
+import { Rote } from 'src/rotes/schema/rote.schema';
 
 const _ = require('lodash');
 
@@ -20,13 +22,16 @@ export class PositionsService {
     private positionModel: Model<Position>,
     private readonly roteService: RotesService,
     private readonly areaService: AreaService,
+    private readonly userService: UsersService,
   ) {}
 
   //Create Position
-  async create(createPositionDto: CreatePositionDto, user: any) {
+  async create(createPositionDto: CreatePositionDto, user: any): Promise<Rote> {
     //Parse Object Id
     const parseObject = new ParseObjectIdPipe();
     //Business Rule
+    //Check the user
+    const u = await this.userService.findByHash(user.userId);
     //Check if the rote exists
     const r = await this.roteService.findOne(
       parseObject.transform(createPositionDto.rote),
@@ -68,30 +73,30 @@ export class PositionsService {
     const createPosition = new this.positionModel(createPositionDto);
     await createPosition.save();
 
+    //Save Route
+    return await this.roteService.updateRouteForPosition(r);
+
+    /*
     //Update Route
     const updateRote: UpdateRoteDto = new UpdateRoteDto();
     updateRote.cost = parseFloat(cost.toFixed(2));
     updateRote.distance = Math.round(distance);
     updateRote.duration = duration;
-    updateRote.finish_flag = false;
 
     return await this.roteService.update(
       parseObject.transform(createPositionDto.rote),
       updateRote,
       user,
     );
+    */
   }
-
-  /*
-  async testfunc(l) {
-    return await this.areaService.checkPointWithinArea(l);
-  }
-  */
 
   async findAllPositionsFromOneRote(rote: string, user: any) {
     //Parse Object Id
     const parseObject = new ParseObjectIdPipe();
     //Business Rule
+    //Check the user
+    const u = await this.userService.findByHash(user.userId);
     //Check if the rote exists
     const r = await this.roteService.findOne(parseObject.transform(rote), user);
     const p = await this.positionModel
@@ -121,16 +126,6 @@ export class PositionsService {
     };
   }
 
-  /*
-  findOne(id: number) {
-    return `This action returns a #${id} position`;
-  }
-
-  update(id: number, updatePositionDto: UpdatePositionDto) {
-    return `This action updates a #${id} position`;
-  }
-  */
-
   async removePositionsFromOneRote(rote: string) {
     //Parse Object Id
     const parseObject = new ParseObjectIdPipe();
@@ -138,6 +133,16 @@ export class PositionsService {
     //Check if the rote exists
     return await this.positionModel.deleteMany({
       rote: parseObject.transform(rote),
+    });
+  }
+
+  //delete positions for a Route
+  async deletePositionsForARoute(route: string) {
+    //Parse Object Id
+    const parseObject = new ParseObjectIdPipe();
+
+    return this.positionModel.deleteMany({
+      rote: parseObject.transform(route),
     });
   }
 }

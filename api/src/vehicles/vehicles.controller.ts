@@ -18,8 +18,7 @@ import { UpdateVehiclesDto } from './dto/update-vehicles.dto';
 import { DistanceFilterParamsDto } from './dto/distance-filter-params.dto';
 import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
 import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
-import { SocketService } from 'src/websocket/socket.service';
+import { AuthGuard } from '@nestjs/passport';
 
 @Controller('vehicles')
 export class VehiclesController {
@@ -28,20 +27,24 @@ export class VehiclesController {
     private readonly socket: SocketService,
   ) {}
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Post()
   async create(
     @Body() createVehicleDto: CreateVehiclesDto,
     @Request() { user },
   ) {
+    /*
     if (!user.admin) throw new MethodNotAllowedException();
     else {
       this.socket.socket.emit('newVehicle', createVehicleDto.lastPosition);
       return this.vehicleService.create(createVehicleDto);
+
     }
+    */
+    return this.vehicleService.create(createVehicleDto, user);
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Get()
   async findAll(
     @Query() { page, perPage, nQuadro }: PaginationParamsDto,
@@ -57,7 +60,7 @@ export class VehiclesController {
     );
   }
 
-  //@UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Get('range')
   async getVehiclesPerArea(
     @Query() { latitude, longitude, maxDistance }: DistanceFilterParamsDto,
@@ -69,7 +72,7 @@ export class VehiclesController {
     );
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Get('statistics/:type')
   findWeek(@Param('type') type: string) {
     switch (type) {
@@ -82,7 +85,7 @@ export class VehiclesController {
     }
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Get(':id')
   async findOne(@Param('id', ParseObjectIdPipe) id: string) {
     const result = await this.vehicleService.findOne(id);
@@ -90,33 +93,39 @@ export class VehiclesController {
     else throw new NotFoundException();
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Patch(':id')
   async update(
     @Param('id', ParseObjectIdPipe) id: string,
     @Body() updateVehicleDto: UpdateVehiclesDto,
     @Request() { user },
   ) {
-    if (!user.admin) throw new MethodNotAllowedException();
-    else {
-      updateVehicleDto.utilizadorReserva = user.id;
-      const result = await this.vehicleService.update(id, updateVehicleDto);
-      if (result) return result;
-      else throw new NotFoundException();
-    }
+    //if (!user.admin) throw new MethodNotAllowedException();
+    //else {
+    //updateVehicleDto.utilizadorReserva = user.id;
+    /*
+    const result = await this.vehicleService.update(id, updateVehicleDto, user);
+    if (result) return result;
+    else throw new NotFoundException();
+    */
+    return this.vehicleService.update(id, updateVehicleDto, user);
+    //}
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
   @Delete(':id')
   async remove(
     @Param('id', ParseObjectIdPipe) id: string,
     @Request() { user },
   ) {
+    /*
     if (!user.admin) throw new MethodNotAllowedException();
     else {
       const result = await this.vehicleService.remove(id);
       if (result) return result;
       else throw new NotFoundException();
     }
+    */
+    return this.vehicleService.remove(id, user);
   }
 }
