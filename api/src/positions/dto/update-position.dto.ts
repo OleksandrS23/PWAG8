@@ -17,7 +17,9 @@ export class UpdatePositionDto extends PartialType(CreatePositionDto) {
   @IsNotEmpty()
   location: Array<Location>;
 
+  /*
   @IsNotEmpty()
   @Transform(({ value }) => new mongoose.Types.ObjectId(value))
   user: mongoose.Types.ObjectId;
+  */
 }

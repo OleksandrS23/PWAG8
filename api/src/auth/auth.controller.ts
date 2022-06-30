@@ -5,10 +5,13 @@ import {
   UseGuards,
   Get,
   Body,
+  Query,
+  HttpCode,
 } from '@nestjs/common';
-import { JwtAuthGuard } from './jwt-auth.guard';
 import { AuthService } from './auth.service';
 import { UserLoginDto } from './dto/user-login.dto';
+import { AuthGuard } from '@nestjs/passport';
+import { ResetPassword } from './dto/reset-password.dto';
 
 @Controller()
 export class AuthController {
@@ -19,18 +22,25 @@ export class AuthController {
     return this.authService.login(userLoginDto);
   }
 
-  @UseGuards(JwtAuthGuard)
-  @Get('auth')
-  getProfile(@Request() req) {
-    return this.authService.getInfo(req.user.id);
+  @Post('auth/resetPassword')
+  @HttpCode(200)
+  async resetPassword(@Body() emailBody: ResetPassword) {
+    return this.authService.resetPassword(emailBody);
   }
 
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard('jwt'))
+  @Get('auth')
+  getProfile(@Request() req) {
+    return this.authService.getInfo(req.user.userId);
+  }
+
+  @UseGuards(AuthGuard('jwt'))
   @Post('auth/logout')
   async logout(@Request() req) {
     return this.authService.logout(
-      req.body?.email,
-      req.headers.authorization.replace('Bearer', ''),
+      //req.body?.email,
+      //req.headers.authorization.replace('Bearer', ''),
+      req.user.userId,
     );
   }
 }
