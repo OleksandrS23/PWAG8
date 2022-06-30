@@ -1,13 +1,12 @@
 //Draw Regions
-function drawAreas(areas, map, showInfo){
-    if (areas != null){
-        areas.map((a) => {
-            if(a.polygon.coordinates != null){
-                const coord = a.polygon.coordinates.map((c) =>{
-                const ll = c.map((latLng) => {
-                        return {lat: parseFloat(latLng[1]), lng: parseFloat(latLng[0])}
+function drawAreas(areas, map, showInfo) {
+    if (areas != null) {
+        areas.forEach((a) => {
+            if (a.polygon.coordinates != null) {
+                const coord = a.polygon.coordinates.map((c) => {
+                    return c.map((latLng) => {
+                        return { lat: parseFloat(latLng[1]), lng: parseFloat(latLng[0]) }
                     })
-                    return ll;
                 });
 
                 const polygon = new window.google.maps.Polygon({
@@ -22,7 +21,7 @@ function drawAreas(areas, map, showInfo){
                 polygon.addListener('click', (e) => showInfo(e, a));
                 polygon.setMap(map);
             }
-        });            
+        });
     }
 }
 

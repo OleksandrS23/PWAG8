@@ -2,9 +2,7 @@ import React from "react";
 import '../styles/maps.css';
 import { GoogleMap, useJsApiLoader } from '@react-google-maps/api';
 import * as ReactDOMServer from 'react-dom/server';
-import { reduceRight } from "lodash";
 import { useState } from "react";
-import { useEffect } from "react";
 
 const containerStyle = {
   height: '100%',
@@ -36,11 +34,11 @@ function Maps(props) {
     
     var infoWindow = isLoaded ? new window.google.maps.InfoWindow() : null;
     const [map, setMap] = useState(null);
-    const [firstPoint, setFirstPoint] = useState(true);
     let poly = null;
 
     const onLoad = React.useCallback(function callback(map) {
-        poly = new window.google.maps.Polyline;
+        //eslint-disable-next-line
+        poly = new window.google.maps.Polyline();
         const bounds = new window.google.maps.LatLngBounds(center);
         map.fitBounds(bounds);
 

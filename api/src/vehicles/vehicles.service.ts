@@ -151,4 +151,52 @@ export class VehiclesService {
 
     return this.vehicleModel.find(condition).populate('tipo');
   }
+
+  //Return all vehicles in a determinate range
+  async findVehicleType() {
+    const result = await this.vehicleModel.aggregate([
+      {
+        $lookup: {
+          from: 'vehicletypes',
+          localField: 'tipo',
+          foreignField: '_id',
+          as: 'tipo',
+        },
+      },
+      {
+        $unwind: '$tipo',
+      },
+      {
+        $group: {
+          _id: '$tipo',
+          total: {
+            $count: {},
+          },
+        },
+      },
+    ]);
+
+    return result;
+  }
+
+  //Return all vehicles in a determinate range
+  async findVehicleStatus() {
+    const result = await this.vehicleModel.aggregate([
+      {
+        $project: {
+          estado: { $ifNull: ['$estado', 'Disponível'] },
+        },
+      },
+      {
+        $group: {
+          _id: '$estado',
+          total: {
+            $count: {},
+          },
+        },
+      },
+    ]);
+
+    return result;
+  }
 }

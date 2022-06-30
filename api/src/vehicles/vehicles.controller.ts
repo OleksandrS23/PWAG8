@@ -19,10 +19,14 @@ import { DistanceFilterParamsDto } from './dto/distance-filter-params.dto';
 import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
 import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 import { AuthGuard } from '@nestjs/passport';
+import { SocketService } from 'src/websocket/socket.service';
 
 @Controller('vehicles')
 export class VehiclesController {
-  constructor(private readonly vehicleService: VehiclesService) {}
+  constructor(
+    private readonly vehicleService: VehiclesService,
+    private readonly socket: SocketService,
+  ) {}
 
   @UseGuards(AuthGuard('jwt'))
   @Post()
@@ -33,8 +37,9 @@ export class VehiclesController {
     /*
     if (!user.admin) throw new MethodNotAllowedException();
     else {
-      return this.vehicleService.create(createVehicleDto, user);
-      this.socket.socket.emit('newVehicle', createVehicleDto.lastPosition); 
+      this.socket.socket.emit('newVehicle', createVehicleDto.lastPosition);
+      return this.vehicleService.create(createVehicleDto);
+
     }
     */
     return this.vehicleService.create(createVehicleDto, user);
@@ -66,6 +71,19 @@ export class VehiclesController {
       longitude,
       maxDistance,
     );
+  }
+
+  @UseGuards(AuthGuard('jwt'))
+  @Get('statistics/:type')
+  findWeek(@Param('type') type: string) {
+    switch (type) {
+      case 'vehicleType':
+        return this.vehicleService.findVehicleType();
+      case 'status':
+        return this.vehicleService.findVehicleStatus();
+      default:
+        throw new NotFoundException();
+    }
   }
 
   @UseGuards(AuthGuard('jwt'))
