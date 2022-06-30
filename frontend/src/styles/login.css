@@ -3,4 +3,20 @@
     justify-content: center;
     align-items: center;
     height: 100vh;
+    background-color: var(--cor-azul-fundo);
+}
+
+#title {
+    color: var(--cor-azul-escuro);
+}
+
+#subtitle {
+    color: var(--cor-azul-fundo);
+}
+
+form {
+    background-color: white;
+    padding: 3rem;
+    border-radius: 1rem;
+    font-size: large;
 }
