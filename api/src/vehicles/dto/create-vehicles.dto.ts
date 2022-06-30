@@ -1,5 +1,12 @@
 import { Transform, Type } from 'class-transformer';
-import { IsNotEmpty, Length, ValidateNested } from 'class-validator';
+import {
+  IsEnum,
+  IsIn,
+  IsNotEmpty,
+  IsOptional,
+  Length,
+  ValidateNested,
+} from 'class-validator';
 import mongoose from 'mongoose';
 import { Location } from 'src/utils/location.schema';
 
@@ -15,4 +22,8 @@ export class CreateVehiclesDto {
   @ValidateNested()
   @Type((t) => Location)
   lastPosition: Location;
+
+  @IsOptional()
+  @IsIn(['Disponível', 'Ocupada', 'Avariada'])
+  estado: string = 'Disponível';
 }
