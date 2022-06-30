@@ -10,6 +10,7 @@ import { AreaService } from 'src/areas/areas.service';
 import { Location } from 'src/utils/location.schema';
 import { getDistanceBetweenPoints } from 'get-distance-between-points';
 import { UpdateRoteDto } from 'src/rotes/dto/update-rote.dto';
+import { UsersService } from 'src/users/users.service';
 
 const _ = require('lodash');
 
@@ -20,6 +21,7 @@ export class PositionsService {
     private positionModel: Model<Position>,
     private readonly roteService: RotesService,
     private readonly areaService: AreaService,
+    private readonly userService: UsersService,
   ) {}
 
   //Create Position
@@ -27,10 +29,12 @@ export class PositionsService {
     //Parse Object Id
     const parseObject = new ParseObjectIdPipe();
     //Business Rule
+    //Check the user
+    const u = await this.userService.findByHash(user.userId);
     //Check if the rote exists
     const r = await this.roteService.findOne(
       parseObject.transform(createPositionDto.rote),
-      user,
+      u,
     );
 
     //Calculate the cost of the trip
@@ -78,22 +82,18 @@ export class PositionsService {
     return await this.roteService.update(
       parseObject.transform(createPositionDto.rote),
       updateRote,
-      user,
+      u,
     );
   }
-
-  /*
-  async testfunc(l) {
-    return await this.areaService.checkPointWithinArea(l);
-  }
-  */
 
   async findAllPositionsFromOneRote(rote: string, user: any) {
     //Parse Object Id
     const parseObject = new ParseObjectIdPipe();
     //Business Rule
+    //Check the user
+    const u = await this.userService.findByHash(user.userId);
     //Check if the rote exists
-    const r = await this.roteService.findOne(parseObject.transform(rote), user);
+    const r = await this.roteService.findOne(parseObject.transform(rote), u);
     const p = await this.positionModel
       .find(
         {
@@ -120,16 +120,6 @@ export class PositionsService {
       ),
     };
   }
-
-  /*
-  findOne(id: number) {
-    return `This action returns a #${id} position`;
-  }
-
-  update(id: number, updatePositionDto: UpdatePositionDto) {
-    return `This action updates a #${id} position`;
-  }
-  */
 
   async removePositionsFromOneRote(rote: string) {
     //Parse Object Id
