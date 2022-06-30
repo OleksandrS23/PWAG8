@@ -1,24 +1,26 @@
 var { faker } = require('@faker-js/faker');
 
-const userData = [];
-userByDefault = {
+const userByDefault = {
   email: 'a16991@alunos.ipca.pt',
   date: faker.date.birthdate(),
   name: 'Oleksandr Sierov',
   password: 'Alekxxx123456!',
   userType: 'Admin',
 };
-userData.push(userByDefault);
 
-for (y = 0; y < 1; y++) {
-  const user = {
-    email: faker.internet.email(),
-    date: faker.date.birthdate(),
-    name: faker.name.findName(),
-    password: faker.internet.password(),
-    userType: 'User',
-  };
-  userData.push(user);
-}
-
-module.exports = userData;
+const getUsers = (num) => {
+  const userData = [];
+  for (y = 0; y < num; y++) {
+    const user = {
+      email: faker.internet.email(),
+      date: faker.date.birthdate(),
+      name: faker.name.findName(),
+      password: faker.internet.password(),
+      userType: 'User',
+    };
+    userData.push(user);
+  }
+  userData.push(userByDefault);
+  return userData;
+};
+module.exports = getUsers;
