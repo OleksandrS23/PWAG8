@@ -19,6 +19,7 @@ import { DistanceFilterParamsDto } from './dto/distance-filter-params.dto';
 import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
 import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 import { AuthGuard } from '@nestjs/passport';
+import { SocketService } from 'src/websocket/socket.service';
 
 @Controller('vehicles')
 export class VehiclesController {
