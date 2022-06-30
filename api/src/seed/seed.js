@@ -94,8 +94,10 @@ const seedDB = async () => {
     //   user.password,
     // )
     //   .then(async (userCredential) => {
-    //     const user = userCredential.user;
+    //     const userfromFB = userCredential.user;
     //     const token = await user.getIdToken();
+
+    //     user.myHash = userfromFB.uid
     //     return { token: token };
     //   })
     //   .catch((error) => {
