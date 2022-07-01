@@ -9,6 +9,7 @@ import {
 } from 'firebase/auth';
 import { UserLoginDto } from './dto/user-login.dto';
 import { ResetPassword } from './dto/reset-password.dto';
+import * as admin from 'firebase-admin';
 
 @Injectable()
 export class AuthService {
@@ -52,8 +53,8 @@ export class AuthService {
         // Signed in
         const user = userCredential.user;
         const token = await user.getIdToken();
+
         return { token: token };
-        // ...
       })
       .catch((error) => {
         const errorCode = error.code;
