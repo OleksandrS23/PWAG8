@@ -65,7 +65,7 @@ export class UsersController {
     @Body() updateUserDto: UpdateUserDto,
     @Request() { user },
   ) {
-    return this.usersService.updateMyInfo(user.userId, updateUserDto);
+    return this.usersService.updateMyInfo(user.id, updateUserDto);
   }
 
   @UseGuards(AuthGuard('firebase-jwt'))

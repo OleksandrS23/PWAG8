@@ -31,7 +31,7 @@ export class AuthController {
   @UseGuards(AuthGuard('firebase-jwt'))
   @Get('auth')
   getProfile(@Request() req) {
-    return this.authService.getInfo(req.user.userId);
+    return this.authService.getInfo(req.user.id);
   }
 
   @UseGuards(AuthGuard('firebase-jwt'))
@@ -40,7 +40,7 @@ export class AuthController {
     return this.authService.logout(
       //req.body?.email,
       //req.headers.authorization.replace('Bearer', ''),
-      req.user.userId,
+      req.user.id,
     );
   }
 }

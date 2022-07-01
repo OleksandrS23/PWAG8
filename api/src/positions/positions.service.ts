@@ -31,7 +31,7 @@ export class PositionsService {
     const parseObject = new ParseObjectIdPipe();
     //Business Rule
     //Check the user
-    const u = await this.userService.findByHash(user.userId);
+    const u = await this.userService.findByHash(user.id);
     //Check if the rote exists
     const r = await this.roteService.findOne(
       parseObject.transform(createPositionDto.rote),
@@ -96,7 +96,7 @@ export class PositionsService {
     const parseObject = new ParseObjectIdPipe();
     //Business Rule
     //Check the user
-    const u = await this.userService.findByHash(user.userId);
+    const u = await this.userService.findByHash(user.id);
     //Check if the rote exists
     const r = await this.roteService.findOne(parseObject.transform(rote), user);
     const p = await this.positionModel

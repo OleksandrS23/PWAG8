@@ -64,7 +64,7 @@ export class RotesService {
     }
 
     //2º - Validate if the user exists
-    const u = await this.userService.findByHash(user.userId);
+    const u = await this.userService.findByHash(user.id);
 
     if (!u) {
       errorList.push("User doesn't exists, enter a valid user.");
@@ -196,8 +196,8 @@ export class RotesService {
   ) {
     var filter = {};
 
-    const u = await this.userService.findByHash(user.userId);
-
+    const u = await this.userService.findByHash(user.id);
+    
     if (!u) {
       throw new NotFoundException("User doesn't exists, enter a valid user.");
     }
@@ -239,7 +239,7 @@ export class RotesService {
   async findOne(id: string, user: any) {
     var filter = {};
 
-    const u = await this.userService.findByHash(user.userId);
+    const u = await this.userService.findByHash(user.id);
 
     if (!u) {
       throw new NotFoundException("User doesn't exists, enter a valid user.");
@@ -247,7 +247,7 @@ export class RotesService {
 
     if (u.userType.toString() !== 'Admin') {
       Object.assign(filter, {
-        user: new mongoose.Types.ObjectId(user.userId),
+        user: new mongoose.Types.ObjectId(user.id),
       });
     }
 
@@ -422,14 +422,14 @@ export class RotesService {
     //Valid if the Rote Exists
     var filter = {};
 
-    const u = await this.userService.findByHash(user.userId);
+    const u = await this.userService.findByHash(user.id);
 
     if (!u) {
       throw new NotFoundException("User doesn't exists, enter a valid user.");
     }
 
     if (u.userType.toString() !== 'Admin') {
-      Object.assign(filter, { user: new mongoose.Types.ObjectId(user.userId) });
+      Object.assign(filter, { user: new mongoose.Types.ObjectId(user.id) });
     }
 
     Object.assign(filter, { _id: id });
@@ -466,14 +466,14 @@ export class RotesService {
     //Valid if the Rote Exists
     var filter = {};
 
-    const u = await this.userService.findByHash(user.userId);
+    const u = await this.userService.findByHash(user.id);
 
     if (!u) {
       throw new NotFoundException("User doesn't exists, enter a valid user.");
     }
 
     if (u.userType.toString() !== 'Admin') {
-      Object.assign(filter, { user: new mongoose.Types.ObjectId(user.userId) });
+      Object.assign(filter, { user: new mongoose.Types.ObjectId(user.id) });
     }
 
     Object.assign(filter, { _id: id });

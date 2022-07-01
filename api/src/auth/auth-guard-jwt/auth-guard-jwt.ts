@@ -19,7 +19,7 @@ export class AuthGuardJWT extends PassportStrategy(Strategy) {
       .then((decodedToken) => {
         return {
           email: decodedToken.email,
-          id: decodedToken.user_id,
+          id: decodedToken.uid,
         };
       })
       .catch((err) => {

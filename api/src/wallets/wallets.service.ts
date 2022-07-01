@@ -18,7 +18,7 @@ export class WalletsService {
 
   async create(createWalletDto: CreateWalletDto, req: any): Promise<Wallet> {
     //1º - Validate if the user exists
-    const u = await this.userService.findByHash(req.user.userId);
+    const u = await this.userService.findByHash(req.user.id);
     if (!u) {
       throw new NotFoundException("The user doesn't exists.");
     }
@@ -53,7 +53,7 @@ export class WalletsService {
 
   async findByUser(id: string, req: any) {
     //Get the user which execute the request
-    const u = await this.userService.findByHash(req.user.userId);
+    const u = await this.userService.findByHash(req.user.id);
     if (!u) {
       throw new NotFoundException(
         "The user which executes the request doesn't exists.",
@@ -129,7 +129,7 @@ export class WalletsService {
 
   async remove(id: string, user: any) {
     //Get the user which execute the request
-    const u = await this.userService.findByHash(user.userId);
+    const u = await this.userService.findByHash(user.id);
     if (!u) {
       throw new NotFoundException(
         "The user which executes the request doesn't exists.",
