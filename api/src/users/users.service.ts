@@ -80,7 +80,7 @@ export class UsersService {
     req: any,
   ): Promise<User> {
     //Get the user which execute the request
-    const u = await this.findByHash(req.user.userId);
+    const u = await this.findByHash(req.user.id);
     if (!u) {
       throw new NotFoundException(
         "The user which executes the request doesn't exists.",

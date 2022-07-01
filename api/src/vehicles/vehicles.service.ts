@@ -26,7 +26,7 @@ export class VehiclesService {
     user: any,
   ): Promise<Vehicle> {
     //Get the user which execute the request
-    const u = await this.userService.findByHash(user.userId);
+    const u = await this.userService.findByHash(user.id);
     if (!u) {
       throw new NotFoundException(
         "The user which executes the request doesn't exists.",
@@ -93,7 +93,7 @@ export class VehiclesService {
       updateVehicleDto.tempoReservada = null;
     } else {
       //2º - Validate if the user exists
-      const u = await this.userService.findByHash(user.userId);
+      const u = await this.userService.findByHash(user.id);
 
       if (!u) {
         throw new NotFoundException("The user doesn't exists.");
@@ -109,7 +109,7 @@ export class VehiclesService {
 
   async remove(id: string, user: any): Promise<Vehicle> {
     //Get the user which execute the request
-    const u = await this.userService.findByHash(user.userId);
+    const u = await this.userService.findByHash(user.id);
     if (!u) {
       throw new NotFoundException(
         "The user which executes the request doesn't exists.",
