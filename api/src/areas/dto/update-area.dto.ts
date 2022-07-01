@@ -1,7 +1,12 @@
-import { IsEnum, IsNotEmpty, IsOptional, IsPositive } from 'class-validator';
+import { IsNotEmpty, IsPositive } from 'class-validator';
 import { Transform } from 'class-transformer';
+import { ApiProperty } from '@nestjs/swagger';
 
 export class UpdateAreaDto {
+  @ApiProperty({
+    description: 'Area Name',
+    default: 'Area Test',
+  })
   @IsNotEmpty()
   name: string;
 

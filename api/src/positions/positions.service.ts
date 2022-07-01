@@ -1,15 +1,12 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { CreatePositionDto } from './dto/create-position.dto';
-import { UpdatePositionDto } from './dto/update-position.dto';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { RotesService } from 'src/rotes/rotes.service';
 import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 import { Position } from './schemas/position.schema';
 import { AreaService } from 'src/areas/areas.service';
-import { Location } from 'src/utils/location.schema';
 import { getDistanceBetweenPoints } from 'get-distance-between-points';
-import { UpdateRoteDto } from 'src/rotes/dto/update-rote.dto';
 import { UsersService } from 'src/users/users.service';
 import { Rote } from 'src/rotes/schema/rote.schema';
 
@@ -75,20 +72,6 @@ export class PositionsService {
 
     //Save Route
     return await this.roteService.updateRouteForPosition(r);
-
-    /*
-    //Update Route
-    const updateRote: UpdateRoteDto = new UpdateRoteDto();
-    updateRote.cost = parseFloat(cost.toFixed(2));
-    updateRote.distance = Math.round(distance);
-    updateRote.duration = duration;
-
-    return await this.roteService.update(
-      parseObject.transform(createPositionDto.rote),
-      updateRote,
-      user,
-    );
-    */
   }
 
   async findAllPositionsFromOneRote(rote: string, user: any) {
