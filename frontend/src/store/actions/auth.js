@@ -11,7 +11,7 @@ export function login(email, password, callback) {
     return dispatch => {
         axios.post(consts.API_URL + "auth/login", { email, password }, consts.HEADER_SIMPLE)
             .then(res => {
-                if (res.data.error || !res.data.user) {
+                if (res.data.error || !res.data.token) {
                     dispatch({
                         type: LOGIN_FAIL
                     })
@@ -21,11 +21,10 @@ export function login(email, password, callback) {
                     dispatch({
                         type: LOGIN_SUCCESS,
                         payload: {
-                            user: res.data.user,
-                            token: res.data.access_token
+                            token: res.data.token
                         }
                     });
-                    localStorage.setItem("token", res.data.access_token);
+                    localStorage.setItem("token", res.data.token);
                     callback();
                 }
             }).catch(err => {
@@ -58,7 +57,6 @@ export function tokenValidation(token, callback) {
                     dispatch({
                         type: LOGIN_SUCCESS,
                         payload: {
-                            user: res.data,
                             token: token
                         }
                     });

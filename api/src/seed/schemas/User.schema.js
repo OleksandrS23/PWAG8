@@ -21,6 +21,10 @@ const UserSchema = new mongoose.Schema({
     type: String,
     required: false,
   },
+  myHash:{
+    type: String,
+    required: false,
+  }
 });
 
 const User = mongoose.model('User', UserSchema);
