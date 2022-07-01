@@ -1,7 +1,7 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { Strategy, ExtractJwt } from 'passport-firebase-jwt';
-import { auth } from 'firebase-admin';
+import { getAuth } from 'firebase-admin/auth';
 
 @Injectable()
 export class AuthGuardJWT extends PassportStrategy(Strategy) {
@@ -13,8 +13,15 @@ export class AuthGuardJWT extends PassportStrategy(Strategy) {
   }
 
   validate(token) {
-    return auth()
-      .verifyIdToken(token, true)
+    const auth = getAuth();
+    return auth
+      .verifyIdToken(token)
+      .then((decodedToken) => {
+        return {
+          email: decodedToken.email,
+          id: decodedToken.user_id,
+        };
+      })
       .catch((err) => {
         throw new UnauthorizedException();
       });

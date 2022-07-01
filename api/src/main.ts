@@ -1,7 +1,8 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
-import { credential, initializeApp } from 'firebase-admin';
+import * as firebase from 'firebase/app';
+import * as admin from 'firebase-admin';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -16,10 +17,11 @@ async function bootstrap() {
     projectId: process.env.project_id,
     storageBucket: process.env.storageBucket,
     messagingSenderId: process.env.messagingSenderId,
-    appId: process.env.apiApp
+    appId: process.env.apiApp,
   };
-  //initialize Firebase
-  initializeApp(firebaseConfig);
+
+  firebase.initializeApp(firebaseConfig);
+  admin.initializeApp(firebaseConfig);
 
   await app.listen(3000);
 }
