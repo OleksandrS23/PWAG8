@@ -19,13 +19,13 @@ import { AuthGuard } from '@nestjs/passport';
 export class PositionsController {
   constructor(private readonly positionsService: PositionsService) {}
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Post()
   create(@Body() createPositionDto: CreatePositionDto, @Request() { user }) {
     return this.positionsService.create(createPositionDto, user);
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Get()
   findAll(@Query('rote') rote: string, @Request() { user }) {
     return this.positionsService.findAllPositionsFromOneRote(rote, user);

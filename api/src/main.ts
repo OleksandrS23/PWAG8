@@ -1,15 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
-import {
-  initializeAuth,
-  browserLocalPersistence,
-  browserPopupRedirectResolver,
-  indexedDBLocalPersistence,
-  signInWithRedirect,
-  GoogleAuthProvider,
-} from 'firebase/auth';
-import { initializeApp } from 'firebase/app';
+import { credential, initializeApp } from 'firebase-admin';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -20,11 +12,11 @@ async function bootstrap() {
 
   var firebaseConfig = {
     apiKey: process.env.apiKey,
-    authDomain: 'fir-auth-dcb9f.firebaseapp.com',
+    authDomain: process.env.authDomain,
     projectId: process.env.project_id,
-    storageBucket: 'fir-auth-dcb9f.appspot.com',
-    messagingSenderId: '793102669717',
-    appId: process.env.apiApp,
+    storageBucket: process.env.storageBucket,
+    messagingSenderId: process.env.messagingSenderId,
+    appId: process.env.apiApp
   };
   //initialize Firebase
   initializeApp(firebaseConfig);

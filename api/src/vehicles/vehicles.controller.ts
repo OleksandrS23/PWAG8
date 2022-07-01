@@ -28,7 +28,7 @@ export class VehiclesController {
     private readonly socket: SocketService,
   ) {}
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Post()
   async create(
     @Body() createVehicleDto: CreateVehiclesDto,
@@ -45,7 +45,7 @@ export class VehiclesController {
     return this.vehicleService.create(createVehicleDto, user);
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Get()
   async findAll(
     @Query() { page, perPage, nQuadro }: PaginationParamsDto,
@@ -61,7 +61,7 @@ export class VehiclesController {
     );
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Get('range')
   async getVehiclesPerArea(
     @Query() { latitude, longitude, maxDistance }: DistanceFilterParamsDto,
@@ -73,7 +73,7 @@ export class VehiclesController {
     );
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Get('statistics/:type')
   findWeek(@Param('type') type: string) {
     switch (type) {
@@ -86,7 +86,7 @@ export class VehiclesController {
     }
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Get(':id')
   async findOne(@Param('id', ParseObjectIdPipe) id: string) {
     const result = await this.vehicleService.findOne(id);
@@ -94,7 +94,7 @@ export class VehiclesController {
     else throw new NotFoundException();
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Patch(':id')
   async update(
     @Param('id', ParseObjectIdPipe) id: string,
@@ -113,7 +113,7 @@ export class VehiclesController {
     //}
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Delete(':id')
   async remove(
     @Param('id', ParseObjectIdPipe) id: string,

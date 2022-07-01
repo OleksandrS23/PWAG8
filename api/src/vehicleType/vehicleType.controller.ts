@@ -21,7 +21,7 @@ import { AuthGuard } from '@nestjs/passport';
 export class VehicleTypeController {
   constructor(private readonly vehicleTypeService: VehicleTypeService) {}
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Post()
   async create(
     @Body() createVehicleTypeDto: CreateVehicleTypeDto,
@@ -38,19 +38,19 @@ export class VehicleTypeController {
     return this.vehicleTypeService.create(createVehicleTypeDto, user);
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Get()
   async findAll() {
     return this.vehicleTypeService.findAll();
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Get(':id')
   async findOne(@Param('id', ParseObjectIdPipe) id: string) {
     return this.vehicleTypeService.findOne(id);
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Patch(':id')
   async update(
     @Param('id', ParseObjectIdPipe) id: string,
@@ -72,7 +72,7 @@ export class VehicleTypeController {
     return this.vehicleTypeService.update(id, updateVehicleTypeDto, user);
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Delete(':id')
   async remove(
     @Param('id', ParseObjectIdPipe) id: string,

@@ -21,19 +21,19 @@ import { AuthGuard } from '@nestjs/passport';
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
-  //@UseGuards(AuthGuard('jwt'))
+  //@UseGuards(AuthGuard('firebase-jwt'))
   @Post()
   async create(@Body() createUserDto: CreateUserDto) {
     return this.usersService.create(createUserDto);
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Get()
   async findAll() {
     return this.usersService.findAll();
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Get(':id')
   async findOne(
     @Param('id', ParseObjectIdPipe) id: string,
@@ -49,7 +49,7 @@ export class UsersController {
     return userResult;
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Patch(':id')
   async update(
     @Param('id', ParseObjectIdPipe) id: string,
@@ -59,7 +59,7 @@ export class UsersController {
     return this.usersService.update(id, updateUserDto, req);
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Patch()
   async updateProfile(
     @Body() updateUserDto: UpdateUserDto,
@@ -68,7 +68,7 @@ export class UsersController {
     return this.usersService.updateMyInfo(user.userId, updateUserDto);
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Delete(':id')
   async remove(@Param('id', ParseObjectIdPipe) id: string) {
     return this.usersService.remove(id);
