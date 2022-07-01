@@ -1,5 +1,5 @@
 import React from "react";
-import { Button, Form } from "react-bootstrap";
+import { Button, Col, Form } from "react-bootstrap";
 import "../styles/login.css";
 import { useForm } from "react-hook-form";
 import PropTypes from 'prop-types'
@@ -23,31 +23,40 @@ function Login({ login }) {
 
     return (
         <div className="center">
-            <Form onSubmit={handleSubmit(onSubmit)}>
-                <Form.Group className="mb-3" controlId="formBasicEmail">
-                    <Form.Label>Email address</Form.Label>
-                    <Form.Control
-                        type="email"
-                        placeholder="Enter email"
-                        {...register("email")}
-                    />
-                </Form.Group>
+            <Col lg={3}>
+                <Form onSubmit={handleSubmit(onSubmit)}>
+                    <center>
+                        <h1 id="title">Cykel</h1>
+                        <h6 id="subtitle">Backoffice</h6>
+                        <br />
+                    </center>
+                    <Form.Group className="mb-3" controlId="formBasicEmail">
+                        <Form.Label>Email address</Form.Label>
+                        <Form.Control
+                            type="email"
+                            placeholder="Enter email"
+                            {...register("email")}
+                        />
+                    </Form.Group>
 
-                <Form.Group className="mb-3" controlId="formBasicPassword">
-                    <Form.Label>Password</Form.Label>
-                    <Form.Control
-                        type="password"
-                        placeholder="Password"
-                        {...register("password", { required: true })}
-                    />
-                    <p style={{ color: "red" }}>
-                        {errors.password?.type === "required" && "Password Required"}
-                    </p>
-                </Form.Group>
-                <Button variant="primary" type="submit">
-                    Login
-                </Button>
-            </Form>
+                    <Form.Group className="mb-3" controlId="formBasicPassword">
+                        <Form.Label>Password</Form.Label>
+                        <Form.Control
+                            type="password"
+                            placeholder="Password"
+                            {...register("password", { required: true })}
+                        />
+                        <p style={{ color: "red" }}>
+                            {errors.password?.type === "required" && "Password Required"}
+                        </p>
+                    </Form.Group>
+                    <center>
+                        <Button variant="primary" type="submit">
+                            Login
+                        </Button>
+                    </center>
+                </Form>
+            </Col>
         </div>
     );
 }
