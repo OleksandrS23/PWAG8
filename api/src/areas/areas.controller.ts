@@ -22,25 +22,25 @@ import { UpdateAreaDto } from './dto/update-area.dto';
 export class AreaController {
   constructor(private readonly areaService: AreaService) {}
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Post()
   create(@Body() createAreaDto: CreateAreaDto) {
     return this.areaService.create(createAreaDto);
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Get()
   findAll(@Query() { page, perPage, nQuadro }: PaginationParamsDto) {
     return this.areaService.findAll(page, perPage, nQuadro);
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Get(':id')
   findOne(@Param('id', ParseObjectIdPipe) id: string) {
     return this.areaService.findOne(id);
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Put(':id')
   update(
     @Param('id', ParseObjectIdPipe) id: string,
@@ -49,7 +49,7 @@ export class AreaController {
     return this.areaService.update(id, updateAreaDto);
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Delete(':id')
   remove(@Param('id', ParseObjectIdPipe) id: string) {
     return this.areaService.remove(id);

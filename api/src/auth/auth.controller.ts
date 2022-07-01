@@ -28,13 +28,13 @@ export class AuthController {
     return this.authService.resetPassword(emailBody);
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Get('auth')
   getProfile(@Request() req) {
     return this.authService.getInfo(req.user.userId);
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Post('auth/logout')
   async logout(@Request() req) {
     return this.authService.logout(

@@ -22,14 +22,14 @@ import { AuthGuard } from '@nestjs/passport';
 export class WalletsController {
   constructor(private readonly walletsService: WalletsService) {}
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Post()
   create(@Body() createWalletDto: CreateWalletDto, @Request() req) {
     return this.walletsService.create(createWalletDto, req);
   }
 
   /*
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Get()
   async findAll(@Request() req) {
     if (req.user.admin) {
@@ -42,7 +42,7 @@ export class WalletsController {
   }
   */
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Get('user/:id')
   async findOneByUser(
     @Param('id', ParseObjectIdPipe) id: string,
@@ -53,7 +53,7 @@ export class WalletsController {
     return wallet;
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Get(':id')
   async findOne(@Param('id', ParseObjectIdPipe) id: string) {
     const wallet = await this.walletsService.findOne(id);
@@ -61,7 +61,7 @@ export class WalletsController {
     return wallet;
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Patch(':id')
   update(
     @Param('id', ParseObjectIdPipe) id: string,
@@ -75,7 +75,7 @@ export class WalletsController {
     return this.walletsService.update(id, updateWalletDto, req.user);
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Delete(':id')
   remove(@Param('id', ParseObjectIdPipe) id: string, @Request() { user }) {
     return this.walletsService.remove(id, user);
