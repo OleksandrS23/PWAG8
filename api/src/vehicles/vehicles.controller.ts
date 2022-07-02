@@ -9,7 +9,6 @@ import {
   Query,
   UseGuards,
   Request,
-  MethodNotAllowedException,
   NotFoundException,
 } from '@nestjs/common';
 import { VehiclesService } from './vehicles.service';
@@ -20,7 +19,23 @@ import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto'
 import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
 import { AuthGuard } from '@nestjs/passport';
 import { SocketService } from 'src/websocket/socket.service';
+import {
+  ApiBody,
+  ApiCreatedResponse,
+  ApiInternalServerErrorResponse,
+  ApiNotFoundResponse,
+  ApiOkResponse,
+  ApiParam,
+  ApiQuery,
+  ApiTags,
+} from '@nestjs/swagger';
+import { Vehicle } from './schema/vehicles.schema';
+import {
+  VehicleStatistics,
+  WeekStatistics,
+} from 'src/rotes/dto/statistics.dto';
 
+@ApiTags('vehicles')
 @Controller('vehicles')
 export class VehiclesController {
   constructor(
@@ -28,23 +43,42 @@ export class VehiclesController {
     private readonly socket: SocketService,
   ) {}
 
+  //Create a Vehicle
+  @ApiCreatedResponse({
+    description: 'Created',
+    type: Vehicle,
+    isArray: false,
+  })
+  @ApiInternalServerErrorResponse({
+    description: 'Internal Server Error',
+  })
+  @ApiBody({
+    type: CreateVehiclesDto,
+  })
   @UseGuards(AuthGuard('firebase-jwt'))
   @Post()
   async create(
     @Body() createVehicleDto: CreateVehiclesDto,
     @Request() { user },
   ) {
-    /*
-    if (!user.admin) throw new MethodNotAllowedException();
-    else {
-      this.socket.socket.emit('newVehicle', createVehicleDto.lastPosition);
-      return this.vehicleService.create(createVehicleDto);
-
-    }
-    */
     return this.vehicleService.create(createVehicleDto, user);
   }
 
+  // Get All Vehicles
+  @ApiOkResponse({
+    description: 'OK',
+    type: Vehicle,
+    isArray: true,
+  })
+  @ApiInternalServerErrorResponse({
+    description: 'Internal Server Error',
+  })
+  @ApiQuery({ name: 'page', type: Number })
+  @ApiQuery({ name: 'perPage', type: Number })
+  @ApiQuery({ name: 'nQuadro', type: String })
+  @ApiQuery({ name: 'latitude', type: Number })
+  @ApiQuery({ name: 'longitude', type: Number })
+  @ApiQuery({ name: 'maxDistance', type: Number })
   @UseGuards(AuthGuard('firebase-jwt'))
   @Get()
   async findAll(
@@ -61,6 +95,18 @@ export class VehiclesController {
     );
   }
 
+  //Get Vehicles per Area
+  @ApiOkResponse({
+    description: 'OK',
+    type: Vehicle,
+    isArray: true,
+  })
+  @ApiInternalServerErrorResponse({
+    description: 'Internal Server Error',
+  })
+  @ApiQuery({ name: 'latitude', type: Number })
+  @ApiQuery({ name: 'longitude', type: Number })
+  @ApiQuery({ name: 'maxDistance', type: Number })
   @UseGuards(AuthGuard('firebase-jwt'))
   @Get('range')
   async getVehiclesPerArea(
@@ -73,6 +119,19 @@ export class VehiclesController {
     );
   }
 
+  //Vehicle Statistics
+  @ApiOkResponse({
+    description: 'OK',
+    type: VehicleStatistics,
+    isArray: true,
+  })
+  @ApiInternalServerErrorResponse({
+    description: 'Internal Server Error',
+  })
+  @ApiParam({
+    name: 'type',
+    description: 'Identifier of the statistic',
+  })
   @UseGuards(AuthGuard('firebase-jwt'))
   @Get('statistics/:type')
   findWeek(@Param('type') type: string) {
@@ -86,6 +145,21 @@ export class VehiclesController {
     }
   }
 
+  //Get a Vehicle
+  @ApiOkResponse({
+    description: 'OK',
+    type: Vehicle,
+  })
+  @ApiNotFoundResponse({
+    description: 'Not Found',
+  })
+  @ApiInternalServerErrorResponse({
+    description: 'Internal Server Error',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'Unique identifier of the Vehicle',
+  })
   @UseGuards(AuthGuard('firebase-jwt'))
   @Get(':id')
   async findOne(@Param('id', ParseObjectIdPipe) id: string) {
@@ -94,6 +168,24 @@ export class VehiclesController {
     else throw new NotFoundException();
   }
 
+  //Update a Vehicle
+  @ApiOkResponse({
+    description: 'OK',
+    type: Vehicle,
+  })
+  @ApiNotFoundResponse({
+    description: 'Not Found',
+  })
+  @ApiInternalServerErrorResponse({
+    description: 'Internal Server Error',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'Unique identifier of the Vehicle',
+  })
+  @ApiBody({
+    type: UpdateVehiclesDto,
+  })
   @UseGuards(AuthGuard('firebase-jwt'))
   @Patch(':id')
   async update(
@@ -101,32 +193,29 @@ export class VehiclesController {
     @Body() updateVehicleDto: UpdateVehiclesDto,
     @Request() { user },
   ) {
-    //if (!user.admin) throw new MethodNotAllowedException();
-    //else {
-    //updateVehicleDto.utilizadorReserva = user.id;
-    /*
-    const result = await this.vehicleService.update(id, updateVehicleDto, user);
-    if (result) return result;
-    else throw new NotFoundException();
-    */
     return this.vehicleService.update(id, updateVehicleDto, user);
-    //}
   }
 
+  //Delete a Vehicle
+  @ApiOkResponse({
+    description: 'OK',
+  })
+  @ApiNotFoundResponse({
+    description: 'Not Found',
+  })
+  @ApiInternalServerErrorResponse({
+    description: 'Internal Server Error',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'Unique identifier of the Vehicle',
+  })
   @UseGuards(AuthGuard('firebase-jwt'))
   @Delete(':id')
   async remove(
     @Param('id', ParseObjectIdPipe) id: string,
     @Request() { user },
   ) {
-    /*
-    if (!user.admin) throw new MethodNotAllowedException();
-    else {
-      const result = await this.vehicleService.remove(id);
-      if (result) return result;
-      else throw new NotFoundException();
-    }
-    */
     return this.vehicleService.remove(id, user);
   }
 }
