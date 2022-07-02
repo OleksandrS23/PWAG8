@@ -1,23 +1,15 @@
 import { UsersService } from '../users/users.service';
-import { JwtService } from '@nestjs/jwt';
+import { ResetPassword } from './dto/reset-password.dto';
 export declare class AuthService {
     private usersService;
-    private jwtService;
-    constructor(usersService: UsersService, jwtService: JwtService);
+    constructor(usersService: UsersService);
     validateUser(email: string, pass: string): Promise<any>;
     getInfo(id: string): Promise<any>;
     login(user: any): Promise<{
-        access_token: string;
-        refresh_token: string;
-        user: any;
-        error?: undefined;
-    } | {
-        error: boolean;
-        access_token?: undefined;
-        refresh_token?: undefined;
-        user?: undefined;
+        token: string;
     }>;
-    logout(email: string, token: string): Promise<void | {
+    resetPassword(emailBody: ResetPassword): Promise<boolean>;
+    logout(userId: string): Promise<{
         error: boolean;
     }>;
 }

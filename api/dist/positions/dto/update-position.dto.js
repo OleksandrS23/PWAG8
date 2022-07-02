@@ -11,9 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.UpdatePositionDto = void 0;
 const mapped_types_1 = require("@nestjs/mapped-types");
-const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
-const mongoose_1 = require("mongoose");
 const create_position_dto_1 = require("./create-position.dto");
 class Location {
 }
@@ -32,10 +30,5 @@ __decorate([
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", Array)
 ], UpdatePositionDto.prototype, "location", void 0);
-__decorate([
-    (0, class_validator_1.IsNotEmpty)(),
-    (0, class_transformer_1.Transform)(({ value }) => new mongoose_1.default.Types.ObjectId(value)),
-    __metadata("design:type", mongoose_1.default.Types.ObjectId)
-], UpdatePositionDto.prototype, "user", void 0);
 exports.UpdatePositionDto = UpdatePositionDto;
 //# sourceMappingURL=update-position.dto.js.map

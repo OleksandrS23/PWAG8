@@ -12,7 +12,6 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.UpdateVehiclesDto = void 0;
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
-const mongoose_1 = require("mongoose");
 const location_schema_1 = require("../../utils/location.schema");
 class UpdateVehiclesDto {
 }
@@ -32,8 +31,7 @@ __decorate([
 ], UpdateVehiclesDto.prototype, "tempoReservada", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
-    (0, class_transformer_1.Transform)(({ value }) => new mongoose_1.default.Types.ObjectId(value)),
-    __metadata("design:type", mongoose_1.default.Types.ObjectId)
+    __metadata("design:type", String)
 ], UpdateVehiclesDto.prototype, "utilizadorReserva", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),

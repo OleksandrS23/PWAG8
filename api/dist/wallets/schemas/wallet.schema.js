@@ -17,16 +17,24 @@ let Wallet = class Wallet extends mongoose_2.Document {
 };
 __decorate([
     (0, mongoose_1.Prop)(),
-    __metadata("design:type", Date)
-], Wallet.prototype, "date", void 0);
-__decorate([
-    (0, mongoose_1.Prop)(),
     __metadata("design:type", String)
 ], Wallet.prototype, "name", void 0);
 __decorate([
+    (0, mongoose_1.Prop)(),
+    __metadata("design:type", Number)
+], Wallet.prototype, "cardNumber", void 0);
+__decorate([
+    (0, mongoose_1.Prop)(),
+    __metadata("design:type", String)
+], Wallet.prototype, "validDate", void 0);
+__decorate([
+    (0, mongoose_1.Prop)(),
+    __metadata("design:type", Number)
+], Wallet.prototype, "cvc", void 0);
+__decorate([
     (0, mongoose_1.Prop)({
         type: mongoose_2.default.Schema.Types.ObjectId,
-        ref: user_schema_1.User.name
+        ref: user_schema_1.User.name,
     }),
     __metadata("design:type", user_schema_1.User)
 ], Wallet.prototype, "user", void 0);
@@ -34,6 +42,10 @@ __decorate([
     (0, mongoose_1.Prop)(),
     __metadata("design:type", Number)
 ], Wallet.prototype, "value", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({ default: false }),
+    __metadata("design:type", Boolean)
+], Wallet.prototype, "default", void 0);
 Wallet = __decorate([
     (0, mongoose_1.Schema)({ timestamps: true })
 ], Wallet);

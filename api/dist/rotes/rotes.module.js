@@ -22,7 +22,7 @@ RotesModule = __decorate([
         imports: [
             mongoose_1.MongooseModule.forFeature([{ name: rote_schema_1.Rote.name, schema: rote_schema_1.RoteSchema }]),
             users_module_1.UsersModule,
-            vehicles_module_1.VehiclesModule,
+            (0, common_1.forwardRef)(() => vehicles_module_1.VehiclesModule),
             (0, common_1.forwardRef)(() => positions_module_1.PositionsModule),
         ],
         controllers: [rotes_controller_1.RotesController],

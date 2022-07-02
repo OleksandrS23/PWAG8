@@ -18,21 +18,13 @@ const vehicleType_service_1 = require("./vehicleType.service");
 const create_vehicleType_dto_1 = require("./dto/create-vehicleType.dto");
 const update_vehicleType_dto_1 = require("./dto/update-vehicleType.dto");
 const parse_object_id_pipe_1 = require("../utils/parse-object-id.pipe");
-const jwt_auth_guard_1 = require("../auth/jwt-auth.guard");
+const passport_1 = require("@nestjs/passport");
 let VehicleTypeController = class VehicleTypeController {
     constructor(vehicleTypeService) {
         this.vehicleTypeService = vehicleTypeService;
     }
     async create(createVehicleTypeDto, { user }) {
-        if (!user.admin)
-            throw new common_1.MethodNotAllowedException();
-        else {
-            const result = await this.vehicleTypeService.create(createVehicleTypeDto);
-            if (result)
-                return result;
-            else
-                throw new common_1.NotFoundException();
-        }
+        return this.vehicleTypeService.create(createVehicleTypeDto, user);
     }
     async findAll() {
         return this.vehicleTypeService.findAll();
@@ -41,30 +33,14 @@ let VehicleTypeController = class VehicleTypeController {
         return this.vehicleTypeService.findOne(id);
     }
     async update(id, updateVehicleTypeDto, { user }) {
-        if (!user.admin)
-            throw new common_1.MethodNotAllowedException();
-        else {
-            const result = await this.vehicleTypeService.update(id, updateVehicleTypeDto);
-            if (result)
-                return result;
-            else
-                throw new common_1.NotFoundException();
-        }
+        return this.vehicleTypeService.update(id, updateVehicleTypeDto, user);
     }
     async remove(id, { user }) {
-        if (!user.admin)
-            throw new common_1.MethodNotAllowedException();
-        else {
-            const result = await this.vehicleTypeService.remove(id);
-            if (result)
-                return result;
-            else
-                throw new common_1.NotFoundException();
-        }
+        return this.vehicleTypeService.remove(id, user);
     }
 };
 __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
     __param(1, (0, common_1.Request)()),
@@ -73,14 +49,14 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehicleTypeController.prototype, "create", null);
 __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)(),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", Promise)
 ], VehicleTypeController.prototype, "findAll", null);
 __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
     __metadata("design:type", Function),
@@ -88,7 +64,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehicleTypeController.prototype, "findOne", null);
 __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Patch)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
     __param(1, (0, common_1.Body)()),
@@ -98,7 +74,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehicleTypeController.prototype, "update", null);
 __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Delete)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
     __param(1, (0, common_1.Request)()),

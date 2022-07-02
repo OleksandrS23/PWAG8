@@ -20,7 +20,7 @@ const update_vehicles_dto_1 = require("./dto/update-vehicles.dto");
 const distance_filter_params_dto_1 = require("./dto/distance-filter-params.dto");
 const pagination_params_dto_1 = require("../utils/pagination/pagination-params.dto");
 const parse_object_id_pipe_1 = require("../utils/parse-object-id.pipe");
-const jwt_auth_guard_1 = require("../auth/jwt-auth.guard");
+const passport_1 = require("@nestjs/passport");
 const socket_service_1 = require("../websocket/socket.service");
 let VehiclesController = class VehiclesController {
     constructor(vehicleService, socket) {
@@ -28,18 +28,23 @@ let VehiclesController = class VehiclesController {
         this.socket = socket;
     }
     async create(createVehicleDto, { user }) {
-        if (!user.admin)
-            throw new common_1.MethodNotAllowedException();
-        else {
-            this.socket.socket.emit("newVehicle", createVehicleDto.lastPosition);
-            return this.vehicleService.create(createVehicleDto);
-        }
+        return this.vehicleService.create(createVehicleDto, user);
     }
     async findAll({ page, perPage, nQuadro }, { latitude, longitude, maxDistance }) {
         return this.vehicleService.findAll(page, perPage, latitude || null, longitude || null, maxDistance || null, nQuadro || null);
     }
     async getVehiclesPerArea({ latitude, longitude, maxDistance }) {
         return this.vehicleService.getVehiclesPerRange(latitude, longitude, maxDistance);
+    }
+    findWeek(type) {
+        switch (type) {
+            case 'vehicleType':
+                return this.vehicleService.findVehicleType();
+            case 'status':
+                return this.vehicleService.findVehicleStatus();
+            default:
+                throw new common_1.NotFoundException();
+        }
     }
     async findOne(id) {
         const result = await this.vehicleService.findOne(id);
@@ -49,31 +54,14 @@ let VehiclesController = class VehiclesController {
             throw new common_1.NotFoundException();
     }
     async update(id, updateVehicleDto, { user }) {
-        if (!user.admin)
-            throw new common_1.MethodNotAllowedException();
-        else {
-            updateVehicleDto.utilizadorReserva = user.id;
-            const result = await this.vehicleService.update(id, updateVehicleDto);
-            if (result)
-                return result;
-            else
-                throw new common_1.NotFoundException();
-        }
+        return this.vehicleService.update(id, updateVehicleDto, user);
     }
     async remove(id, { user }) {
-        if (!user.admin)
-            throw new common_1.MethodNotAllowedException();
-        else {
-            const result = await this.vehicleService.remove(id);
-            if (result)
-                return result;
-            else
-                throw new common_1.NotFoundException();
-        }
+        return this.vehicleService.remove(id, user);
     }
 };
 __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
     __param(1, (0, common_1.Request)()),
@@ -82,7 +70,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehiclesController.prototype, "create", null);
 __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)(),
     __param(0, (0, common_1.Query)()),
     __param(1, (0, common_1.Query)()),
@@ -92,6 +80,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehiclesController.prototype, "findAll", null);
 __decorate([
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)('range'),
     __param(0, (0, common_1.Query)()),
     __metadata("design:type", Function),
@@ -99,7 +88,15 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehiclesController.prototype, "getVehiclesPerArea", null);
 __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
+    (0, common_1.Get)('statistics/:type'),
+    __param(0, (0, common_1.Param)('type')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], VehiclesController.prototype, "findWeek", null);
+__decorate([
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
     __metadata("design:type", Function),
@@ -107,7 +104,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehiclesController.prototype, "findOne", null);
 __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Patch)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
     __param(1, (0, common_1.Body)()),
@@ -117,7 +114,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehiclesController.prototype, "update", null);
 __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Delete)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
     __param(1, (0, common_1.Request)()),

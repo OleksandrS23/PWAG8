@@ -64,20 +64,11 @@ let AreaService = class AreaService {
         return area;
     }
     async update(id, updateAreaDto) {
-        const area = await this.areaModel
-            .findById(id, (err, result) => {
-            if (err) {
-                throw new common_1.InternalServerErrorException();
-            }
-            return this.areaModel.findByIdAndUpdate({ _id: id }, updateAreaDto, {
-                new: true,
-            });
-        })
-            .clone()
-            .catch(function (err) {
-            throw new common_1.InternalServerErrorException(err);
-        });
-        return this.areaModel.findByIdAndUpdate({ _id: id }, updateAreaDto, {
+        const area = await this.areaModel.findById(id);
+        if (!area) {
+            throw new common_1.NotFoundException("Area doesn't exists.");
+        }
+        return this.areaModel.findByIdAndUpdate({ _id: area._id }, updateAreaDto, {
             new: true,
         });
     }

@@ -53,7 +53,6 @@ export class AuthService {
         // Signed in
         const user = userCredential.user;
         const token = await user.getIdToken();
-
         return { token: token };
       })
       .catch((error) => {

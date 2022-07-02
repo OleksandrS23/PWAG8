@@ -12,12 +12,10 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.AuthService = void 0;
 const common_1 = require("@nestjs/common");
 const users_service_1 = require("../users/users.service");
-const jwt_1 = require("@nestjs/jwt");
-const bcrypt_1 = require("bcrypt");
+const auth_1 = require("firebase/auth");
 let AuthService = class AuthService {
-    constructor(usersService, jwtService) {
+    constructor(usersService) {
         this.usersService = usersService;
-        this.jwtService = jwtService;
     }
     async validateUser(email, pass) {
         const user = await this.usersService.findOneByEmail(email);
@@ -32,46 +30,61 @@ let AuthService = class AuthService {
         return null;
     }
     async getInfo(id) {
-        const user = await this.usersService.findOne(id);
+        const user = await this.usersService.findByHash(id);
         if (user) {
             return {
                 _id: user._id,
                 admin: user.userType === 'Admin',
                 name: user.name,
                 email: user.email,
-                date: user.date
+                date: user.date,
             };
         }
         return null;
     }
     async login(user) {
-        console.log(user);
-        const payload = await this.validateUser(user.email, user.password);
-        if (payload) {
-            const [access_token, refresh_token] = await Promise.all([
-                await this.jwtService.signAsync(payload, {
-                    expiresIn: 60 * 15 * 4 * 24,
-                }),
-                await this.jwtService.signAsync(payload, {
-                    expiresIn: 60 * 60 * 24 * 7,
-                }),
-            ]);
-            const myHash = await (0, bcrypt_1.hash)(refresh_token, 10);
-            await this.usersService.updateOne({ _id: payload.id }, { $set: { myHash: myHash } });
-            return {
-                access_token,
-                refresh_token,
-                user: payload,
-            };
-        }
-        else
-            return {
-                error: true,
-            };
+        const auth = (0, auth_1.getAuth)();
+        const userLogin = await (0, auth_1.signInWithEmailAndPassword)(auth, user.email, user.password)
+            .then(async (userCredential) => {
+            const user = userCredential.user;
+            const token = await user.getIdToken();
+            return { token: token };
+        })
+            .catch((error) => {
+            const errorCode = error.code;
+            const errorMessage = error.message;
+            throw new common_1.BadRequestException({
+                'Error Code': error.code,
+                'Error Message': error.message,
+            });
+        });
+        return userLogin;
     }
-    async logout(email, token) {
+    async resetPassword(emailBody) {
+        const auth = (0, auth_1.getAuth)();
+        return await (0, auth_1.sendPasswordResetEmail)(auth, emailBody.email)
+            .then((userInfo) => {
+            return true;
+        })
+            .catch((error) => {
+            const errorCode = error.code;
+            const errorMessage = error.message;
+            throw new common_1.BadRequestException({
+                'Error Code': error.code,
+                'Error Message': error.message,
+            });
+        });
+    }
+    async logout(userId) {
         try {
-            return this.usersService.updateOne({ email: email }, { $set: { myHash: null } });
+            const auth = (0, auth_1.getAuth)();
+            await (0, auth_1.signOut)(auth)
+                .then(() => {
+                console.log('Auth: ', auth);
+            })
+                .catch((error) => {
+                console.log(error);
+            });
         }
         catch (e) {
             return { error: true };
@@ -80,8 +93,7 @@ let AuthService = class AuthService {
 };
 AuthService = __decorate([
     (0, common_1.Injectable)(),
-    __metadata("design:paramtypes", [users_service_1.UsersService,
-        jwt_1.JwtService])
+    __metadata("design:paramtypes", [users_service_1.UsersService])
 ], AuthService);
 exports.AuthService = AuthService;
 //# sourceMappingURL=auth.service.js.map

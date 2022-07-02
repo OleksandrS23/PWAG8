@@ -14,12 +14,15 @@ export declare class RotesService {
     private readonly positionService;
     constructor(roteModel: Model<RoteSch>, vehicleService: VehiclesService, userService: UsersService, positionService: PositionsService);
     create(createRotesDto: CreateRoteDto, user: any): Promise<Rote>;
+    findWeek(page: number): Promise<any[]>;
+    findVehicleType(page: number): Promise<any[]>;
     findAll(page: number, perPage: number, filterRote: FilterRoteDto, user: any): Promise<Omit<Omit<Rote & {
         _id: any;
     }, never>, never>[]>;
     findOne(id: string, user: any): Promise<any>;
-    closeRoute(id: string, user: any, position: CreatePositionDto): Promise<boolean>;
+    closeRoute(id: string, position: CreatePositionDto, user: any, pushNotificationToken: string): Promise<boolean>;
     update(id: string, updateRoteDto: UpdateRoteDto, user: any): Promise<Rote>;
+    updateRouteForPosition(route: Rote): Promise<Rote>;
     remove(id: string, user: any): Promise<Rote & {
         _id: any;
     }>;

@@ -21,16 +21,18 @@ const parse_object_id_pipe_1 = require("../utils/parse-object-id.pipe");
 const position_schema_1 = require("./schemas/position.schema");
 const areas_service_1 = require("../areas/areas.service");
 const get_distance_between_points_1 = require("get-distance-between-points");
-const update_rote_dto_1 = require("../rotes/dto/update-rote.dto");
+const users_service_1 = require("../users/users.service");
 const _ = require('lodash');
 let PositionsService = class PositionsService {
-    constructor(positionModel, roteService, areaService) {
+    constructor(positionModel, roteService, areaService, userService) {
         this.positionModel = positionModel;
         this.roteService = roteService;
         this.areaService = areaService;
+        this.userService = userService;
     }
     async create(createPositionDto, user) {
         const parseObject = new parse_object_id_pipe_1.ParseObjectIdPipe();
+        const u = await this.userService.findByHash(user.id);
         const r = await this.roteService.findOne(parseObject.transform(createPositionDto.rote), user);
         let cost = r.cost;
         let distance = r.distance;
@@ -48,15 +50,11 @@ let PositionsService = class PositionsService {
         }
         const createPosition = new this.positionModel(createPositionDto);
         await createPosition.save();
-        const updateRote = new update_rote_dto_1.UpdateRoteDto();
-        updateRote.cost = parseFloat(cost.toFixed(2));
-        updateRote.distance = Math.round(distance);
-        updateRote.duration = duration;
-        updateRote.finish_flag = false;
-        return await this.roteService.update(parseObject.transform(createPositionDto.rote), updateRote, user);
+        return await this.roteService.updateRouteForPosition(r);
     }
     async findAllPositionsFromOneRote(rote, user) {
         const parseObject = new parse_object_id_pipe_1.ParseObjectIdPipe();
+        const u = await this.userService.findByHash(user.id);
         const r = await this.roteService.findOne(parseObject.transform(rote), user);
         const p = await this.positionModel
             .find({
@@ -83,13 +81,20 @@ let PositionsService = class PositionsService {
             rote: parseObject.transform(rote),
         });
     }
+    async deletePositionsForARoute(route) {
+        const parseObject = new parse_object_id_pipe_1.ParseObjectIdPipe();
+        return this.positionModel.deleteMany({
+            rote: parseObject.transform(route),
+        });
+    }
 };
 PositionsService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, mongoose_1.InjectModel)(position_schema_1.Position.name)),
     __metadata("design:paramtypes", [mongoose_2.Model,
         rotes_service_1.RotesService,
-        areas_service_1.AreaService])
+        areas_service_1.AreaService,
+        users_service_1.UsersService])
 ], PositionsService);
 exports.PositionsService = PositionsService;
 //# sourceMappingURL=positions.service.js.map

@@ -15,10 +15,13 @@ export declare class RotesController {
     }): Promise<Omit<Omit<import("./schema/rote.schema").Rote & {
         _id: any;
     }, never>, never>[]>;
+    findWeek(type: string, { page }: PaginationParamsDto): Promise<any[]>;
     findOne(id: string, { user }: {
         user: any;
     }): Promise<any>;
-    closeRoute(id: string, createPositionDto: CreatePositionDto, { user }: {
+    closeRoute(id: string, createPositionDto: CreatePositionDto, { pushNotificationToken }: {
+        pushNotificationToken: any;
+    }, { user }: {
         user: any;
     }): Promise<boolean>;
     update(id: string, updateRoteDto: UpdateRoteDto, { user }: {

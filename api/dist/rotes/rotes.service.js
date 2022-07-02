@@ -21,7 +21,8 @@ const users_service_1 = require("./../users/users.service");
 const parse_object_id_pipe_1 = require("../utils/parse-object-id.pipe");
 const vehicles_service_1 = require("../vehicles/vehicles.service");
 const positions_service_1 = require("../positions/positions.service");
-const geolib_1 = require("geolib");
+const update_vehicles_dto_1 = require("../vehicles/dto/update-vehicles.dto");
+const pushNotifications_1 = require("../utils/pushNotifications");
 let RotesService = class RotesService {
     constructor(roteModel, vehicleService, userService, positionService) {
         this.roteModel = roteModel;
@@ -45,7 +46,12 @@ let RotesService = class RotesService {
         if (!vehicle) {
             errorList.push("Vehicle doesn't exists, enter a valid vehicle.");
         }
-        const u = await this.userService.findOne(parseObject.transform(user.id));
+        else {
+            if (vehicle.estado != 'Disponível') {
+                errorList.push('This vehicle is not available.');
+            }
+        }
+        const u = await this.userService.findByHash(user.id);
         if (!u) {
             errorList.push("User doesn't exists, enter a valid user.");
         }
@@ -68,18 +74,106 @@ let RotesService = class RotesService {
             user: u,
             vehicle: vehicle,
         };
+        const updateVehicle = new update_vehicles_dto_1.UpdateVehiclesDto();
+        updateVehicle.estado = 'Ocupado';
+        const updated = await this.vehicleService.update(vehicle.id, updateVehicle, user);
         const createRote = new this.roteModel(rote);
-        return await await createRote.save();
+        if (updated) {
+            return await createRote.save();
+        }
+        else {
+            throw new common_1.BadRequestException('Something got wrong. We are sorry ;(');
+        }
+    }
+    async findWeek(page) {
+        const today = new Date();
+        const firstWeek = new Date(today.setDate(today.getDate() - 7 * page));
+        const lastWeek = new Date(today.setDate(today.getDate() + 7));
+        const filter = {
+            initialDateRote: {
+                $gte: firstWeek,
+                $lte: lastWeek,
+            },
+        };
+        const result = await this.roteModel.aggregate([
+            {
+                $match: filter,
+            },
+            {
+                $group: {
+                    _id: {
+                        $dateToString: { format: '%Y-%m-%d', date: '$initialDateRote' },
+                    },
+                    totalTrips: {
+                        $count: {},
+                    },
+                },
+            },
+        ]);
+        return result;
+    }
+    async findVehicleType(page) {
+        const today = new Date();
+        const firstWeek = new Date(today.setDate(today.getDate() - 7 * page));
+        const lastWeek = new Date(today.setDate(today.getDate() + 7));
+        const filter = {
+            initialDateRote: {
+                $gte: firstWeek,
+                $lte: lastWeek,
+            },
+        };
+        const result = await this.roteModel.aggregate([
+            {
+                $match: filter,
+            },
+            {
+                $lookup: {
+                    from: 'vehicles',
+                    localField: 'vehicle',
+                    foreignField: '_id',
+                    as: 'vehicle',
+                },
+            },
+            {
+                $lookup: {
+                    from: 'vehicletypes',
+                    localField: 'vehicle.tipo',
+                    foreignField: '_id',
+                    as: 'vehicletype',
+                },
+            },
+            {
+                $unwind: '$vehicletype',
+            },
+            {
+                $group: {
+                    _id: {
+                        day: {
+                            $dateToString: { format: '%Y-%m-%d', date: '$initialDateRote' },
+                        },
+                        vehicleType: '$vehicletype',
+                    },
+                    totalTrips: {
+                        $count: {},
+                    },
+                },
+            },
+        ]);
+        return result;
     }
     async findAll(page, perPage, filterRote, user) {
         var filter = {};
-        if (user.admin) {
+        const u = await this.userService.findByHash(user.id);
+        if (!u) {
+            throw new common_1.NotFoundException("User doesn't exists, enter a valid user.");
+        }
+        if (u.userType.toString() === 'Admin') {
             if (filterRote.user) {
                 Object.assign(filter, { user: filterRote.user });
             }
         }
         else {
-            Object.assign(filter, { user: user.id });
+            Object.assign(filter, { user: u.id });
         }
         if (filterRote.vehicle) {
             Object.assign(filter, { vehicle: filterRote.vehicle });
@@ -105,8 +199,14 @@ let RotesService = class RotesService {
     }
     async findOne(id, user) {
         var filter = {};
-        if (!user.admin) {
-            Object.assign(filter, { user: new mongoose_1.default.Types.ObjectId(user.id) });
+        const u = await this.userService.findByHash(user.id);
+        if (!u) {
+            throw new common_1.NotFoundException("User doesn't exists, enter a valid user.");
+        }
+        if (u.userType.toString() !== 'Admin') {
+            Object.assign(filter, {
+                user: new mongoose_1.default.Types.ObjectId(user.id),
+            });
         }
         Object.assign(filter, { _id: new mongoose_1.default.Types.ObjectId(id) });
         const rote = await this.roteModel.aggregate([
@@ -162,6 +262,8 @@ let RotesService = class RotesService {
                     day: 1,
                     cost: 1,
                     finish_flag: 1,
+                    finalDateRote: 1,
+                    initialDateRote: 1,
                     user: {
                         _id: 1,
                         email: 1,
@@ -177,40 +279,19 @@ let RotesService = class RotesService {
                         tempoReservada: 1,
                         utilizadorReserva: 1,
                     },
-                    positions: 1,
+                    locations: '$positions',
                 },
             },
         ]);
-        if (!rote && !rote[0]) {
+        if (rote && rote.length <= 0) {
             throw new common_1.NotFoundException({
                 message: "The Rote doesn't exists, please enter a valid Rote",
             });
         }
-        var currentPoint = null;
-        var distance = 0;
-        var maxTime = null;
-        var minTime = null;
-        if (rote[0].positions)
-            rote[0].positions.forEach((p) => {
-                if (!maxTime || p.createdAt > maxTime)
-                    maxTime = p.createdAt;
-                if (!minTime || p.createdAt < minTime)
-                    minTime = p.createdAt;
-                p.location.forEach((l) => {
-                    if (!currentPoint)
-                        currentPoint = l.coordinates;
-                    else
-                        distance += (0, geolib_1.getDistance)({ latitude: currentPoint[1], longitude: currentPoint[0] }, { latitude: l.coordinates[1], longitude: l.coordinates[0] });
-                });
-            });
-        rote[0].distance = distance;
-        rote[0].duration = Math.round((maxTime - minTime) / 1000);
-        rote[0].initialDateRote = minTime;
-        rote[0].finalDateRote = maxTime;
         return rote[0];
     }
-    async closeRoute(id, user, position) {
-        const roteIsOpen = await this.roteModel.find({
+    async closeRoute(id, position, user, pushNotificationToken) {
+        const roteIsOpen = await this.roteModel.findOne({
             finish_flag: true,
             _id: id,
         });
@@ -219,23 +300,36 @@ let RotesService = class RotesService {
                 message: "The route is already Closed or isn't created yet. Please choose a valid route.",
             });
         }
+        position.rote = new mongoose_1.default.Types.ObjectId(id);
         const rote = await this.positionService.create(position, user);
         rote.finish_flag = true;
         rote.finalDateRote = new Date();
-        rote.duration =
-            (rote.finalDateRote.getTime() - rote.initialDateRote.getTime()) / 1000;
-        const createRote = new this.roteModel(rote);
-        await createRote.save();
-        return true;
+        rote.duration = Math.round((rote.finalDateRote.getTime() - rote.initialDateRote.getTime()) / 1000);
+        const updateVehicle = new update_vehicles_dto_1.UpdateVehiclesDto();
+        updateVehicle.estado = 'Disponível';
+        const updated = await this.vehicleService.update(rote.vehicle._id, updateVehicle, user);
+        if (updated) {
+            const createRote = new this.roteModel(rote);
+            await createRote.save();
+            (0, pushNotifications_1.sendNotification)(pushNotificationToken, "Cykel", "O que achou da viagem?");
+            return true;
+        }
+        else {
+            throw new common_1.BadRequestException('Something went wrong. We are sorry ;(');
+        }
     }
     async update(id, updateRoteDto, user) {
         let errorList = new Array();
-        if (updateRoteDto.finish_flag) {
-            errorList.push('The flag finish only be updated to false.');
+        if (!updateRoteDto.finish_flag) {
+            errorList.push('The flag finish only be updated to true.');
         }
         var filter = {};
-        if (!user.admin) {
-            Object.assign(filter, { user: user.id });
+        const u = await this.userService.findByHash(user.id);
+        if (!u) {
+            throw new common_1.NotFoundException("User doesn't exists, enter a valid user.");
+        }
+        if (u.userType.toString() !== 'Admin') {
+            Object.assign(filter, { user: new mongoose_1.default.Types.ObjectId(user.id) });
         }
         Object.assign(filter, { _id: id });
         const rote = await this.roteModel.find(filter);
@@ -254,18 +348,28 @@ let RotesService = class RotesService {
             .populate({ path: 'user', select: '_id name userType' })
             .populate({ path: 'vehicle', populate: { path: 'tipo' } });
     }
+    async updateRouteForPosition(route) {
+        return await this.roteModel.findByIdAndUpdate(route._id, route, {
+            new: true,
+        });
+    }
     async remove(id, user) {
         var filter = {};
-        if (!user.admin) {
-            Object.assign(filter, { user: user.id });
+        const u = await this.userService.findByHash(user.id);
+        if (!u) {
+            throw new common_1.NotFoundException("User doesn't exists, enter a valid user.");
+        }
+        if (u.userType.toString() !== 'Admin') {
+            Object.assign(filter, { user: new mongoose_1.default.Types.ObjectId(user.id) });
         }
         Object.assign(filter, { _id: id });
         const rote = await this.roteModel.find(filter);
-        if (rote === undefined || rote.length == 0) {
+        if (rote === undefined || rote.length <= 0) {
             throw new common_1.BadRequestException({
                 message: "The Rote doesn't exists, please enter a valid Rote.",
             });
         }
+        await this.positionService.deletePositionsForARoute(rote[0]._id);
         return this.roteModel
             .findOneAndDelete(filter)
             .populate({ path: 'user', select: '_id name userType' })

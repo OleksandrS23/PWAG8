@@ -20,11 +20,12 @@ const aeras_module_1 = require("./areas/aeras.module");
 require("dotenv/config");
 const app_gateway_1 = require("./websocket/app.gateway");
 const socket_module_1 = require("./websocket/socket.module");
+const auth_guard_jwt_1 = require("./auth/auth-guard-jwt/auth-guard-jwt");
 let AppModule = class AppModule {
 };
 AppModule = __decorate([
     (0, common_1.Module)({
-        providers: [app_gateway_1.AppGateway],
+        providers: [app_gateway_1.AppGateway, auth_guard_jwt_1.AuthGuardJWT],
         imports: [
             users_module_1.UsersModule,
             socket_module_1.SocketModule,

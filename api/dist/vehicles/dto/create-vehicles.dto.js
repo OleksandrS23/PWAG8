@@ -15,6 +15,9 @@ const class_validator_1 = require("class-validator");
 const mongoose_1 = require("mongoose");
 const location_schema_1 = require("../../utils/location.schema");
 class CreateVehiclesDto {
+    constructor() {
+        this.estado = 'Disponível';
+    }
 }
 __decorate([
     (0, class_validator_1.Length)(5, 20),
@@ -31,5 +34,10 @@ __decorate([
     (0, class_transformer_1.Type)((t) => location_schema_1.Location),
     __metadata("design:type", location_schema_1.Location)
 ], CreateVehiclesDto.prototype, "lastPosition", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsIn)(['Disponível', 'Ocupada', 'Avariada']),
+    __metadata("design:type", String)
+], CreateVehiclesDto.prototype, "estado", void 0);
 exports.CreateVehiclesDto = CreateVehiclesDto;
 //# sourceMappingURL=create-vehicles.dto.js.map

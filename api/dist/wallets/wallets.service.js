@@ -17,37 +17,78 @@ const mongoose_1 = require("mongoose");
 const mongoose_2 = require("@nestjs/mongoose");
 const common_1 = require("@nestjs/common");
 const wallet_schema_1 = require("./schemas/wallet.schema");
+const common_2 = require("@nestjs/common");
+const users_service_1 = require("../users/users.service");
 let WalletsService = class WalletsService {
-    constructor(walletModel) {
+    constructor(walletModel, userService) {
         this.walletModel = walletModel;
+        this.userService = userService;
     }
-    async create(createWalletDto) {
-        if (!(0, mongoose_1.isValidObjectId)(createWalletDto.user)) {
-            throw new common_1.BadRequestException('Invalid ObjectId');
+    async create(createWalletDto, req) {
+        const u = await this.userService.findByHash(req.user.id);
+        if (!u) {
+            throw new common_2.NotFoundException("The user doesn't exists.");
         }
-        const createdWallet = new this.walletModel(Object.assign(Object.assign({}, createWalletDto), { date: new Date() }));
+        const { validDate } = createWalletDto;
+        const arr = validDate.split('/');
+        if (+arr[0] <= 0 || +arr[0] >= 13 || +arr[1] <= 22) {
+            throw new common_1.BadRequestException('Invalid Card Date');
+        }
+        const createdWallet = new this.walletModel(Object.assign({ user: u._id }, createWalletDto));
         return createdWallet.save();
     }
     async findAll() {
         return this.walletModel.find();
     }
     async findOne(id) {
-        return this.walletModel.findById(id).populate("user");
+        return this.walletModel.findById(id).populate('user');
     }
-    async findOneByUser(id) {
-        return this.walletModel.find({ user: id });
+    async findByUser(id, req) {
+        const u = await this.userService.findByHash(req.user.id);
+        if (!u) {
+            throw new common_2.NotFoundException("The user which executes the request doesn't exists.");
+        }
+        if (u.userType !== 'Admin') {
+            throw new common_1.BadRequestException('The user is not an admin.');
+        }
+        const userToGetWallet = await this.userService.findOne(id);
+        if (!userToGetWallet) {
+            throw new common_2.NotFoundException("The user which you request the wallet doesn't exists.");
+        }
+        return this.walletModel.find({ user: userToGetWallet._id });
     }
-    async update(id, updateWalletDto) {
-        return this.walletModel.findByIdAndUpdate(id, updateWalletDto);
+    async update(id, updateWalletDto, req) {
+        const u = await this.userService.findByHash(req.userId);
+        if (!u) {
+            throw new common_2.NotFoundException("The user doesn't exists.");
+        }
+        if (updateWalletDto.default == true) {
+            this.walletModel.updateMany({ user: u._id, _id: { $ne: id } }, { $set: { default: false } }, { multi: true }, function (err, docs) { });
+        }
+        return this.walletModel.findByIdAndUpdate(id, updateWalletDto, {
+            new: true,
+        });
     }
-    remove(id) {
+    async addBalance(id, updateWalletDto, req) {
+        return this.walletModel.findOneAndUpdate({ _id: id }, { $inc: { value: updateWalletDto.value } }, { new: true });
+    }
+    async remove(id, user) {
+        const u = await this.userService.findByHash(user.id);
+        if (!u) {
+            throw new common_2.NotFoundException("The user which executes the request doesn't exists.");
+        }
+        const w = await this.walletModel.findOne({ id: id, user: u._id });
+        if (!w) {
+            throw new common_2.NotFoundException("The wallet doesn't exists or the wallet to this user doesn't exists");
+        }
         return this.walletModel.findByIdAndDelete(id);
     }
 };
 WalletsService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, mongoose_2.InjectModel)(wallet_schema_1.Wallet.name)),
-    __metadata("design:paramtypes", [mongoose_1.Model])
+    __metadata("design:paramtypes", [mongoose_1.Model,
+        users_service_1.UsersService])
 ], WalletsService);
 exports.WalletsService = WalletsService;
 //# sourceMappingURL=wallets.service.js.map

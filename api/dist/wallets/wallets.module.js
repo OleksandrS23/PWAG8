@@ -12,12 +12,14 @@ const wallets_service_1 = require("./wallets.service");
 const wallets_controller_1 = require("./wallets.controller");
 const mongoose_1 = require("@nestjs/mongoose");
 const wallet_schema_1 = require("./schemas/wallet.schema");
+const users_module_1 = require("../users/users.module");
 let WalletsModule = class WalletsModule {
 };
 WalletsModule = __decorate([
     (0, common_1.Module)({
         imports: [
             mongoose_1.MongooseModule.forFeature([{ name: wallet_schema_1.Wallet.name, schema: wallet_schema_1.WalletSchema }]),
+            users_module_1.UsersModule,
         ],
         controllers: [wallets_controller_1.WalletsController],
         providers: [wallets_service_1.WalletsService],

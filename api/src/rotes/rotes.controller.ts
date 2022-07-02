@@ -72,9 +72,15 @@ export class RotesController {
   closeRoute(
     @Param('id', ParseObjectIdPipe) id: string,
     @Body() createPositionDto: CreatePositionDto,
+    @Body() { pushNotificationToken },
     @Request() { user },
   ) {
-    return this.rotesService.closeRoute(id, createPositionDto, user);
+    return this.rotesService.closeRoute(
+      id,
+      createPositionDto,
+      user,
+      pushNotificationToken,
+    );
   }
 
   @UseGuards(AuthGuard('firebase-jwt'))

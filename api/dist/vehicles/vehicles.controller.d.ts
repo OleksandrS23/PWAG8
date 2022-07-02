@@ -17,6 +17,7 @@ export declare class VehiclesController {
     getVehiclesPerArea({ latitude, longitude, maxDistance }: DistanceFilterParamsDto): Promise<Omit<import("./schema/vehicles.schema").Vehicle & {
         _id: any;
     }, never>[]>;
+    findWeek(type: string): Promise<any[]>;
     findOne(id: string): Promise<import("./schema/vehicles.schema").Vehicle>;
     update(id: string, updateVehicleDto: UpdateVehiclesDto, { user }: {
         user: any;

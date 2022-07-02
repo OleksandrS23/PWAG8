@@ -17,11 +17,20 @@ const common_1 = require("@nestjs/common");
 const mongoose_1 = require("mongoose");
 const mongoose_2 = require("@nestjs/mongoose");
 const vehicleType_schema_1 = require("./schema/vehicleType.schema");
+const users_service_1 = require("../users/users.service");
 let VehicleTypeService = class VehicleTypeService {
-    constructor(vehicleTypeModel) {
+    constructor(vehicleTypeModel, userService) {
         this.vehicleTypeModel = vehicleTypeModel;
+        this.userService = userService;
     }
-    async create(createVehicleTypeDto) {
+    async create(createVehicleTypeDto, user) {
+        const u = await this.userService.findByHash(user.id);
+        if (!u) {
+            throw new common_1.NotFoundException("The user which executes the request doesn't exists.");
+        }
+        if (u.userType !== 'Admin') {
+            throw new common_1.BadRequestException('The user is not an admin.');
+        }
         const createdVehicleType = new this.vehicleTypeModel(createVehicleTypeDto);
         return createdVehicleType.save();
     }
@@ -31,17 +40,32 @@ let VehicleTypeService = class VehicleTypeService {
     async findOne(id) {
         return this.vehicleTypeModel.findById(id);
     }
-    async update(id, updateVehicleTypeDto) {
+    async update(id, updateVehicleTypeDto, user) {
+        const u = await this.userService.findByHash(user.id);
+        if (!u) {
+            throw new common_1.NotFoundException("The user which executes the request doesn't exists.");
+        }
+        if (u.userType !== 'Admin') {
+            throw new common_1.BadRequestException('The user is not an admin.');
+        }
         return this.vehicleTypeModel.findByIdAndUpdate(id, updateVehicleTypeDto);
     }
-    async remove(id) {
+    async remove(id, user) {
+        const u = await this.userService.findByHash(user.id);
+        if (!u) {
+            throw new common_1.NotFoundException("The user which executes the request doesn't exists.");
+        }
+        if (u.userType !== 'Admin') {
+            throw new common_1.BadRequestException('The user is not an admin.');
+        }
         return this.vehicleTypeModel.findByIdAndDelete(id);
     }
 };
 VehicleTypeService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, mongoose_2.InjectModel)(vehicleType_schema_1.VehicleType.name)),
-    __metadata("design:paramtypes", [mongoose_1.Model])
+    __metadata("design:paramtypes", [mongoose_1.Model,
+        users_service_1.UsersService])
 ], VehicleTypeService);
 exports.VehicleTypeService = VehicleTypeService;
 //# sourceMappingURL=vehicleType.service.js.map

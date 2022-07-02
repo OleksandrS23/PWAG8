@@ -20,6 +20,7 @@ import { PositionsService } from 'src/positions/positions.service';
 import { CreatePositionDto } from 'src/positions/dto/create-position.dto';
 import { getDistance } from 'geolib';
 import { UpdateVehiclesDto } from 'src/vehicles/dto/update-vehicles.dto';
+import { sendNotification } from 'src/utils/pushNotifications';
 
 @Injectable()
 export class RotesService {
@@ -166,7 +167,7 @@ export class RotesService {
         },
       },
       {
-        $unwind: "$vehicletype"
+        $unwind: '$vehicletype',
       },
       {
         $group: {
@@ -197,7 +198,7 @@ export class RotesService {
     var filter = {};
 
     const u = await this.userService.findByHash(user.id);
-    
+
     if (!u) {
       throw new NotFoundException("User doesn't exists, enter a valid user.");
     }
@@ -310,8 +311,8 @@ export class RotesService {
           //duration: 1,
           //distance: 1,
           finish_flag: 1,
-          //finalDateRote: 1,
-          //initialDateRote: 1,
+          finalDateRote: 1,
+          initialDateRote: 1,
           user: {
             _id: 1,
             email: 1,
@@ -327,7 +328,7 @@ export class RotesService {
             tempoReservada: 1,
             utilizadorReserva: 1,
           },
-          positions: 1,
+          locations: '$positions',
         },
       },
     ]);
@@ -368,12 +369,16 @@ export class RotesService {
   }
 
   //Close Route
-  async closeRoute(id: string, position: CreatePositionDto, user: any) {
+  async closeRoute(
+    id: string,
+    position: CreatePositionDto,
+    user: any,
+    pushNotificationToken: string,
+  ) {
     const roteIsOpen = await this.roteModel.findOne({
       finish_flag: true,
       _id: id,
     });
-
     if (roteIsOpen) {
       throw new BadRequestException({
         message:
@@ -400,6 +405,7 @@ export class RotesService {
     if (updated) {
       const createRote = new this.roteModel(rote);
       await createRote.save();
+      sendNotification(pushNotificationToken, "Cykel", "O que achou da viagem?");
       return true;
     } else {
       throw new BadRequestException('Something went wrong. We are sorry ;(');

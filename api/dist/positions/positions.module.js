@@ -14,6 +14,7 @@ const mongoose_1 = require("@nestjs/mongoose");
 const position_schema_1 = require("./schemas/position.schema");
 const rotes_module_1 = require("../rotes/rotes.module");
 const aeras_module_1 = require("../areas/aeras.module");
+const users_module_1 = require("../users/users.module");
 let PositionsModule = class PositionsModule {
 };
 PositionsModule = __decorate([
@@ -22,8 +23,9 @@ PositionsModule = __decorate([
             mongoose_1.MongooseModule.forFeature([
                 { name: position_schema_1.Position.name, schema: position_schema_1.PositionSchema },
             ]),
-            rotes_module_1.RotesModule,
+            (0, common_1.forwardRef)(() => rotes_module_1.RotesModule),
             aeras_module_1.AreaModule,
+            users_module_1.UsersModule,
         ],
         controllers: [positions_controller_1.PositionsController],
         providers: [positions_service_1.PositionsService],

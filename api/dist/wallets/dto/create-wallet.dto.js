@@ -10,23 +10,36 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateWalletDto = void 0;
-const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
-const mongoose_1 = require("mongoose");
 class CreateWalletDto {
+    constructor() {
+        this.default = false;
+    }
 }
 __decorate([
     (0, class_validator_1.Length)(4, 150),
     __metadata("design:type", String)
 ], CreateWalletDto.prototype, "name", void 0);
 __decorate([
-    (0, class_validator_1.IsNotEmpty)(),
-    (0, class_transformer_1.Transform)(({ value }) => new mongoose_1.default.Types.ObjectId(value)),
-    __metadata("design:type", mongoose_1.default.Types.ObjectId)
-], CreateWalletDto.prototype, "user", void 0);
+    (0, class_validator_1.Matches)(/^([0-9]{16})$/),
+    __metadata("design:type", Number)
+], CreateWalletDto.prototype, "cardNumber", void 0);
+__decorate([
+    (0, class_validator_1.Matches)(/^([0-1][0-9]\/[0-9][0-9])$/),
+    __metadata("design:type", String)
+], CreateWalletDto.prototype, "validDate", void 0);
+__decorate([
+    (0, class_validator_1.Matches)(/^([0-9]{3})$/),
+    __metadata("design:type", Number)
+], CreateWalletDto.prototype, "cvc", void 0);
 __decorate([
     (0, class_validator_1.Length)(0, 150),
     __metadata("design:type", String)
 ], CreateWalletDto.prototype, "value", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsBoolean)(),
+    __metadata("design:type", Boolean)
+], CreateWalletDto.prototype, "default", void 0);
 exports.CreateWalletDto = CreateWalletDto;
 //# sourceMappingURL=create-wallet.dto.js.map

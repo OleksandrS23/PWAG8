@@ -3,6 +3,9 @@ import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 import * as firebase from 'firebase/app';
 import * as admin from 'firebase-admin';
+import { getMessaging } from "firebase-admin/messaging";
+var serviceAccount = require("../mei2022-ce47426a76b8.json");
+
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -18,6 +21,7 @@ async function bootstrap() {
     storageBucket: process.env.storageBucket,
     messagingSenderId: process.env.messagingSenderId,
     appId: process.env.apiApp,
+    credential: admin.credential.cert(serviceAccount)
   };
 
   firebase.initializeApp(firebaseConfig);

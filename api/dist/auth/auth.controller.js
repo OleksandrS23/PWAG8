@@ -14,9 +14,10 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AuthController = void 0;
 const common_1 = require("@nestjs/common");
-const jwt_auth_guard_1 = require("./jwt-auth.guard");
 const auth_service_1 = require("./auth.service");
 const user_login_dto_1 = require("./dto/user-login.dto");
+const passport_1 = require("@nestjs/passport");
+const reset_password_dto_1 = require("./dto/reset-password.dto");
 let AuthController = class AuthController {
     constructor(authService) {
         this.authService = authService;
@@ -24,12 +25,14 @@ let AuthController = class AuthController {
     async login(userLoginDto) {
         return this.authService.login(userLoginDto);
     }
+    async resetPassword(emailBody) {
+        return this.authService.resetPassword(emailBody);
+    }
     getProfile(req) {
         return this.authService.getInfo(req.user.id);
     }
     async logout(req) {
-        var _a;
-        return this.authService.logout((_a = req.body) === null || _a === void 0 ? void 0 : _a.email, req.headers.authorization.replace('Bearer', ''));
+        return this.authService.logout(req.user.id);
     }
 };
 __decorate([
@@ -40,7 +43,15 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "login", null);
 __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.Post)('auth/resetPassword'),
+    (0, common_1.HttpCode)(200),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [reset_password_dto_1.ResetPassword]),
+    __metadata("design:returntype", Promise)
+], AuthController.prototype, "resetPassword", null);
+__decorate([
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)('auth'),
     __param(0, (0, common_1.Request)()),
     __metadata("design:type", Function),
@@ -48,7 +59,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], AuthController.prototype, "getProfile", null);
 __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Post)('auth/logout'),
     __param(0, (0, common_1.Request)()),
     __metadata("design:type", Function),

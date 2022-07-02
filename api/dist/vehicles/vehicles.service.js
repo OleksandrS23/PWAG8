@@ -17,11 +17,23 @@ const common_1 = require("@nestjs/common");
 const mongoose_1 = require("mongoose");
 const mongoose_2 = require("@nestjs/mongoose");
 const vehicles_schema_1 = require("./schema/vehicles.schema");
+const users_service_1 = require("../users/users.service");
+const socket_service_1 = require("../websocket/socket.service");
 let VehiclesService = class VehiclesService {
-    constructor(vehicleModel) {
+    constructor(vehicleModel, userService, socket) {
         this.vehicleModel = vehicleModel;
+        this.userService = userService;
+        this.socket = socket;
     }
-    async create(createVehicleDto) {
+    async create(createVehicleDto, user) {
+        const u = await this.userService.findByHash(user.id);
+        if (!u) {
+            throw new common_1.NotFoundException("The user which executes the request doesn't exists.");
+        }
+        if (u.userType !== 'Admin') {
+            throw new common_1.BadRequestException('The user is not an admin.');
+        }
+        this.socket.socket.emit('newVehicle', createVehicleDto.lastPosition);
         const createdVehicle = new this.vehicleModel(createVehicleDto);
         return createdVehicle.save();
     }
@@ -53,16 +65,30 @@ let VehiclesService = class VehiclesService {
     async findOne(id) {
         return this.vehicleModel.findById(id).populate('tipo utilizadorReserva');
     }
-    async update(id, updateVehicleDto) {
+    async update(id, updateVehicleDto, user) {
         if (updateVehicleDto.reservada === false) {
             updateVehicleDto.utilizadorReserva = null;
             updateVehicleDto.tempoReservada = null;
+        }
+        else {
+            const u = await this.userService.findByHash(user.id);
+            if (!u) {
+                throw new common_1.NotFoundException("The user doesn't exists.");
+            }
+            updateVehicleDto.utilizadorReserva = u._id;
         }
         return this.vehicleModel.findByIdAndUpdate(id, updateVehicleDto, {
             new: true,
         });
     }
-    async remove(id) {
+    async remove(id, user) {
+        const u = await this.userService.findByHash(user.id);
+        if (!u) {
+            throw new common_1.NotFoundException("The user which executes the request doesn't exists.");
+        }
+        if (u.userType !== 'Admin') {
+            throw new common_1.BadRequestException('The user is not an admin.');
+        }
         return this.vehicleModel.findByIdAndDelete(id);
     }
     async getVehiclesPerRange(latitude, longitude, maxDistance) {
@@ -84,11 +110,55 @@ let VehiclesService = class VehiclesService {
         };
         return this.vehicleModel.find(condition).populate('tipo');
     }
+    async findVehicleType() {
+        const result = await this.vehicleModel.aggregate([
+            {
+                $lookup: {
+                    from: 'vehicletypes',
+                    localField: 'tipo',
+                    foreignField: '_id',
+                    as: 'tipo',
+                },
+            },
+            {
+                $unwind: '$tipo',
+            },
+            {
+                $group: {
+                    _id: '$tipo',
+                    total: {
+                        $count: {},
+                    },
+                },
+            },
+        ]);
+        return result;
+    }
+    async findVehicleStatus() {
+        const result = await this.vehicleModel.aggregate([
+            {
+                $project: {
+                    estado: { $ifNull: ['$estado', 'Disponível'] },
+                },
+            },
+            {
+                $group: {
+                    _id: '$estado',
+                    total: {
+                        $count: {},
+                    },
+                },
+            },
+        ]);
+        return result;
+    }
 };
 VehiclesService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, mongoose_2.InjectModel)(vehicles_schema_1.Vehicle.name)),
-    __metadata("design:paramtypes", [mongoose_1.Model])
+    __metadata("design:paramtypes", [mongoose_1.Model,
+        users_service_1.UsersService,
+        socket_service_1.SocketService])
 ], VehiclesService);
 exports.VehiclesService = VehiclesService;
 //# sourceMappingURL=vehicles.service.js.map

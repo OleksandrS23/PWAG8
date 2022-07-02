@@ -18,27 +18,16 @@ const wallets_service_1 = require("./wallets.service");
 const create_wallet_dto_1 = require("./dto/create-wallet.dto");
 const update_wallet_dto_1 = require("./dto/update-wallet.dto");
 const parse_object_id_pipe_1 = require("../utils/parse-object-id.pipe");
-const jwt_auth_guard_1 = require("../auth/jwt-auth.guard");
+const passport_1 = require("@nestjs/passport");
 let WalletsController = class WalletsController {
     constructor(walletsService) {
         this.walletsService = walletsService;
     }
-    create(createWalletDto) {
-        return this.walletsService.create(createWalletDto);
+    create(createWalletDto, req) {
+        return this.walletsService.create(createWalletDto, req);
     }
-    async findAll(req) {
-        if (req.user.admin) {
-            return this.walletsService.findAll();
-        }
-        else {
-            const wallet = await this.walletsService.findOneByUser(req.user.id);
-            if (!wallet)
-                throw new common_1.NotFoundException();
-            return wallet;
-        }
-    }
-    async findOneByUser(id) {
-        const wallet = await this.walletsService.findOneByUser(id);
+    async findOneByUser(id, req) {
+        const wallet = await this.walletsService.findByUser(id, req);
         if (!wallet)
             throw new common_1.NotFoundException();
         return wallet;
@@ -49,43 +38,36 @@ let WalletsController = class WalletsController {
             throw new common_1.NotFoundException();
         return wallet;
     }
-    update(id, updateWalletDto) {
-        return this.walletsService.update(id, updateWalletDto);
+    update(id, updateWalletDto, balance, req) {
+        if (balance) {
+            return this.walletsService.addBalance(id, updateWalletDto, req);
+        }
+        return this.walletsService.update(id, updateWalletDto, req.user);
     }
     remove(id, { user }) {
-        if (!user.admin)
-            throw new common_1.MethodNotAllowedException();
-        else {
-            return this.walletsService.remove(id);
-        }
+        return this.walletsService.remove(id, user);
     }
 };
 __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [create_wallet_dto_1.CreateWalletDto]),
+    __metadata("design:paramtypes", [create_wallet_dto_1.CreateWalletDto, Object]),
     __metadata("design:returntype", void 0)
 ], WalletsController.prototype, "create", null);
 __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
-    (0, common_1.Get)(),
-    __param(0, (0, common_1.Request)()),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
-    __metadata("design:returntype", Promise)
-], WalletsController.prototype, "findAll", null);
-__decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)('user/:id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", Promise)
 ], WalletsController.prototype, "findOneByUser", null);
 __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
     __metadata("design:type", Function),
@@ -93,16 +75,18 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], WalletsController.prototype, "findOne", null);
 __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Patch)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
     __param(1, (0, common_1.Body)()),
+    __param(2, (0, common_1.Query)('balance')),
+    __param(3, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, update_wallet_dto_1.UpdateWalletDto]),
+    __metadata("design:paramtypes", [String, update_wallet_dto_1.UpdateWalletDto, Boolean, Object]),
     __metadata("design:returntype", void 0)
 ], WalletsController.prototype, "update", null);
 __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Delete)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
     __param(1, (0, common_1.Request)()),

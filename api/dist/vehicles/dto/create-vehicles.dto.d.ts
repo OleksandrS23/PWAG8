@@ -4,4 +4,5 @@ export declare class CreateVehiclesDto {
     nQuadro: string;
     tipo: mongoose.Types.ObjectId;
     lastPosition: Location;
+    estado: string;
 }

@@ -1,6 +1,8 @@
-import mongoose from 'mongoose';
 export declare class CreateWalletDto {
     name: string;
-    user: mongoose.Types.ObjectId;
+    cardNumber: number;
+    validDate: string;
+    cvc: number;
     value: string;
+    default?: boolean;
 }

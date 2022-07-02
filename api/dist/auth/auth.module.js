@@ -9,27 +9,18 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.AuthModule = void 0;
 const common_1 = require("@nestjs/common");
 const auth_service_1 = require("./auth.service");
-const jwt_strategy_1 = require("./jwt.strategy");
 const users_module_1 = require("../users/users.module");
 const passport_1 = require("@nestjs/passport");
-const jwt_1 = require("@nestjs/jwt");
-const constants_1 = require("./constants");
 const auth_controller_1 = require("./auth.controller");
+const auth_guard_jwt_1 = require("./auth-guard-jwt/auth-guard-jwt");
 let AuthModule = class AuthModule {
 };
 AuthModule = __decorate([
     (0, common_1.Module)({
-        imports: [
-            users_module_1.UsersModule,
-            passport_1.PassportModule,
-            jwt_1.JwtModule.register({
-                secret: constants_1.jwtConstants.secret,
-                signOptions: { expiresIn: '1800s' },
-            }),
-        ],
-        providers: [auth_service_1.AuthService, jwt_strategy_1.JwtStrategy],
+        imports: [users_module_1.UsersModule, passport_1.PassportModule.register({ defaultStrategy: 'firebase-jwt' })],
+        providers: [auth_service_1.AuthService, auth_guard_jwt_1.AuthGuardJWT],
         controllers: [auth_controller_1.AuthController],
-        exports: [auth_service_1.AuthService],
+        exports: [auth_service_1.AuthService, passport_1.PassportModule],
     })
 ], AuthModule);
 exports.AuthModule = AuthModule;

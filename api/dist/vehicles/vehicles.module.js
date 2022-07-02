@@ -12,12 +12,14 @@ const vehicles_service_1 = require("./vehicles.service");
 const vehicles_controller_1 = require("./vehicles.controller");
 const vehicles_schema_1 = require("./schema/vehicles.schema");
 const mongoose_1 = require("@nestjs/mongoose");
+const users_module_1 = require("../users/users.module");
 let VehiclesModule = class VehiclesModule {
 };
 VehiclesModule = __decorate([
     (0, common_1.Module)({
         imports: [
             mongoose_1.MongooseModule.forFeature([{ name: vehicles_schema_1.Vehicle.name, schema: vehicles_schema_1.VehicleSchema }]),
+            users_module_1.UsersModule,
         ],
         controllers: [vehicles_controller_1.VehiclesController],
         providers: [vehicles_service_1.VehiclesService],
