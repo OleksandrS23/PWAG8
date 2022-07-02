@@ -1,31 +1,14 @@
 import { PartialType } from '@nestjs/mapped-types';
 import { CreateRoteDto } from './create-rote.dto';
-import {
-  IsPositive,
-  Length,
-  Matches,
-  Max,
-  IsMongoId,
-  IsBoolean,
-  IsDate,
-  IsNotEmpty,
-  IsOptional,
-} from 'class-validator';
+import { IsBoolean, IsNotEmpty } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 
 export class UpdateRoteDto extends PartialType(CreateRoteDto) {
-  /*´
-  @IsOptional()
-  @IsPositive()
-  cost: number;
-
-  @IsOptional()
-  @IsPositive()
-  distance: number;
-
-  @IsOptional()
-  @IsPositive()
-  duration: number;
-  */
+  @ApiProperty({
+    description: 'Finish Flag, indicates if the route is to closed or not.',
+    type: Boolean,
+    default: false,
+  })
   @IsBoolean()
   @IsNotEmpty()
   finish_flag: boolean;

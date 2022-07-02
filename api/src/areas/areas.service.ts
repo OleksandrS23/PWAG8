@@ -1,18 +1,6 @@
-import {
-  Injectable,
-  InternalServerErrorException,
-  NotFoundException,
-  Query,
-} from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
-
-import { UsersService } from './../users/users.service';
-import { User, userType } from 'src/users/schemas/user.schema';
-import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
-import { VehiclesService } from 'src/vehicles/vehicles.service';
-import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
-
 import { CreateAreaDto } from './dto/create-area.dto';
 import { Area } from './schemas/area.schema';
 import { UpdateAreaDto } from './dto/update-area.dto';
@@ -73,14 +61,22 @@ export class AreaService {
   async findOne(id: string) {
     //Business Rule
     //1º Check if exist the Area
-    const area = this.areaModel.findById(id);
-    if (!area) {
-      throw new NotFoundException(
-        "The Area doesn't exist's. Pleasy, choose a valid area",
-      );
-    }
 
-    return area;
+    try {
+      const area = await this.areaModel
+        .findById(id, function (res) {
+          return res;
+        })
+        .clone();
+
+      if (!area) {
+        throw new NotFoundException();
+      }
+
+      return area;
+    } catch (e) {
+      throw e;
+    }
   }
 
   //Update the Rote
@@ -96,11 +92,6 @@ export class AreaService {
     return this.areaModel.findByIdAndUpdate({ _id: area._id }, updateAreaDto, {
       new: true,
     });
-    /*
-    return this.areaModel.findByIdAndUpdate({ _id: id }, updateAreaDto, {
-      new: true,
-    });
-    */
   }
 
   //Delete the Rote

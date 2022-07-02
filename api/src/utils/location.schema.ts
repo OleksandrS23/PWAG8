@@ -1,3 +1,4 @@
+import { ApiProperty } from '@nestjs/swagger';
 import {
   ArrayMaxSize,
   ArrayMinSize,
@@ -9,11 +10,19 @@ import {
 } from 'class-validator';
 
 export class Location {
+  @ApiProperty({
+    description: 'Type of Coordinate',
+    default: 'Point',
+  })
   @IsDefined()
   @IsNotEmpty()
   @IsIn(['Point'])
   type: string;
 
+  @ApiProperty({
+    description: 'Coordinates',
+    default: [1, 2],
+  })
   @IsDefined()
   @IsNotEmpty()
   @IsArray()

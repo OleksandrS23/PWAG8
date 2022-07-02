@@ -1,15 +1,14 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { UsersService } from '../users/users.service';
-import { hash } from 'bcrypt';
 import {
   getAuth,
   signInWithEmailAndPassword,
   signOut,
   sendPasswordResetEmail,
 } from 'firebase/auth';
-import { UserLoginDto } from './dto/user-login.dto';
 import { ResetPassword } from './dto/reset-password.dto';
-import * as admin from 'firebase-admin';
+import { TokenDto } from './dto/token.dto';
+import { GetInfoDto } from './dto/getinfo.dto';
 
 @Injectable()
 export class AuthService {
@@ -28,21 +27,22 @@ export class AuthService {
     return null;
   }
 
-  async getInfo(id: string): Promise<any> {
+  async getInfo(id: string): Promise<GetInfoDto> {
     const user = await this.usersService.findByHash(id);
     if (user) {
-      return {
-        _id: user._id,
-        admin: user.userType === 'Admin',
-        name: user.name,
-        email: user.email,
-        date: user.date,
-      };
+      const info = new GetInfoDto();
+      info._id = user._id;
+      info.admin = user.userType;
+      info.name = user.name;
+      info.email = user.email;
+      info.date = user.date;
+
+      return info;
     }
     return null;
   }
 
-  async login(user: any) {
+  async login(user: any): Promise<TokenDto> {
     const auth = getAuth();
     const userLogin = await signInWithEmailAndPassword(
       auth,
@@ -57,15 +57,16 @@ export class AuthService {
         return { token: token };
       })
       .catch((error) => {
-        const errorCode = error.code;
-        const errorMessage = error.message;
         throw new BadRequestException({
           'Error Code': error.code,
           'Error Message': error.message,
         });
       });
 
-    return userLogin;
+    const token = new TokenDto();
+    token.token = userLogin.token;
+
+    return token;
   }
 
   //Reset Password
@@ -85,8 +86,7 @@ export class AuthService {
       });
   }
 
-  async logout(userId: string) {
-    //email: string, token: string~
+  async logout() {
     try {
       const auth = getAuth();
       await signOut(auth)

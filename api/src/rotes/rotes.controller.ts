@@ -3,7 +3,6 @@ import {
   Get,
   Post,
   Body,
-  Patch,
   Param,
   Delete,
   Query,
@@ -20,12 +19,37 @@ import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto'
 import { FilterRoteDto } from './dto/filters-rote.dto';
 import { CreatePositionDto } from 'src/positions/dto/create-position.dto';
 import { AuthGuard } from '@nestjs/passport';
+import {
+  ApiTags,
+  ApiOkResponse,
+  ApiNotFoundResponse,
+  ApiInternalServerErrorResponse,
+  ApiParam,
+  ApiQuery,
+  ApiCreatedResponse,
+  ApiBody,
+} from '@nestjs/swagger';
+import { Rote } from './schema/rote.schema';
+import { WeekStatistics } from './dto/statistics.dto';
+import { RouteWithPos } from './dto/rote-with-pos.dto';
 
+@ApiTags('routes')
 @Controller('rotes')
 export class RotesController {
   constructor(private readonly rotesService: RotesService) {}
 
   // Create a Rote
+  @ApiCreatedResponse({
+    description: 'Created',
+    type: Rote,
+    isArray: false,
+  })
+  @ApiInternalServerErrorResponse({
+    description: 'Internal Server Error',
+  })
+  @ApiBody({
+    type: CreateRoteDto,
+  })
   @UseGuards(AuthGuard('firebase-jwt'))
   @Post()
   create(@Body() createRoteDto: CreateRoteDto, @Request() { user }) {
@@ -35,6 +59,16 @@ export class RotesController {
   //Get all Rotes
   //If you are admin returns all rotes
   //Otherwise, returns only the user rotes
+  @ApiOkResponse({
+    description: 'OK',
+    type: Rote,
+    isArray: true,
+  })
+  @ApiInternalServerErrorResponse({
+    description: 'Internal Server Error',
+  })
+  @ApiQuery({ name: 'page', type: Number })
+  @ApiQuery({ name: 'perPage', type: Number })
   @UseGuards(AuthGuard('firebase-jwt'))
   @Get()
   findAll(
@@ -45,6 +79,21 @@ export class RotesController {
     return this.rotesService.findAll(page, perPage, filterRote, user);
   }
 
+  // Route Statistics
+  @ApiOkResponse({
+    description: 'OK',
+    type: WeekStatistics,
+    isArray: true,
+  })
+  @ApiInternalServerErrorResponse({
+    description: 'Internal Server Error',
+  })
+  @ApiQuery({ name: 'page', type: Number })
+  @ApiQuery({ name: 'perPage', type: Number })
+  @ApiParam({
+    name: 'type',
+    description: 'Identifier of the statistic',
+  })
   @UseGuards(AuthGuard('firebase-jwt'))
   @Get('statistics/:type')
   findWeek(
@@ -61,12 +110,39 @@ export class RotesController {
     }
   }
 
+  //Get an Specific Route
+  @ApiOkResponse({
+    description: 'OK',
+    type: RouteWithPos,
+  })
+  @ApiNotFoundResponse({
+    description: 'Not Found',
+  })
+  @ApiInternalServerErrorResponse({
+    description: 'Internal Server Error',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'Unique identifier of the Route',
+  })
   @UseGuards(AuthGuard('firebase-jwt'))
   @Get(':id')
   findOne(@Param('id', ParseObjectIdPipe) id: string, @Request() { user }) {
     return this.rotesService.findOne(id, user);
   }
 
+  //Close an open Route
+  @ApiOkResponse({
+    description: 'Ok',
+    type: Rote,
+    isArray: false,
+  })
+  @ApiInternalServerErrorResponse({
+    description: 'Internal Server Error',
+  })
+  @ApiBody({
+    type: CreatePositionDto,
+  })
   @UseGuards(AuthGuard('firebase-jwt'))
   @Put(':id/close')
   closeRoute(
@@ -77,6 +153,24 @@ export class RotesController {
     return this.rotesService.closeRoute(id, createPositionDto, user);
   }
 
+  //Update a Route
+  @ApiOkResponse({
+    description: 'OK',
+    type: Rote,
+  })
+  @ApiNotFoundResponse({
+    description: 'Not Found',
+  })
+  @ApiInternalServerErrorResponse({
+    description: 'Internal Server Error',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'Unique identifier of the Route',
+  })
+  @ApiBody({
+    type: UpdateRoteDto,
+  })
   @UseGuards(AuthGuard('firebase-jwt'))
   @Put(':id')
   update(
@@ -87,6 +181,20 @@ export class RotesController {
     return this.rotesService.update(id, updateRoteDto, user);
   }
 
+  //Delete a Route
+  @ApiOkResponse({
+    description: 'OK',
+  })
+  @ApiNotFoundResponse({
+    description: 'Not Found',
+  })
+  @ApiInternalServerErrorResponse({
+    description: 'Internal Server Error',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'Unique identifier of the Route',
+  })
   @UseGuards(AuthGuard('firebase-jwt'))
   @Delete(':id')
   remove(@Param('id', ParseObjectIdPipe) id: string, @Request() { user }) {
