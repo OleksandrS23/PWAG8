@@ -18,6 +18,10 @@ async function bootstrap() {
     .addTag('auth')
     .addTag('positions')
     .addTag('routes')
+    .addTag('users')
+    .addTag('vehicleType')
+    .addTag('vehicles')
+    .addTag('wallets')
     .build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, document);

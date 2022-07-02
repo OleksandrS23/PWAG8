@@ -134,11 +134,11 @@ export class UsersService {
           'Something was wrong when try to update the password.',
         );
       }
-
-      return this.userModel.findByIdAndUpdate(userToUpdate._id, updateUserDto, {
-        new: true,
-      });
     }
+
+    return this.userModel.findByIdAndUpdate(userToUpdate._id, updateUserDto, {
+      new: true,
+    });
   }
 
   async updateOne(filter: Object, updateUserDto) {
