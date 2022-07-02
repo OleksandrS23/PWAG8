@@ -32,6 +32,7 @@ export class CreatePositionDto {
   @ApiProperty({
     description: 'Unique identifier of the Route',
     type: String,
+    default: '62bf891f85752063a9cc1e17',
   })
   @IsNotEmpty()
   @Transform(({ value }) => new mongoose.Types.ObjectId(value))

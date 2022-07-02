@@ -32,7 +32,7 @@ import { Area } from './schemas/area.schema';
 export class AreaController {
   constructor(private readonly areaService: AreaService) {}
 
-  @UseGuards(AuthGuard('firebase-jwt'))
+  //Create an Area
   @ApiCreatedResponse({
     description: 'Created',
     type: Area,
@@ -44,12 +44,13 @@ export class AreaController {
   @ApiBody({
     type: CreateAreaDto,
   })
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Post()
   create(@Body() createAreaDto: CreateAreaDto) {
     return this.areaService.create(createAreaDto);
   }
 
-  @UseGuards(AuthGuard('firebase-jwt'))
+  //Find all Area
   @ApiOkResponse({
     description: 'OK',
     type: Area,
@@ -60,12 +61,14 @@ export class AreaController {
   })
   @ApiQuery({ name: 'page', type: Number })
   @ApiQuery({ name: 'perPage', type: Number })
+  @ApiQuery({ name: 'nQuadro', type: String })
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Get()
   findAll(@Query() { page, perPage, nQuadro }: PaginationParamsDto) {
     return this.areaService.findAll(page, perPage, nQuadro);
   }
 
-  @UseGuards(AuthGuard('firebase-jwt'))
+  //Find an Area
   @ApiOkResponse({
     description: 'OK',
     type: Area,
@@ -80,6 +83,7 @@ export class AreaController {
     name: 'id',
     description: 'Unique identifier of the Area',
   })
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Get(':id')
   findOne(
     @Param('id', ParseObjectIdPipe)
@@ -88,7 +92,7 @@ export class AreaController {
     return this.areaService.findOne(id);
   }
 
-  @UseGuards(AuthGuard('firebase-jwt'))
+  //Update an Area
   @ApiOkResponse({
     description: 'OK',
     type: Area,
@@ -106,6 +110,7 @@ export class AreaController {
   @ApiBody({
     type: UpdateAreaDto,
   })
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Put(':id')
   update(
     @Param('id', ParseObjectIdPipe) id: string,
@@ -114,7 +119,7 @@ export class AreaController {
     return this.areaService.update(id, updateAreaDto);
   }
 
-  @UseGuards(AuthGuard('firebase-jwt'))
+  //Delete an Area
   @ApiOkResponse({
     description: 'OK',
   })
@@ -128,6 +133,7 @@ export class AreaController {
     name: 'id',
     description: 'Unique identifier of the Area',
   })
+  @UseGuards(AuthGuard('firebase-jwt'))
   @Delete(':id')
   remove(@Param('id', ParseObjectIdPipe) id: string) {
     return this.areaService.remove(id);

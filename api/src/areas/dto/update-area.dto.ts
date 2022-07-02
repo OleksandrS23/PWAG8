@@ -10,6 +10,10 @@ export class UpdateAreaDto {
   @IsNotEmpty()
   name: string;
 
+  @ApiProperty({
+    description: 'Area Price',
+    default: 0.5,
+  })
   @Transform(({ value }) => parseFloat(value))
   @IsNotEmpty()
   @IsPositive()

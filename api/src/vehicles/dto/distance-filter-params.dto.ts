@@ -1,7 +1,13 @@
+import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsNumber, Min, IsOptional, Max } from 'class-validator';
 
 export class DistanceFilterParamsDto {
+  @ApiProperty({
+    description: 'Latitude',
+    type: Number,
+    default: 10,
+  })
   @IsOptional()
   @Type(() => Number)
   @IsNumber()
@@ -9,6 +15,11 @@ export class DistanceFilterParamsDto {
   @Max(90)
   latitude: number;
 
+  @ApiProperty({
+    description: 'Longitude',
+    type: Number,
+    default: 10,
+  })
   @IsOptional()
   @Type(() => Number)
   @IsNumber()
@@ -16,6 +27,11 @@ export class DistanceFilterParamsDto {
   @Max(180)
   longitude: number;
 
+  @ApiProperty({
+    description: 'Max Distance',
+    type: Number,
+    default: 10,
+  })
   @IsOptional()
   @Type(() => Number)
   @IsNumber()

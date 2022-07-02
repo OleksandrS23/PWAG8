@@ -3,7 +3,6 @@ import {
   Get,
   Post,
   Body,
-  Patch,
   Param,
   Delete,
   Query,
@@ -31,6 +30,8 @@ import {
   ApiBody,
 } from '@nestjs/swagger';
 import { Rote } from './schema/rote.schema';
+import { WeekStatistics } from './dto/statistics.dto';
+import { RouteWithPos } from './dto/rote-with-pos.dto';
 
 @ApiTags('routes')
 @Controller('rotes')
@@ -78,6 +79,21 @@ export class RotesController {
     return this.rotesService.findAll(page, perPage, filterRote, user);
   }
 
+  // Route Statistics
+  @ApiOkResponse({
+    description: 'OK',
+    type: WeekStatistics,
+    isArray: true,
+  })
+  @ApiInternalServerErrorResponse({
+    description: 'Internal Server Error',
+  })
+  @ApiQuery({ name: 'page', type: Number })
+  @ApiQuery({ name: 'perPage', type: Number })
+  @ApiParam({
+    name: 'type',
+    description: 'Identifier of the statistic',
+  })
   @UseGuards(AuthGuard('firebase-jwt'))
   @Get('statistics/:type')
   findWeek(
@@ -97,7 +113,7 @@ export class RotesController {
   //Get an Specific Route
   @ApiOkResponse({
     description: 'OK',
-    type: Rote,
+    type: RouteWithPos,
   })
   @ApiNotFoundResponse({
     description: 'Not Found',
@@ -107,7 +123,7 @@ export class RotesController {
   })
   @ApiParam({
     name: 'id',
-    description: 'Unique identifier of the Area',
+    description: 'Unique identifier of the Route',
   })
   @UseGuards(AuthGuard('firebase-jwt'))
   @Get(':id')
@@ -150,7 +166,7 @@ export class RotesController {
   })
   @ApiParam({
     name: 'id',
-    description: 'Unique identifier of the Area',
+    description: 'Unique identifier of the Route',
   })
   @ApiBody({
     type: UpdateRoteDto,
@@ -177,7 +193,7 @@ export class RotesController {
   })
   @ApiParam({
     name: 'id',
-    description: 'Unique identifier of the Area',
+    description: 'Unique identifier of the Route',
   })
   @UseGuards(AuthGuard('firebase-jwt'))
   @Delete(':id')

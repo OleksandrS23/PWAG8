@@ -84,8 +84,8 @@ export class RotesService {
       initialDateRote: initDate,
       finalDateRote: null,
       cost: vehicle.tipo.valor,
-      distance: createRotesDto.distance,
-      duration: createRotesDto.duration,
+      distance: 0,
+      duration: 0,
       finish_flag: createRotesDto.finish_flag,
       user: u,
       vehicle: vehicle,
@@ -166,7 +166,7 @@ export class RotesService {
         },
       },
       {
-        $unwind: "$vehicletype"
+        $unwind: '$vehicletype',
       },
       {
         $group: {
@@ -197,7 +197,7 @@ export class RotesService {
     var filter = {};
 
     const u = await this.userService.findByHash(user.id);
-    
+
     if (!u) {
       throw new NotFoundException("User doesn't exists, enter a valid user.");
     }
@@ -307,11 +307,11 @@ export class RotesService {
           month: 1,
           day: 1,
           cost: 1,
-          //duration: 1,
-          //distance: 1,
+          duration: 1,
+          distance: 1,
           finish_flag: 1,
-          //finalDateRote: 1,
-          //initialDateRote: 1,
+          finalDateRote: 1,
+          initialDateRote: 1,
           user: {
             _id: 1,
             email: 1,

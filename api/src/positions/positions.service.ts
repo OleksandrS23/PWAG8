@@ -35,6 +35,16 @@ export class PositionsService {
       user,
     );
 
+    if (r.cost) {
+      r.cost = 0;
+    }
+    if (r.distance) {
+      r.distance = 0;
+    }
+    if (r.duration) {
+      r.duration = 0;
+    }
+
     //Calculate the cost of the trip
     let cost: number = r.cost;
     let distance: number = r.distance;
@@ -71,6 +81,9 @@ export class PositionsService {
     await createPosition.save();
 
     //Save Route
+    r.cost = cost;
+    r.distance = distance;
+    r.duration = duration;
     return await this.roteService.updateRouteForPosition(r);
   }
 

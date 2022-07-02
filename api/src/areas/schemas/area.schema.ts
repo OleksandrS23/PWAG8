@@ -44,11 +44,16 @@ export class Area extends Document {
   price: number;
 
   @ApiProperty({
-    description: 'Polygon Object',
+    description: 'Color of the Polygon',
+    default: '#FFFFFF',
   })
   @Prop()
   color: string;
 
+  @ApiProperty({
+    description: 'Polygon Information',
+    default: Polygon,
+  })
   @Prop()
   polygon: Polygon;
 }

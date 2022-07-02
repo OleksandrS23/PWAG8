@@ -20,12 +20,14 @@ import {
   ApiBody,
   ApiNotFoundResponse,
 } from '@nestjs/swagger';
+import { LocationsRoteDTO } from './dto/location.dto';
 
 @ApiTags('positions')
 @Controller('positions')
 export class PositionsController {
   constructor(private readonly positionsService: PositionsService) {}
 
+  // Create Position
   @ApiCreatedResponse({
     description: 'Created',
     type: Rote,
@@ -46,9 +48,10 @@ export class PositionsController {
     return this.positionsService.create(createPositionDto, user);
   }
 
+  // Get positions of a Route
   @ApiOkResponse({
     description: 'OK',
-    type: Rote,
+    type: LocationsRoteDTO,
     isArray: false,
   })
   @ApiNotFoundResponse({
