@@ -62,7 +62,7 @@ function UpdVehicle() {
                     ) : <Form>
                         <Form.Group className="mb-3">
                             <Form.Label>Tipo:</Form.Label>
-                            <Form.Select defaultValue={data.tipo} disabled>
+                            <Form.Select defaultValue={data.tipo._id} disabled>
                                 {
                                     tipos.data.map(t => <option value={t._id}>{t.nome}</option>)
                                 }

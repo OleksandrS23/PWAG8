@@ -63,6 +63,7 @@ const seedDB = async () => {
         reservada: false,
         estado: 'Disponível',
         tempoReservada: faker.random.numeric(2),
+        tipo:vhtype._id,
         lastPosition: {
           type: 'Point',
           coordinates: coordinates.map((str) => {
@@ -72,10 +73,7 @@ const seedDB = async () => {
       };
       vehiclesData.push(vehicle);
     }
-    for (const v of vehiclesData) {
-      v.tipo = vhtype._id;
-      const vehicle = await Vehicle.create(v);
-    }
+      await Vehicle.insertMany(vehiclesData);
   }
   console.log('------------     Vehicles Inserted      ------------');
 
