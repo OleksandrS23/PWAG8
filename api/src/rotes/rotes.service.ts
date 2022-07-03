@@ -231,6 +231,7 @@ export class RotesService {
         path: 'vehicle',
         populate: { path: 'tipo' },
       })
+      .sort({ initialDateRote: -1 })
       .skip((page - 1) * perPage)
       .limit(perPage);
     return results;
