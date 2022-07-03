@@ -6,16 +6,11 @@ const getAreas = (number) => {
   for (var x = 0; x < number; x++) {
     const Coordinates = [];
     const coordinateStartEnd = faker.address
-      .nearbyGPSCoordinate([40, -8])
-      .map((str) => {
-        return Number(str);
-      });
+      .nearbyGPSCoordinate([-8, 41])
     Coordinates.push(coordinateStartEnd);
     for (var l = 0; l <= Math.floor(Math.random() * 3) + 3; l++) {
       Coordinates.push(
-        faker.address.nearbyGPSCoordinate([40, -8]).map((str) => {
-          return Number(str);
-        }),
+        faker.address.nearbyGPSCoordinate([-8, 41])
       );
     }
     Coordinates.push(coordinateStartEnd);
@@ -29,7 +24,7 @@ const getAreas = (number) => {
       color: randomColor,
       polygon: {
         type: 'Polygon',
-        coordinates: Coordinates,
+        coordinates: [Coordinates],
       },
     };
     Areas.push(area);

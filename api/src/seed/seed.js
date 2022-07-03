@@ -17,24 +17,24 @@ const getAreas = require('./data/Area.data');
 const { initializeApp } = require('firebase/app');
 const { getAuth, createUserWithEmailAndPassword } = require('firebase/auth');
 
-const NUMBER_USERS = 10;
+const NUMBER_USERS = 1;
 const NUMBER_WALLETS = 3;
 const NUMBER_VEHICLES = 10;
 const NUMBER_ROTES = 100;
 const NUMBER_POSITIONS = 10;
 const MAX_LOCATIONS = 10;
-const NUMBER_AREAS = 10;
+const NUMBER_AREAS = 5;
 
-/*var firebaseConfig = {
+var firebaseConfig = {
   apiKey: process.env.apiKey,
-  authDomain: 'fir-auth-dcb9f.firebaseapp.com',
+  authDomain: process.env.authDomain,
   projectId: process.env.project_id,
-  storageBucket: 'fir-auth-dcb9f.appspot.com',
-  messagingSenderId: '793102669717',
+  storageBucket: process.env.storageBucket,
+  messagingSenderId: process.env.messagingSenderId,
   appId: process.env.apiApp,
 };
 //initialize Firebase
-initializeApp(firebaseConfig);*/
+initializeApp(firebaseConfig);
 
 mongoose
   .connect(process.env.CONNECTION_STRING)
@@ -57,7 +57,7 @@ const seedDB = async () => {
     const vehiclesData = [];
 
     for (a = 0; a < NUMBER_VEHICLES; a++) {
-      const coordinates = faker.address.nearbyGPSCoordinate([40, -8]);
+      const coordinates = faker.address.nearbyGPSCoordinate([-8, 41]);
       const vehicle = {
         nQuadro: faker.random.alphaNumeric(10),
         reservada: false,
@@ -82,28 +82,27 @@ const seedDB = async () => {
   /*  Create User && Wallets*/
   console.log('------------ Inserting Users && Wallets ------------');
 
-  await Wallet.deleteMany({});
-  await User.deleteMany({});
+  //await Wallet.deleteMany({});
+  //await User.deleteMany({});
 
   const userData = getUsers(NUMBER_USERS);
   for (const user of userData) {
-    // const auth = getAuth();
-    // const userFB = await createUserWithEmailAndPassword(
-    //   auth,
-    //   user.email,
-    //   user.password,
-    // )
-    //   .then(async (userCredential) => {
-    //     const userfromFB = userCredential.user;
-    //     const token = await user.getIdToken();
-
-    //     user.myHash = userfromFB.uid
-    //     return { token: token };
-    //   })
-    //   .catch((error) => {
-    //     const errorCode = error.code;
-    //     const errorMessage = error.message;
-    //   });
+     const auth = getAuth();
+     const userFB = await createUserWithEmailAndPassword(
+       auth,
+       user.email,
+       user.password,
+     )
+       .then(async (userCredential) => {
+         const userfromFB = userCredential.user;
+         user.myHash = userfromFB.uid
+         return { token: token };
+       })
+       .catch((error) => {
+         const errorCode = error.code;
+         const errorMessage = error.message;
+         console.log(error.message)
+       });
 
     const userInserted = await User.create(user);
 
