@@ -15,9 +15,10 @@ import { faCirclePlus } from '@fortawesome/free-solid-svg-icons';
 import { useEffect } from "react";
 
 function Areas() {
-    const [pesquisa, setPesquisa] = useState();
+    const [pesquisa, setPesquisa] = useState('');
     const [page, setPage] = useState(1);
     const [perPage, setPerPage] = useState(8);
+    const [seed, setSeed] = useState(1);
 
     let { status, error } = GetAllAreas();
     const [areas, setAreas] = useState([]);
@@ -34,7 +35,7 @@ function Areas() {
     }
 
      useEffect(() => {
-        setPage(1);
+        setSeed(Math.random());
     }, [pesquisa, areas])
 
     function deleteArea(id){
@@ -56,13 +57,15 @@ function Areas() {
     }
 
     return <>
-            {status === "loading" ? (
+            {areas == undefined ? (
                 "Loading..."
             ) : status === "error" ? (
                 <span>Error: {error.message}</span>
             ) : (
             <>
-                <Maps areas = {areas} 
+                <Maps 
+                    key={seed} 
+                    areas = {areas} 
                     drawAreas = {drawAreas}
                     initDrawMap = {null} />
                 
@@ -70,7 +73,7 @@ function Areas() {
                     <div className="ctn_search">
                         <Form.Group className="mb-3 search">
                             <Form.Label>Area a procurar:</Form.Label>
-                            <Form.Control onChange={e => setPesquisa(e.target.value)} />
+                            <Form.Control onChange={e => setPesquisa(e.target.value)} value={pesquisa}/>
                         </Form.Group>
                         <button className="btn_add" 
                                 onClick={e => navigate("/areas/add")}>
