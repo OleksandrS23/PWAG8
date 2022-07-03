@@ -69,7 +69,7 @@ export class WalletsController {
     description: 'Unique identifier of the User',
   })
   @UseGuards(AuthGuard('firebase-jwt'))
-  @Get('')
+  @Get()
   async findOwn(@Request() { user }) {
     const wallet = await this.walletsService.findOwn(user);
     if (!wallet) throw new NotFoundException();

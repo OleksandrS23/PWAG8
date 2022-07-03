@@ -125,21 +125,6 @@ export class WalletsService {
     });
   }
 
-  /*
-        {
-          $set: {
-            default: {
-              _id: [
-                {
-                  case: id,
-                  then: true,
-                },
-              ],
-              default: false,
-            },
-          },
-        },*/
-
   async addBalance(
     id: string,
     updateWalletDto: UpdateWalletDto,
