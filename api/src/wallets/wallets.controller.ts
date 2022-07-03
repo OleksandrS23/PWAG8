@@ -52,6 +52,30 @@ export class WalletsController {
     return this.walletsService.create(createWalletDto, req);
   }
 
+  // Get own wallets
+  @ApiOkResponse({
+    description: 'OK',
+    type: Wallet,
+    isArray: true,
+  })
+  @ApiNotFoundResponse({
+    description: 'Not Found',
+  })
+  @ApiInternalServerErrorResponse({
+    description: 'Internal Server Error',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'Unique identifier of the User',
+  })
+  @UseGuards(AuthGuard('firebase-jwt'))
+  @Get('')
+  async findOwn(@Request() { user }) {
+    const wallet = await this.walletsService.findOwn(user);
+    if (!wallet) throw new NotFoundException();
+    return wallet;
+  }
+
   // Get the User wallets
   @ApiOkResponse({
     description: 'OK',
@@ -135,7 +159,7 @@ export class WalletsController {
     if (balance) {
       return this.walletsService.addBalance(id, updateWalletDto, req);
     }
-    return this.walletsService.update(id, updateWalletDto, req.user);
+    return this.walletsService.update(id, updateWalletDto, req);
   }
 
   //Delete a Wallet
