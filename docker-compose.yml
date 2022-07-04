@@ -28,6 +28,7 @@ services:
       replicas: 1
     depends_on:
       - cykel-database
+    command: sh -c "node ./seed/seed.js && npm run start:prod"
   cykel-frontend:
     hostname: cykel-frontend
     build:
