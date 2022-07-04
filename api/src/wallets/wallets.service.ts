@@ -60,11 +60,6 @@ export class WalletsService {
       );
     }
 
-    //Check if is an admin
-    if (u.userType !== 'Admin') {
-      throw new BadRequestException('The user is not an admin.');
-    }
-
     //1º - Validate if the user exists
     const userToGetWallet = await this.userService.findOne(u._id);
     if (!userToGetWallet) {
@@ -83,11 +78,6 @@ export class WalletsService {
       throw new NotFoundException(
         "The user which executes the request doesn't exists.",
       );
-    }
-
-    //Check if is an admin
-    if (u.userType !== 'Admin') {
-      throw new BadRequestException('The user is not an admin.');
     }
 
     //1º - Validate if the user exists
