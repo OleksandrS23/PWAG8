@@ -5,13 +5,13 @@ import * as ReactDOMServer from 'react-dom/server';
 import { useState } from "react";
 
 const containerStyle = {
-  height: '100%',
-  flexGrow: 5
+    height: '100%',
+    flexGrow: 5
 };
 
 const center = {
-  lat: 41.5518,
-  lng: -8.4229
+    lat: 41.5518,
+    lng: -8.4229
 };
 
 const options = {
@@ -28,10 +28,10 @@ function Maps(props) {
     //control the calls
     const { isLoaded } = useJsApiLoader({
         id: 'google-map-script',
-        googleMapsApiKey: "YOUR_GOOGLE_API_KEY"
+        googleMapsApiKey: process.env.API_KEY
     });
 
-    
+
     var infoWindow = isLoaded ? new window.google.maps.InfoWindow() : null;
     const [map, setMap] = useState(null);
     let poly = null;
@@ -42,7 +42,7 @@ function Maps(props) {
         const bounds = new window.google.maps.LatLngBounds(center);
         map.fitBounds(bounds);
 
-        if(props.polyline){
+        if (props.polyline) {
             //initialize a polyline
             poly = new window.google.maps.Polyline({
                 strokeColor: '#000',
@@ -53,12 +53,12 @@ function Maps(props) {
             poly.setMap(map)
             map.addListener("click", addLatLng);
         }
-        
+
         setMap(map);
     }, []);
 
     const onUnmount = React.useCallback(function callback(map) {
-        setMap(null)
+        //setMap(null)
     }, []);
 
     //Add Points in the map
@@ -73,7 +73,7 @@ function Maps(props) {
     }
 
     //Show info of the Area
-    function showInfo(event, areaInfo){
+    function showInfo(event, areaInfo) {
         infoWindow.close();
         // Since this polygon has only one path, we can call getPath() to return the
         // MVCArray of LatLngs.
@@ -88,24 +88,22 @@ function Maps(props) {
         infoWindow.open(map);
     }
 
-    return isLoaded ? (
-
-        <GoogleMap
-            mapContainerStyle={containerStyle}
-            options={options}
-            center={center}
-            onLoad={onLoad}
-            onUnmount={onUnmount}
-        >
-            { /* Child components, such as markers, info windows, etc. */ }
-
+    if (isLoaded)
+        return <>
             {props.areas != null ? (
                 props.drawAreas(props.areas, map, showInfo)
             ) : null}
-
-        </GoogleMap>
-        
-    ) : <>Nothing to Load</>
+            <GoogleMap
+                mapContainerStyle={containerStyle}
+                options={options}
+                center={center}
+                onLoad={onLoad}
+                onUnmount={onUnmount}
+            >
+            </GoogleMap>
+        </>
+    else
+        return <div style={{ minWidth: "100%" }}></div>
 }
 
 export default Maps;
