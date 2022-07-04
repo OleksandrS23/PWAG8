@@ -32,7 +32,7 @@ export class AuthService {
     if (user) {
       const info = new GetInfoDto();
       info._id = user._id;
-      info.admin = user.userType;
+      info.admin = user.userType === 'Admin';
       info.name = user.name;
       info.email = user.email;
       info.date = user.date;
