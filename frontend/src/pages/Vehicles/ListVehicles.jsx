@@ -30,7 +30,7 @@ function ListVehicles() {
         setPage(1);
     }, [pesquisa])
 
-    return <Row>
+    return <Row style={{ minWidth: "100%", padding: "1rem" }}>
         <Col>
             <Row>
                 <Form.Group className="mb-3">
@@ -46,7 +46,7 @@ function ListVehicles() {
                 </Form.Group>
 
                 {status === "loading" ? (
-                    <h1>A carregar</h1>
+                    <h3>A carregar</h3>
                 ) : status === "error" ? (
                     <span>Error: {error.message}</span>
                 ) :
