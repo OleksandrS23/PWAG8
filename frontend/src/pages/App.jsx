@@ -18,7 +18,7 @@ import UpdVehicle from './Vehicles/UpdVehicle';
 
 function App() {
     return <div style={{ display: "flex", flexDirection: "row" }}>
-        <Router>
+        <Router basename="/">
             <Header />
             <Menu />
             <Container fluid className="app-container">
