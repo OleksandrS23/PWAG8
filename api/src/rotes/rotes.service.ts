@@ -208,7 +208,7 @@ export class RotesService {
         Object.assign(filter, { user: filterRote.user });
       }
     } else {
-      Object.assign(filter, { user: u.id });
+      Object.assign(filter, { user: u._id });
     }
 
     if (filterRote.vehicle) {
@@ -406,7 +406,11 @@ export class RotesService {
     if (updated) {
       const createRote = new this.roteModel(rote);
       await createRote.save();
-      sendNotification(pushNotificationToken, "Cykel", "O que achou da viagem?");
+      sendNotification(
+        pushNotificationToken,
+        'Cykel',
+        'O que achou da viagem?',
+      );
       return true;
     } else {
       throw new BadRequestException('Something went wrong. We are sorry ;(');
