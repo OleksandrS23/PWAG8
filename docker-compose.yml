@@ -14,7 +14,7 @@ services:
     hostname: cykel-api
     build:
       context: ./api
-      dockerfile: ./Dockerfile
+      dockerfile: ./Dockerfile.prod
     environment:
       CONNECTION_STRING: mongodb://user:change-me@cykel-database:27017
       project_id: mei2022
@@ -32,7 +32,7 @@ services:
     hostname: cykel-frontend
     build:
       context: ./frontend
-      dockerfile: ./Dockerfile
+      dockerfile: ./Dockerfile.prod
     environment:
       REACT_APP_API_URL: http://localhost:3000/
       API_KEY: YOUR_GOOGLE_API_KEY
@@ -44,7 +44,7 @@ services:
     hostname: cykel-nginx
     build:
       context: ./nginx
-      dockerfile: ./Dockerfile
+      dockerfile: ./Dockerfile.prod
     depends_on:
       - cykel-frontend
     ports:

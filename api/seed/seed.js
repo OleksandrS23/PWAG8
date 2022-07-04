@@ -112,7 +112,7 @@ const seedDB = async () => {
         validDate: `${faker.random.numeric(2)}/${faker.random.numeric(2)}`,
         cvc: faker.random.numeric(3),
         user: userInserted._id,
-        value: faker.random.numeric(20),
+        value: faker.random.numeric(3),
         default: false,
       };
       wallets.push(wallet);
