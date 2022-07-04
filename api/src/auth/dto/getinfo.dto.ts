@@ -9,9 +9,9 @@ export class GetInfoDto {
 
   @ApiProperty({
     description: 'Type of User',
-    default: true,
+    default: 'Admin or User',
   })
-  admin: boolean;
+  admin: string;
 
   @ApiProperty({
     description: 'Name of User',
