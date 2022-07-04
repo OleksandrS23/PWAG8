@@ -57,13 +57,17 @@ const seedDB = async () => {
     const vehiclesData = [];
 
     for (a = 0; a < NUMBER_VEHICLES; a++) {
-      const coordinates = faker.address.nearbyGPSCoordinate([40.9547, -8.2707], 1, true);
+      const coordinates = faker.address.nearbyGPSCoordinate(
+        [40.9547, -8.2707],
+        1,
+        true,
+      );
       const vehicle = {
         nQuadro: faker.random.alphaNumeric(10),
         reservada: false,
         estado: 'Disponível',
         tempoReservada: faker.random.numeric(2),
-        tipo:vhtype._id,
+        tipo: vhtype._id,
         lastPosition: {
           type: 'Point',
           coordinates: coordinates.map((str) => {
@@ -73,7 +77,7 @@ const seedDB = async () => {
       };
       vehiclesData.push(vehicle);
     }
-      await Vehicle.insertMany(vehiclesData);
+    await Vehicle.insertMany(vehiclesData);
   }
   console.log('------------     Vehicles Inserted      ------------');
 
@@ -85,22 +89,21 @@ const seedDB = async () => {
 
   const userData = getUsers(NUMBER_USERS);
   for (const user of userData) {
-     const auth = getAuth();
-     const userFB = await createUserWithEmailAndPassword(
-       auth,
-       user.email,
-       user.password,
-     )
-       .then(async (userCredential) => {
-         const userfromFB = userCredential.user;
-         user.myHash = userfromFB.uid
-         return { token: token };
-       })
-       .catch((error) => {
-         const errorCode = error.code;
-         const errorMessage = error.message;
-         console.log(error.message)
-       });
+    const auth = getAuth();
+    const userFB = await createUserWithEmailAndPassword(
+      auth,
+      user.email,
+      user.password,
+    )
+      .then(async (userCredential) => {
+        const userfromFB = userCredential.user;
+        user.myHash = userfromFB.uid;
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        console.log(error.message);
+      });
 
     const userInserted = await User.create(user);
 
