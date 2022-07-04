@@ -10,18 +10,34 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateVehicleTypeDto = void 0;
+const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class CreateVehicleTypeDto {
 }
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Vehicle Type Name',
+        type: String,
+        default: 'Bicicleta Simples',
+    }),
     (0, class_validator_1.Length)(5, 20),
     __metadata("design:type", String)
 ], CreateVehicleTypeDto.prototype, "nome", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Vehicle Type Description',
+        type: String,
+        default: 'Bicicleta de 1 passageiro',
+    }),
     (0, class_validator_1.Length)(5, 50),
     __metadata("design:type", String)
 ], CreateVehicleTypeDto.prototype, "descricao", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Vehicle Type Cost',
+        type: Number,
+        default: 0.5,
+    }),
     (0, class_validator_1.Min)(0),
     __metadata("design:type", Number)
 ], CreateVehicleTypeDto.prototype, "valor", void 0);

@@ -4,7 +4,7 @@ import { AppModule } from './app.module';
 import * as firebase from 'firebase/app';
 import * as admin from 'firebase-admin';
 import { getMessaging } from "firebase-admin/messaging";
-var serviceAccount = require("../mei2022-ce47426a76b8.json");
+var serviceAccount = require("../serviceAccount.json");
 
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 

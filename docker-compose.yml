@@ -1,0 +1,52 @@
+version: '3.8'
+services:
+  cykel-database:
+    hostname: cykel-database
+    image: mongo:5.0
+    ports:
+      - 27017:27017
+    volumes:
+      - ~/apps/mongo:/data/db
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=cykel
+      - MONGO_INITDB_ROOT_PASSWORD=change-me
+  cykel-api:
+    hostname: cykel-api
+    build:
+      context: ./api
+      dockerfile: ./Dockerfile
+    environment:
+      CONNECTION_STRING: mongodb://user:change-me@cykel-database:27017
+      project_id: mei2022
+      apiKey: YOUR_GOOGLE_API_KEY
+      apiApp: 1:968065044781:web:15a1fffa0c7139687043a4
+      authDomain: mei2022.firebaseapp.com
+      storageBucket: mei2022.appspot.com
+      messagingSenderId: 968065044781
+      secret_key: -----BEGIN CERTIFICATE-----\nMIIDHDCCAgSgAwIBAgIIZidhqRyIyfAwDQYJKoZIhvcNAQEFBQAwMTEvMC0GA1UE\nAwwmc2VjdXJldG9rZW4uc3lzdGVtLmdzZXJ2aWNlYWNjb3VudC5jb20wHhcNMjIw\nNjIwMDkzODQ2WhcNMjIwNzA2MjE1MzQ2WjAxMS8wLQYDVQQDDCZzZWN1cmV0b2tl\nbi5zeXN0ZW0uZ3NlcnZpY2VhY2NvdW50LmNvbTCCASIwDQYJKoZIhvcNAQEBBQAD\nggEPADCCAQoCggEBAMpUosHCw9Cl6586OEJVRXVY8dzi+cdKmDoJHHS4IgcQAVKv\nWOwLiMAAZQilWHDArHFJ6KELxAE0oZy3W6rtJSzmk4itScW5SBqJ2azgfPjJV5+/\nkZxJkDbjG7zSu0HcE6897s26geuGe9A6AtKi1T0+b/Yr8zX7pYelBLjVbxbqQts2\n6z/OKMc0ZqYHBdJcaYmX+KnwgtmilPMAwqj9ePj6hyyOeJ35vUASyS8+LktNDqnc\nFiE0o1955QVXA6rwmyYt/1fnqAT+Nqa1U63iC1h8NEqj+hRrdpRT1njJxop5USwH\ncGhEraz83JbwLqUebxLN/ptFAjlLdK2TmQbUzZMCAwEAAaM4MDYwDAYDVR0TAQH/\nBAIwADAOBgNVHQ8BAf8EBAMCB4AwFgYDVR0lAQH/BAwwCgYIKwYBBQUHAwIwDQYJ\nKoZIhvcNAQEFBQADggEBADdGyQeNhxjUXJLuEAGhl8zDZgdJXtMkUVXh1lwWY07a\nKsdRlD/FSpIfZdmH0Buw6LPC8kMyYzQuN+HX3H9aGP3rbkYPblCMIppK5CEdDQoA\nicLx1ypy7qUhi7bSRwDr2Va+MHp3If9fezGTZA/to7cH1W56qUR4s7DDtzrT3TKU\nA/Dd0VqDwE8z1Gy/lUNhF1qkoi/bSZFJuUHmnnX/TdTdPCgntQqSGj2xOKQrjFMZ\n+AGLRM4D0MLCzWT3bZ603TrmhTtr4JSnK9Miv89ULwhqXt7lVoWzyF8XXGFTdeDi\n3HUf3iyhe/GTFoKwD7DxPrivcHcuesrwjzfQAKnKIlc=\n-----END CERTIFICATE-----\n
+    deploy:
+      replicas: 1
+    depends_on:
+      - cykel-database
+  cykel-frontend:
+    hostname: cykel-frontend
+    build:
+      context: ./frontend
+      dockerfile: ./Dockerfile
+    environment:
+      REACT_APP_API_URL: http://localhost:3000/
+      API_KEY: YOUR_GOOGLE_API_KEY
+    deploy:
+      replicas: 1
+    depends_on:
+      - cykel-api
+  cykel-nginx:
+    hostname: cykel-nginx
+    build:
+      context: ./nginx
+      dockerfile: ./Dockerfile
+    depends_on:
+      - cykel-frontend
+    ports:
+      - '80:80'
+      - '3000:3000'

@@ -19,6 +19,8 @@ const create_vehicleType_dto_1 = require("./dto/create-vehicleType.dto");
 const update_vehicleType_dto_1 = require("./dto/update-vehicleType.dto");
 const parse_object_id_pipe_1 = require("../utils/parse-object-id.pipe");
 const passport_1 = require("@nestjs/passport");
+const swagger_1 = require("@nestjs/swagger");
+const vehicleType_schema_1 = require("./schema/vehicleType.schema");
 let VehicleTypeController = class VehicleTypeController {
     constructor(vehicleTypeService) {
         this.vehicleTypeService = vehicleTypeService;
@@ -40,6 +42,17 @@ let VehicleTypeController = class VehicleTypeController {
     }
 };
 __decorate([
+    (0, swagger_1.ApiCreatedResponse)({
+        description: 'Created',
+        type: vehicleType_schema_1.VehicleType,
+        isArray: false,
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiBody)({
+        type: create_vehicleType_dto_1.CreateVehicleTypeDto,
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
@@ -49,6 +62,14 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehicleTypeController.prototype, "create", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: vehicleType_schema_1.VehicleType,
+        isArray: true,
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)(),
     __metadata("design:type", Function),
@@ -56,6 +77,20 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehicleTypeController.prototype, "findAll", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: vehicleType_schema_1.VehicleType,
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the Vehicle Type',
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -64,6 +99,23 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehicleTypeController.prototype, "findOne", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: vehicleType_schema_1.VehicleType,
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the Vehicle Type',
+    }),
+    (0, swagger_1.ApiBody)({
+        type: create_vehicleType_dto_1.CreateVehicleTypeDto,
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Patch)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -74,6 +126,19 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehicleTypeController.prototype, "update", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the Vehicle Type',
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Delete)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -83,6 +148,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehicleTypeController.prototype, "remove", null);
 VehicleTypeController = __decorate([
+    (0, swagger_1.ApiTags)('vehicleType'),
     (0, common_1.Controller)('vehicleType'),
     __metadata("design:paramtypes", [vehicleType_service_1.VehicleTypeService])
 ], VehicleTypeController);

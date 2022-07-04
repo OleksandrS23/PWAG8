@@ -4,7 +4,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { CreateAreaDto } from './dto/create-area.dto';
 import { Area } from './schemas/area.schema';
 import { UpdateAreaDto } from './dto/update-area.dto';
-import { Location } from 'src/utils/location.schema';
+import { Location } from '../utils/location.schema';
 
 @Injectable()
 export class AreaService {

@@ -17,6 +17,9 @@ const common_1 = require("@nestjs/common");
 const positions_service_1 = require("./positions.service");
 const create_position_dto_1 = require("./dto/create-position.dto");
 const passport_1 = require("@nestjs/passport");
+const rote_schema_1 = require("../rotes/schema/rote.schema");
+const swagger_1 = require("@nestjs/swagger");
+const location_dto_1 = require("./dto/location.dto");
 let PositionsController = class PositionsController {
     constructor(positionsService) {
         this.positionsService = positionsService;
@@ -29,6 +32,20 @@ let PositionsController = class PositionsController {
     }
 };
 __decorate([
+    (0, swagger_1.ApiCreatedResponse)({
+        description: 'Created',
+        type: rote_schema_1.Rote,
+        isArray: false,
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiBody)({
+        type: create_position_dto_1.CreatePositionDto,
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
@@ -38,6 +55,22 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], PositionsController.prototype, "create", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: location_dto_1.LocationsRoteDTO,
+        isArray: false,
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiQuery)({
+        name: 'rote',
+        description: 'Unique identifier of the Route',
+        type: String,
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)(),
     __param(0, (0, common_1.Query)('rote')),
@@ -47,6 +80,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], PositionsController.prototype, "findAll", null);
 PositionsController = __decorate([
+    (0, swagger_1.ApiTags)('positions'),
     (0, common_1.Controller)('positions'),
     __metadata("design:paramtypes", [positions_service_1.PositionsService])
 ], PositionsController);

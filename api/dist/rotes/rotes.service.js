@@ -68,8 +68,8 @@ let RotesService = class RotesService {
             initialDateRote: initDate,
             finalDateRote: null,
             cost: vehicle.tipo.valor,
-            distance: createRotesDto.distance,
-            duration: createRotesDto.duration,
+            distance: 0,
+            duration: 0,
             finish_flag: createRotesDto.finish_flag,
             user: u,
             vehicle: vehicle,
@@ -193,6 +193,7 @@ let RotesService = class RotesService {
             path: 'vehicle',
             populate: { path: 'tipo' },
         })
+            .sort({ initialDateRote: -1 })
             .skip((page - 1) * perPage)
             .limit(perPage);
         return results;
@@ -261,6 +262,8 @@ let RotesService = class RotesService {
                     month: 1,
                     day: 1,
                     cost: 1,
+                    duration: 1,
+                    distance: 1,
                     finish_flag: 1,
                     finalDateRote: 1,
                     initialDateRote: 1,

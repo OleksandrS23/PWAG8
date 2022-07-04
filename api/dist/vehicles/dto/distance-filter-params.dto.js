@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DistanceFilterParamsDto = void 0;
+const swagger_1 = require("@nestjs/swagger");
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 class DistanceFilterParamsDto {
@@ -18,6 +19,11 @@ class DistanceFilterParamsDto {
     }
 }
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Latitude',
+        type: Number,
+        default: 10,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_transformer_1.Type)(() => Number),
     (0, class_validator_1.IsNumber)(),
@@ -26,6 +32,11 @@ __decorate([
     __metadata("design:type", Number)
 ], DistanceFilterParamsDto.prototype, "latitude", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Longitude',
+        type: Number,
+        default: 10,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_transformer_1.Type)(() => Number),
     (0, class_validator_1.IsNumber)(),
@@ -34,6 +45,11 @@ __decorate([
     __metadata("design:type", Number)
 ], DistanceFilterParamsDto.prototype, "longitude", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Max Distance',
+        type: Number,
+        default: 10,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_transformer_1.Type)(() => Number),
     (0, class_validator_1.IsNumber)(),

@@ -6,7 +6,7 @@ import { UpdateWalletDto } from './dto/update-wallet.dto';
 import { Wallet } from './schemas/wallet.schema';
 import { ParseObjectIdPipe } from '../utils/parse-object-id.pipe';
 import { NotFoundException } from '@nestjs/common';
-import { UsersService } from 'src/users/users.service';
+import { UsersService } from '../users/users.service';
 
 @Injectable()
 export class WalletsService {

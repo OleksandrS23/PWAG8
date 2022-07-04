@@ -10,8 +10,8 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
-import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
-import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
+import { PaginationParamsDto } from '../utils/pagination/pagination-params.dto';
+import { ParseObjectIdPipe } from '../utils/parse-object-id.pipe';
 import { AreaService } from './areas.service';
 import { CreateAreaDto } from './dto/create-area.dto';
 import { UpdateAreaDto } from './dto/update-area.dto';

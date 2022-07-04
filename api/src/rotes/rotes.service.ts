@@ -13,14 +13,14 @@ import { UpdateRoteDto } from './dto/update-rote.dto';
 
 import { Rote, Rote as RoteSch } from './schema/rote.schema';
 import { UsersService } from './../users/users.service';
-import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
-import { VehiclesService } from 'src/vehicles/vehicles.service';
+import { ParseObjectIdPipe } from '../utils/parse-object-id.pipe';
+import { VehiclesService } from '../vehicles/vehicles.service';
 import { FilterRoteDto } from './dto/filters-rote.dto';
-import { PositionsService } from 'src/positions/positions.service';
-import { CreatePositionDto } from 'src/positions/dto/create-position.dto';
+import { PositionsService } from '../positions/positions.service';
+import { CreatePositionDto } from '../positions/dto/create-position.dto';
 import { getDistance } from 'geolib';
-import { UpdateVehiclesDto } from 'src/vehicles/dto/update-vehicles.dto';
-import { sendNotification } from 'src/utils/pushNotifications';
+import { UpdateVehiclesDto } from '../vehicles/dto/update-vehicles.dto';
+import { sendNotification } from '../utils/pushNotifications';
 
 @Injectable()
 export class RotesService {

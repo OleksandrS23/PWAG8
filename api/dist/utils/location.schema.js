@@ -10,16 +10,25 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Location = void 0;
+const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class Location {
 }
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Type of Coordinate',
+        default: 'Point',
+    }),
     (0, class_validator_1.IsDefined)(),
     (0, class_validator_1.IsNotEmpty)(),
     (0, class_validator_1.IsIn)(['Point']),
     __metadata("design:type", String)
 ], Location.prototype, "type", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Coordinates',
+        default: [1, 2],
+    }),
     (0, class_validator_1.IsDefined)(),
     (0, class_validator_1.IsNotEmpty)(),
     (0, class_validator_1.IsArray)(),

@@ -11,18 +11,34 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.VehicleTypeSchema = exports.VehicleType = void 0;
 const mongoose_1 = require("@nestjs/mongoose");
+const swagger_1 = require("@nestjs/swagger");
 const mongoose_2 = require("mongoose");
 let VehicleType = class VehicleType extends mongoose_2.Document {
 };
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Vehicle Type Name',
+        type: String,
+        default: 'Bicicleta Simples',
+    }),
     (0, mongoose_1.Prop)(),
     __metadata("design:type", String)
 ], VehicleType.prototype, "nome", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Vehicle Type Description',
+        type: String,
+        default: 'Bicicleta de 1 passageiro',
+    }),
     (0, mongoose_1.Prop)(),
     __metadata("design:type", String)
 ], VehicleType.prototype, "descricao", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Vehicle Type Cost',
+        type: Number,
+        default: 0.5,
+    }),
     (0, mongoose_1.Prop)(),
     __metadata("design:type", Number)
 ], VehicleType.prototype, "valor", void 0);

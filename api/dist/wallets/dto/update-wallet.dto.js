@@ -10,20 +10,36 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.UpdateWalletDto = void 0;
+const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class UpdateWalletDto {
 }
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Wallet Name',
+        type: String,
+        default: 'Wallet',
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.Length)(4, 150),
     __metadata("design:type", String)
 ], UpdateWalletDto.prototype, "name", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Wallet Value',
+        type: Number,
+        default: 1,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.Length)(0, 150),
     __metadata("design:type", String)
 ], UpdateWalletDto.prototype, "value", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Is the Default Wallet',
+        type: Boolean,
+        default: true,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsBoolean)(),
     __metadata("design:type", Boolean)

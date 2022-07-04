@@ -1,8 +1,8 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { ApiProperty } from '@nestjs/swagger';
 import mongoose, { Document, Types } from 'mongoose';
-import { User, UserSchema } from 'src/users/schemas/user.schema';
-import { Vehicle } from 'src/vehicles/schema/vehicles.schema';
+import { User, UserSchema } from '../../users/schemas/user.schema';
+import { Vehicle } from '../../vehicles/schema/vehicles.schema';
 
 @Schema({ timestamps: true })
 export class Rote extends Document {

@@ -13,9 +13,15 @@ exports.UpdateRoteDto = void 0;
 const mapped_types_1 = require("@nestjs/mapped-types");
 const create_rote_dto_1 = require("./create-rote.dto");
 const class_validator_1 = require("class-validator");
+const swagger_1 = require("@nestjs/swagger");
 class UpdateRoteDto extends (0, mapped_types_1.PartialType)(create_rote_dto_1.CreateRoteDto) {
 }
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Finish Flag, indicates if the route is to closed or not.',
+        type: Boolean,
+        default: false,
+    }),
     (0, class_validator_1.IsBoolean)(),
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", Boolean)

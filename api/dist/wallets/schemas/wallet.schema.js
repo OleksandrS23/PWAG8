@@ -11,27 +11,52 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WalletSchema = exports.Wallet = void 0;
 const mongoose_1 = require("@nestjs/mongoose");
+const swagger_1 = require("@nestjs/swagger");
 const mongoose_2 = require("mongoose");
 const user_schema_1 = require("../../users/schemas/user.schema");
 let Wallet = class Wallet extends mongoose_2.Document {
 };
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Wallet Name',
+        type: String,
+        default: 'Wallet',
+    }),
     (0, mongoose_1.Prop)(),
     __metadata("design:type", String)
 ], Wallet.prototype, "name", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Wallet Card Number',
+        type: Number,
+        default: 1239091247123,
+    }),
     (0, mongoose_1.Prop)(),
     __metadata("design:type", Number)
 ], Wallet.prototype, "cardNumber", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Card Valid Date',
+        type: String,
+        default: '02/04',
+    }),
     (0, mongoose_1.Prop)(),
     __metadata("design:type", String)
 ], Wallet.prototype, "validDate", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Card Code',
+        type: Number,
+        default: 123,
+    }),
     (0, mongoose_1.Prop)(),
     __metadata("design:type", Number)
 ], Wallet.prototype, "cvc", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'User Wallet',
+        type: user_schema_1.User,
+    }),
     (0, mongoose_1.Prop)({
         type: mongoose_2.default.Schema.Types.ObjectId,
         ref: user_schema_1.User.name,
@@ -39,10 +64,20 @@ __decorate([
     __metadata("design:type", user_schema_1.User)
 ], Wallet.prototype, "user", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Wallet Value',
+        type: Number,
+        default: 1,
+    }),
     (0, mongoose_1.Prop)(),
     __metadata("design:type", Number)
 ], Wallet.prototype, "value", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Is the Default Wallet',
+        type: Boolean,
+        default: true,
+    }),
     (0, mongoose_1.Prop)({ default: false }),
     __metadata("design:type", Boolean)
 ], Wallet.prototype, "default", void 0);

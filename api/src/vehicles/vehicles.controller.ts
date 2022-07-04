@@ -15,10 +15,10 @@ import { VehiclesService } from './vehicles.service';
 import { CreateVehiclesDto } from './dto/create-vehicles.dto';
 import { UpdateVehiclesDto } from './dto/update-vehicles.dto';
 import { DistanceFilterParamsDto } from './dto/distance-filter-params.dto';
-import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
-import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
+import { PaginationParamsDto } from '../utils/pagination/pagination-params.dto';
+import { ParseObjectIdPipe } from '../utils/parse-object-id.pipe';
 import { AuthGuard } from '@nestjs/passport';
-import { SocketService } from 'src/websocket/socket.service';
+import { SocketService } from '../websocket/socket.service';
 import {
   ApiBody,
   ApiCreatedResponse,
@@ -33,7 +33,7 @@ import { Vehicle } from './schema/vehicles.schema';
 import {
   VehicleStatistics,
   WeekStatistics,
-} from 'src/rotes/dto/statistics.dto';
+} from '../rotes/dto/statistics.dto';
 
 @ApiTags('vehicles')
 @Controller('vehicles')

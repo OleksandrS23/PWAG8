@@ -14,7 +14,7 @@ import {
 import { VehicleTypeService } from './vehicleType.service';
 import { CreateVehicleTypeDto } from './dto/create-vehicleType.dto';
 import { UpdateVehicleTypeDto } from './dto/update-vehicleType.dto';
-import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
+import { ParseObjectIdPipe } from '../utils/parse-object-id.pipe';
 import { AuthGuard } from '@nestjs/passport';
 import {
   ApiBody,

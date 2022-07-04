@@ -34,6 +34,15 @@ let PositionsService = class PositionsService {
         const parseObject = new parse_object_id_pipe_1.ParseObjectIdPipe();
         const u = await this.userService.findByHash(user.id);
         const r = await this.roteService.findOne(parseObject.transform(createPositionDto.rote), user);
+        if (r.cost) {
+            r.cost = 0;
+        }
+        if (r.distance) {
+            r.distance = 0;
+        }
+        if (r.duration) {
+            r.duration = 0;
+        }
         let cost = r.cost;
         let distance = r.distance;
         let duration = r.duration;
@@ -50,6 +59,9 @@ let PositionsService = class PositionsService {
         }
         const createPosition = new this.positionModel(createPositionDto);
         await createPosition.save();
+        r.cost = cost;
+        r.distance = distance;
+        r.duration = duration;
         return await this.roteService.updateRouteForPosition(r);
     }
     async findAllPositionsFromOneRote(rote, user) {

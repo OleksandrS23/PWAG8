@@ -12,5 +12,5 @@ export declare class Area extends Document {
     color: string;
     polygon: Polygon;
 }
-export declare const AreaSchema: mongoose.Schema<Area, mongoose.Model<Area, any, any, any>, {}, {}>;
+export declare const AreaSchema: mongoose.Schema<Area, mongoose.Model<Area, any, any, any, any>, {}, {}, any, {}, "type", Area>;
 export {};

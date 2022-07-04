@@ -8,7 +8,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import mongoose from 'mongoose';
-import { Location } from 'src/utils/location.schema';
+import { Location } from '../../utils/location.schema';
 
 export class CreateVehiclesDto {
   @ApiProperty({

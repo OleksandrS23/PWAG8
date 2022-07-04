@@ -43,6 +43,20 @@ let WalletsService = class WalletsService {
     async findOne(id) {
         return this.walletModel.findById(id).populate('user');
     }
+    async findOwn(user) {
+        const u = await this.userService.findByHash(user.id);
+        if (!u) {
+            throw new common_2.NotFoundException("The user which executes the request doesn't exists.");
+        }
+        if (u.userType !== 'Admin') {
+            throw new common_1.BadRequestException('The user is not an admin.');
+        }
+        const userToGetWallet = await this.userService.findOne(u._id);
+        if (!userToGetWallet) {
+            throw new common_2.NotFoundException("The user which you request the wallet doesn't exists.");
+        }
+        return this.walletModel.find({ user: userToGetWallet._id });
+    }
     async findByUser(id, req) {
         const u = await this.userService.findByHash(req.user.id);
         if (!u) {
@@ -58,7 +72,7 @@ let WalletsService = class WalletsService {
         return this.walletModel.find({ user: userToGetWallet._id });
     }
     async update(id, updateWalletDto, req) {
-        const u = await this.userService.findByHash(req.userId);
+        const u = await this.userService.findByHash(req.user.id);
         if (!u) {
             throw new common_2.NotFoundException("The user doesn't exists.");
         }

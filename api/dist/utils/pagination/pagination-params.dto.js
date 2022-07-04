@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.PaginationParamsDto = void 0;
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
+const swagger_1 = require("@nestjs/swagger");
 class PaginationParamsDto {
     constructor() {
         this.page = 1;
@@ -19,6 +20,11 @@ class PaginationParamsDto {
     }
 }
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Page of the search',
+        type: Number,
+        default: 1,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_transformer_1.Type)(() => Number),
     (0, class_validator_1.IsNumber)(),
@@ -26,6 +32,11 @@ __decorate([
     __metadata("design:type", Number)
 ], PaginationParamsDto.prototype, "page", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Return number of elements in the Page',
+        type: Number,
+        default: 20,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_transformer_1.Type)(() => Number),
     (0, class_validator_1.IsNumber)(),
@@ -34,6 +45,11 @@ __decorate([
     __metadata("design:type", Number)
 ], PaginationParamsDto.prototype, "perPage", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Identifier of the Vehicle',
+        type: String,
+        default: 'ASD-1234',
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_transformer_1.Type)(() => String),
     (0, class_validator_1.IsString)(),

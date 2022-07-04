@@ -19,6 +19,8 @@ const create_user_dto_1 = require("./dto/create-user.dto");
 const update_user_dto_1 = require("./dto/update-user.dto");
 const parse_object_id_pipe_1 = require("../utils/parse-object-id.pipe");
 const passport_1 = require("@nestjs/passport");
+const swagger_1 = require("@nestjs/swagger");
+const user_schema_1 = require("./schemas/user.schema");
 let UsersController = class UsersController {
     constructor(usersService) {
         this.usersService = usersService;
@@ -44,6 +46,15 @@ let UsersController = class UsersController {
     }
 };
 __decorate([
+    (0, swagger_1.ApiCreatedResponse)({
+        description: 'Created',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiBody)({
+        type: create_user_dto_1.CreateUserDto,
+    }),
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
@@ -51,6 +62,14 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], UsersController.prototype, "create", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: user_schema_1.User,
+        isArray: true,
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)(),
     __metadata("design:type", Function),
@@ -58,6 +77,20 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], UsersController.prototype, "findAll", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: user_schema_1.User,
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the User',
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -67,6 +100,23 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], UsersController.prototype, "findOne", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: user_schema_1.User,
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the User',
+    }),
+    (0, swagger_1.ApiBody)({
+        type: update_user_dto_1.UpdateUserDto,
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Patch)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -77,6 +127,23 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], UsersController.prototype, "update", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: user_schema_1.User,
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the User',
+    }),
+    (0, swagger_1.ApiBody)({
+        type: update_user_dto_1.UpdateUserDto,
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Patch)(),
     __param(0, (0, common_1.Body)()),
@@ -86,6 +153,19 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], UsersController.prototype, "updateProfile", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the User',
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Delete)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -94,6 +174,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], UsersController.prototype, "remove", null);
 UsersController = __decorate([
+    (0, swagger_1.ApiTags)('users'),
     (0, common_1.Controller)('users'),
     __metadata("design:paramtypes", [users_service_1.UsersService])
 ], UsersController);

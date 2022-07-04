@@ -14,10 +14,10 @@ import {
 import { RotesService } from './rotes.service';
 import { CreateRoteDto } from './dto/create-rote.dto';
 import { UpdateRoteDto } from './dto/update-rote.dto';
-import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
-import { PaginationParamsDto } from 'src/utils/pagination/pagination-params.dto';
+import { ParseObjectIdPipe } from '../utils/parse-object-id.pipe';
+import { PaginationParamsDto } from '../utils/pagination/pagination-params.dto';
 import { FilterRoteDto } from './dto/filters-rote.dto';
-import { CreatePositionDto } from 'src/positions/dto/create-position.dto';
+import { CreatePositionDto } from '../positions/dto/create-position.dto';
 import { AuthGuard } from '@nestjs/passport';
 import {
   ApiTags,

@@ -11,13 +11,22 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.UserLoginDto = void 0;
 const class_validator_1 = require("class-validator");
+const swagger_1 = require("@nestjs/swagger");
 class UserLoginDto {
 }
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Account Email',
+        default: 'test@test.com',
+    }),
     (0, class_validator_1.Matches)(/^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$/),
     __metadata("design:type", String)
 ], UserLoginDto.prototype, "email", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Account Password',
+        default: '*******',
+    }),
     (0, class_validator_1.Length)(6, 150),
     __metadata("design:type", String)
 ], UserLoginDto.prototype, "password", void 0);

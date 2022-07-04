@@ -22,6 +22,9 @@ const pagination_params_dto_1 = require("../utils/pagination/pagination-params.d
 const parse_object_id_pipe_1 = require("../utils/parse-object-id.pipe");
 const passport_1 = require("@nestjs/passport");
 const socket_service_1 = require("../websocket/socket.service");
+const swagger_1 = require("@nestjs/swagger");
+const vehicles_schema_1 = require("./schema/vehicles.schema");
+const statistics_dto_1 = require("../rotes/dto/statistics.dto");
 let VehiclesController = class VehiclesController {
     constructor(vehicleService, socket) {
         this.vehicleService = vehicleService;
@@ -61,6 +64,17 @@ let VehiclesController = class VehiclesController {
     }
 };
 __decorate([
+    (0, swagger_1.ApiCreatedResponse)({
+        description: 'Created',
+        type: vehicles_schema_1.Vehicle,
+        isArray: false,
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiBody)({
+        type: create_vehicles_dto_1.CreateVehiclesDto,
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
@@ -70,6 +84,20 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehiclesController.prototype, "create", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: vehicles_schema_1.Vehicle,
+        isArray: true,
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiQuery)({ name: 'page', type: Number }),
+    (0, swagger_1.ApiQuery)({ name: 'perPage', type: Number }),
+    (0, swagger_1.ApiQuery)({ name: 'nQuadro', type: String }),
+    (0, swagger_1.ApiQuery)({ name: 'latitude', type: Number }),
+    (0, swagger_1.ApiQuery)({ name: 'longitude', type: Number }),
+    (0, swagger_1.ApiQuery)({ name: 'maxDistance', type: Number }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)(),
     __param(0, (0, common_1.Query)()),
@@ -80,6 +108,17 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehiclesController.prototype, "findAll", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: vehicles_schema_1.Vehicle,
+        isArray: true,
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiQuery)({ name: 'latitude', type: Number }),
+    (0, swagger_1.ApiQuery)({ name: 'longitude', type: Number }),
+    (0, swagger_1.ApiQuery)({ name: 'maxDistance', type: Number }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)('range'),
     __param(0, (0, common_1.Query)()),
@@ -88,6 +127,18 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehiclesController.prototype, "getVehiclesPerArea", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: statistics_dto_1.VehicleStatistics,
+        isArray: true,
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'type',
+        description: 'Identifier of the statistic',
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)('statistics/:type'),
     __param(0, (0, common_1.Param)('type')),
@@ -96,6 +147,20 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], VehiclesController.prototype, "findWeek", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: vehicles_schema_1.Vehicle,
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the Vehicle',
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -104,6 +169,23 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehiclesController.prototype, "findOne", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: vehicles_schema_1.Vehicle,
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the Vehicle',
+    }),
+    (0, swagger_1.ApiBody)({
+        type: update_vehicles_dto_1.UpdateVehiclesDto,
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Patch)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -114,6 +196,19 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehiclesController.prototype, "update", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the Vehicle',
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Delete)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -123,6 +218,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], VehiclesController.prototype, "remove", null);
 VehiclesController = __decorate([
+    (0, swagger_1.ApiTags)('vehicles'),
     (0, common_1.Controller)('vehicles'),
     __metadata("design:paramtypes", [vehicles_service_1.VehiclesService,
         socket_service_1.SocketService])

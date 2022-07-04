@@ -19,12 +19,20 @@ const create_wallet_dto_1 = require("./dto/create-wallet.dto");
 const update_wallet_dto_1 = require("./dto/update-wallet.dto");
 const parse_object_id_pipe_1 = require("../utils/parse-object-id.pipe");
 const passport_1 = require("@nestjs/passport");
+const swagger_1 = require("@nestjs/swagger");
+const wallet_schema_1 = require("./schemas/wallet.schema");
 let WalletsController = class WalletsController {
     constructor(walletsService) {
         this.walletsService = walletsService;
     }
     create(createWalletDto, req) {
         return this.walletsService.create(createWalletDto, req);
+    }
+    async findOwn({ user }) {
+        const wallet = await this.walletsService.findOwn(user);
+        if (!wallet)
+            throw new common_1.NotFoundException();
+        return wallet;
     }
     async findOneByUser(id, req) {
         const wallet = await this.walletsService.findByUser(id, req);
@@ -42,13 +50,24 @@ let WalletsController = class WalletsController {
         if (balance) {
             return this.walletsService.addBalance(id, updateWalletDto, req);
         }
-        return this.walletsService.update(id, updateWalletDto, req.user);
+        return this.walletsService.update(id, updateWalletDto, req);
     }
     remove(id, { user }) {
         return this.walletsService.remove(id, user);
     }
 };
 __decorate([
+    (0, swagger_1.ApiCreatedResponse)({
+        description: 'Created',
+        type: wallet_schema_1.Wallet,
+        isArray: false,
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiBody)({
+        type: create_wallet_dto_1.CreateWalletDto,
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
@@ -58,6 +77,44 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], WalletsController.prototype, "create", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: wallet_schema_1.Wallet,
+        isArray: true,
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the User',
+    }),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
+    (0, common_1.Get)(),
+    __param(0, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], WalletsController.prototype, "findOwn", null);
+__decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: wallet_schema_1.Wallet,
+        isArray: true,
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the User',
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)('user/:id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -67,6 +124,20 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], WalletsController.prototype, "findOneByUser", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: wallet_schema_1.Wallet,
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the Wallet',
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -75,6 +146,26 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], WalletsController.prototype, "findOne", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'Ok',
+        type: wallet_schema_1.Wallet,
+        isArray: false,
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiQuery)({
+        name: 'balance',
+        type: Boolean,
+        description: 'If you want update the value of the wallet, you must use this query parameter.',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Identifier of the Wallet',
+    }),
+    (0, swagger_1.ApiBody)({
+        type: update_wallet_dto_1.UpdateWalletDto,
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Patch)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -86,6 +177,20 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], WalletsController.prototype, "update", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: wallet_schema_1.Wallet,
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the Wallet',
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Delete)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -95,6 +200,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], WalletsController.prototype, "remove", null);
 WalletsController = __decorate([
+    (0, swagger_1.ApiTags)('wallets'),
     (0, common_1.Controller)('wallets'),
     __metadata("design:paramtypes", [wallets_service_1.WalletsService])
 ], WalletsController);

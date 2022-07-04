@@ -9,8 +9,8 @@ import { InjectModel } from '@nestjs/mongoose';
 import { CreateVehiclesDto } from './dto/create-vehicles.dto';
 import { UpdateVehiclesDto } from './dto/update-vehicles.dto';
 import { Vehicle } from './schema/vehicles.schema';
-import { UsersService } from 'src/users/users.service';
-import { SocketService } from 'src/websocket/socket.service';
+import { UsersService } from '../users/users.service';
+import { SocketService } from '../websocket/socket.service';
 
 @Injectable()
 export class VehiclesService {

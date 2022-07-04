@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsOptional } from 'class-validator';
-import { VehicleType } from 'src/vehicleType/schema/vehicleType.schema';
+import { VehicleType } from '../../vehicleType/schema/vehicleType.schema';
 
 export class WeekStatistics {
   @ApiProperty({

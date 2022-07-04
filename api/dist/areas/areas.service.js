@@ -57,11 +57,20 @@ let AreaService = class AreaService {
         return 0;
     }
     async findOne(id) {
-        const area = this.areaModel.findById(id);
-        if (!area) {
-            throw new common_1.NotFoundException("The Area doesn't exist's. Pleasy, choose a valid area");
+        try {
+            const area = await this.areaModel
+                .findById(id, function (res) {
+                return res;
+            })
+                .clone();
+            if (!area) {
+                throw new common_1.NotFoundException();
+            }
+            return area;
         }
-        return area;
+        catch (e) {
+            throw e;
+        }
     }
     async update(id, updateAreaDto) {
         const area = await this.areaModel.findById(id);

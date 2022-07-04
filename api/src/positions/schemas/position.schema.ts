@@ -1,8 +1,8 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { ApiProperty } from '@nestjs/swagger';
 import mongoose, { Document, Types } from 'mongoose';
-import { Rote } from 'src/rotes/schema/rote.schema';
-import { Location } from 'src/utils/location.schema';
+import { Rote } from '../../rotes/schema/rote.schema';
+import { Location } from '../../utils/location.schema';
 
 @Schema({ timestamps: true })
 export class Position extends Document {

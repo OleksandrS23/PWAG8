@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateVehiclesDto = void 0;
+const swagger_1 = require("@nestjs/swagger");
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 const mongoose_1 = require("mongoose");
@@ -20,21 +21,40 @@ class CreateVehiclesDto {
     }
 }
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Visual Identifier of the Vehicle',
+        type: String,
+        default: 'ADF-12312',
+    }),
     (0, class_validator_1.Length)(5, 20),
     __metadata("design:type", String)
 ], CreateVehiclesDto.prototype, "nQuadro", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Vehicle Type Identifier',
+        type: String,
+        default: '62a26d0ab97bef4ae039946d',
+    }),
     (0, class_validator_1.IsNotEmpty)(),
     (0, class_transformer_1.Transform)(({ value }) => new mongoose_1.default.Types.ObjectId(value)),
     __metadata("design:type", mongoose_1.default.Types.ObjectId)
 ], CreateVehiclesDto.prototype, "tipo", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Last Position of the Vehicle',
+        type: location_schema_1.Location,
+    }),
     (0, class_transformer_1.Transform)(({ value }) => value || { type: 'Point', coordinates: [0, 0] }),
     (0, class_validator_1.ValidateNested)(),
     (0, class_transformer_1.Type)((t) => location_schema_1.Location),
     __metadata("design:type", location_schema_1.Location)
 ], CreateVehiclesDto.prototype, "lastPosition", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'State of the Vehicle',
+        type: String,
+        default: 'Disponível',
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsIn)(['Disponível', 'Ocupada', 'Avariada']),
     __metadata("design:type", String)

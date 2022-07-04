@@ -2,13 +2,13 @@ import { Injectable } from '@nestjs/common';
 import { CreatePositionDto } from './dto/create-position.dto';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { RotesService } from 'src/rotes/rotes.service';
-import { ParseObjectIdPipe } from 'src/utils/parse-object-id.pipe';
+import { RotesService } from '../rotes/rotes.service';
+import { ParseObjectIdPipe } from '../utils/parse-object-id.pipe';
 import { Position } from './schemas/position.schema';
-import { AreaService } from 'src/areas/areas.service';
+import { AreaService } from '../areas/areas.service';
 import { getDistanceBetweenPoints } from 'get-distance-between-points';
-import { UsersService } from 'src/users/users.service';
-import { Rote } from 'src/rotes/schema/rote.schema';
+import { UsersService } from '../users/users.service';
+import { Rote } from '../rotes/schema/rote.schema';
 
 const _ = require('lodash');
 

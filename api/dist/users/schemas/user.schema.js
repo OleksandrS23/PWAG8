@@ -11,6 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.UserSchema = exports.User = exports.userType = void 0;
 const mongoose_1 = require("@nestjs/mongoose");
+const swagger_1 = require("@nestjs/swagger");
 const mongoose_2 = require("mongoose");
 var userType;
 (function (userType) {
@@ -20,26 +21,56 @@ var userType;
 let User = class User extends mongoose_2.Document {
 };
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Email of the User',
+        type: String,
+        default: 'test@test.com',
+    }),
     (0, mongoose_1.Prop)({ unique: true }),
     __metadata("design:type", String)
 ], User.prototype, "email", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Birthday Date',
+        type: String,
+        default: '1995-05-28',
+    }),
     (0, mongoose_1.Prop)(),
     __metadata("design:type", Date)
 ], User.prototype, "date", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Name User',
+        type: String,
+        default: 'User Name',
+    }),
     (0, mongoose_1.Prop)(),
     __metadata("design:type", String)
 ], User.prototype, "name", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Password',
+        type: String,
+        default: 'XYZ',
+    }),
     (0, mongoose_1.Prop)(),
     __metadata("design:type", String)
 ], User.prototype, "password", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'User Type',
+        type: String,
+        default: 'Admin',
+    }),
     (0, mongoose_1.Prop)(),
     __metadata("design:type", String)
 ], User.prototype, "userType", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Unique identifier of the User in Firebase',
+        type: String,
+        default: 'asdawer212343fqe',
+    }),
     (0, mongoose_1.Prop)(),
     __metadata("design:type", String)
 ], User.prototype, "myHash", void 0);

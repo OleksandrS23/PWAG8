@@ -12,13 +12,22 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.UpdateAreaDto = void 0;
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
+const swagger_1 = require("@nestjs/swagger");
 class UpdateAreaDto {
 }
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Area Name',
+        default: 'Area Test',
+    }),
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", String)
 ], UpdateAreaDto.prototype, "name", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Area Price',
+        default: 0.5,
+    }),
     (0, class_transformer_1.Transform)(({ value }) => parseFloat(value)),
     (0, class_validator_1.IsNotEmpty)(),
     (0, class_validator_1.IsPositive)(),

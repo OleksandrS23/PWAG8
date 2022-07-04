@@ -10,25 +10,46 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.UpdateUserDto = void 0;
+const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class UpdateUserDto {
 }
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Name User',
+        type: String,
+        default: 'User Name',
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.Length)(4, 150),
     __metadata("design:type", String)
 ], UpdateUserDto.prototype, "name", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Birthday Date',
+        type: String,
+        default: '1995-05-28',
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.Length)(0, 150),
     __metadata("design:type", String)
 ], UpdateUserDto.prototype, "date", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Password',
+        type: String,
+        default: 'XYZ',
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.Length)(6, 150),
     __metadata("design:type", String)
 ], UpdateUserDto.prototype, "password", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'User Type',
+        type: String,
+        default: 'Admin',
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsEnum)(['Admin', 'User']),
     __metadata("design:type", String)

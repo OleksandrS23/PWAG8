@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateWalletDto = void 0;
+const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class CreateWalletDto {
     constructor() {
@@ -17,26 +18,56 @@ class CreateWalletDto {
     }
 }
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Wallet Name',
+        type: String,
+        default: 'Wallet',
+    }),
     (0, class_validator_1.Length)(4, 150),
     __metadata("design:type", String)
 ], CreateWalletDto.prototype, "name", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Wallet Card Number',
+        type: Number,
+        default: 1239091247123,
+    }),
     (0, class_validator_1.Matches)(/^([0-9]{16})$/),
     __metadata("design:type", Number)
 ], CreateWalletDto.prototype, "cardNumber", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Card Valid Date',
+        type: String,
+        default: '02/04',
+    }),
     (0, class_validator_1.Matches)(/^([0-1][0-9]\/[0-9][0-9])$/),
     __metadata("design:type", String)
 ], CreateWalletDto.prototype, "validDate", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Card Code',
+        type: Number,
+        default: 123,
+    }),
     (0, class_validator_1.Matches)(/^([0-9]{3})$/),
     __metadata("design:type", Number)
 ], CreateWalletDto.prototype, "cvc", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Wallet Value',
+        type: Number,
+        default: 1,
+    }),
     (0, class_validator_1.Length)(0, 150),
     __metadata("design:type", String)
 ], CreateWalletDto.prototype, "value", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Is the Default Wallet',
+        type: Boolean,
+        default: true,
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsBoolean)(),
     __metadata("design:type", Boolean)

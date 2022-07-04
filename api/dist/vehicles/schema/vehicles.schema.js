@@ -15,6 +15,7 @@ const mongoose_2 = require("mongoose");
 const location_schema_1 = require("../../utils/location.schema");
 const user_schema_1 = require("../../users/schemas/user.schema");
 const vehicleType_schema_1 = require("../../vehicleType/schema/vehicleType.schema");
+const swagger_1 = require("@nestjs/swagger");
 let Vehicle = class Vehicle extends mongoose_2.Document {
     constructor() {
         super(...arguments);
@@ -22,10 +23,19 @@ let Vehicle = class Vehicle extends mongoose_2.Document {
     }
 };
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Visual Identifier of the Vehicle',
+        type: String,
+        default: 'ADF-12312',
+    }),
     (0, mongoose_1.Prop)(),
     __metadata("design:type", String)
 ], Vehicle.prototype, "nQuadro", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Vehicle Type Identifier',
+        type: vehicleType_schema_1.VehicleType,
+    }),
     (0, mongoose_1.Prop)({
         type: mongoose_2.default.Schema.Types.ObjectId,
         ref: vehicleType_schema_1.VehicleType.name,
@@ -33,18 +43,37 @@ __decorate([
     __metadata("design:type", vehicleType_schema_1.VehicleType)
 ], Vehicle.prototype, "tipo", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Reserved State of the Vehicle',
+        type: Boolean,
+        default: false,
+    }),
     (0, mongoose_1.Prop)(),
     __metadata("design:type", Boolean)
 ], Vehicle.prototype, "reservada", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'State of the Vehicle',
+        type: String,
+        default: 'Disponível',
+    }),
     (0, mongoose_1.Prop)(),
     __metadata("design:type", String)
 ], Vehicle.prototype, "estado", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Reserved Time of the Vehicle',
+        type: String,
+        default: '18-19-2022',
+    }),
     (0, mongoose_1.Prop)(),
     __metadata("design:type", Number)
 ], Vehicle.prototype, "tempoReservada", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Unique identifier of the User which reserves the Vehicle',
+        type: user_schema_1.User,
+    }),
     (0, mongoose_1.Prop)({
         type: mongoose_2.default.Schema.Types.ObjectId,
         ref: user_schema_1.User.name,
@@ -52,6 +81,10 @@ __decorate([
     __metadata("design:type", user_schema_1.User)
 ], Vehicle.prototype, "utilizadorReserva", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        description: 'Last Position of the Vehicle',
+        type: location_schema_1.Location,
+    }),
     (0, mongoose_1.Prop)({
         type: location_schema_1.Location,
     }),

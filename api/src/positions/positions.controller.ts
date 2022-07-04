@@ -10,7 +10,7 @@ import {
 import { PositionsService } from './positions.service';
 import { CreatePositionDto } from './dto/create-position.dto';
 import { AuthGuard } from '@nestjs/passport';
-import { Rote } from 'src/rotes/schema/rote.schema';
+import { Rote } from '../rotes/schema/rote.schema';
 import {
   ApiInternalServerErrorResponse,
   ApiOkResponse,

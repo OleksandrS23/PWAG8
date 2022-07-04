@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Position } from 'src/positions/schemas/position.schema';
-import { User } from 'src/users/schemas/user.schema';
-import { Vehicle } from 'src/vehicles/schema/vehicles.schema';
+import { Position } from '../../positions/schemas/position.schema';
+import { User } from '../../users/schemas/user.schema';
+import { Vehicle } from '../../vehicles/schema/vehicles.schema';
 
 export class RouteWithPos {
   @ApiProperty({

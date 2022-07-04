@@ -22,6 +22,10 @@ const pagination_params_dto_1 = require("../utils/pagination/pagination-params.d
 const filters_rote_dto_1 = require("./dto/filters-rote.dto");
 const create_position_dto_1 = require("../positions/dto/create-position.dto");
 const passport_1 = require("@nestjs/passport");
+const swagger_1 = require("@nestjs/swagger");
+const rote_schema_1 = require("./schema/rote.schema");
+const statistics_dto_1 = require("./dto/statistics.dto");
+const rote_with_pos_dto_1 = require("./dto/rote-with-pos.dto");
 let RotesController = class RotesController {
     constructor(rotesService) {
         this.rotesService = rotesService;
@@ -56,6 +60,17 @@ let RotesController = class RotesController {
     }
 };
 __decorate([
+    (0, swagger_1.ApiCreatedResponse)({
+        description: 'Created',
+        type: rote_schema_1.Rote,
+        isArray: false,
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiBody)({
+        type: create_rote_dto_1.CreateRoteDto,
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
@@ -65,6 +80,16 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], RotesController.prototype, "create", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: rote_schema_1.Rote,
+        isArray: true,
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiQuery)({ name: 'page', type: Number }),
+    (0, swagger_1.ApiQuery)({ name: 'perPage', type: Number }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)(),
     __param(0, (0, common_1.Query)()),
@@ -76,6 +101,20 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], RotesController.prototype, "findAll", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: statistics_dto_1.WeekStatistics,
+        isArray: true,
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiQuery)({ name: 'page', type: Number }),
+    (0, swagger_1.ApiQuery)({ name: 'perPage', type: Number }),
+    (0, swagger_1.ApiParam)({
+        name: 'type',
+        description: 'Identifier of the statistic',
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)('statistics/:type'),
     __param(0, (0, common_1.Param)('type')),
@@ -85,6 +124,20 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], RotesController.prototype, "findWeek", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: rote_with_pos_dto_1.RouteWithPos,
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the Route',
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -94,6 +147,17 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], RotesController.prototype, "findOne", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'Ok',
+        type: rote_schema_1.Rote,
+        isArray: false,
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiBody)({
+        type: create_position_dto_1.CreatePositionDto,
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Put)(':id/close'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -105,6 +169,23 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], RotesController.prototype, "closeRoute", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: rote_schema_1.Rote,
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the Route',
+    }),
+    (0, swagger_1.ApiBody)({
+        type: update_rote_dto_1.UpdateRoteDto,
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Put)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -115,6 +196,19 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], RotesController.prototype, "update", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the Route',
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Delete)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -124,6 +218,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], RotesController.prototype, "remove", null);
 RotesController = __decorate([
+    (0, swagger_1.ApiTags)('routes'),
     (0, common_1.Controller)('rotes'),
     __metadata("design:paramtypes", [rotes_service_1.RotesService])
 ], RotesController);

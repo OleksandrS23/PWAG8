@@ -20,6 +20,8 @@ const parse_object_id_pipe_1 = require("../utils/parse-object-id.pipe");
 const areas_service_1 = require("./areas.service");
 const create_area_dto_1 = require("./dto/create-area.dto");
 const update_area_dto_1 = require("./dto/update-area.dto");
+const swagger_1 = require("@nestjs/swagger");
+const area_schema_1 = require("./schemas/area.schema");
 let AreaController = class AreaController {
     constructor(areaService) {
         this.areaService = areaService;
@@ -41,6 +43,17 @@ let AreaController = class AreaController {
     }
 };
 __decorate([
+    (0, swagger_1.ApiCreatedResponse)({
+        description: 'Created',
+        type: area_schema_1.Area,
+        isArray: false,
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiBody)({
+        type: create_area_dto_1.CreateAreaDto,
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
@@ -49,6 +62,17 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], AreaController.prototype, "create", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: area_schema_1.Area,
+        isArray: true,
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiQuery)({ name: 'page', type: Number }),
+    (0, swagger_1.ApiQuery)({ name: 'perPage', type: Number }),
+    (0, swagger_1.ApiQuery)({ name: 'nQuadro', type: String }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)(),
     __param(0, (0, common_1.Query)()),
@@ -57,6 +81,20 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], AreaController.prototype, "findAll", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: area_schema_1.Area,
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the Area',
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Get)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -65,6 +103,23 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], AreaController.prototype, "findOne", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+        type: area_schema_1.Area,
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the Area',
+    }),
+    (0, swagger_1.ApiBody)({
+        type: update_area_dto_1.UpdateAreaDto,
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Put)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -74,6 +129,19 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], AreaController.prototype, "update", null);
 __decorate([
+    (0, swagger_1.ApiOkResponse)({
+        description: 'OK',
+    }),
+    (0, swagger_1.ApiNotFoundResponse)({
+        description: 'Not Found',
+    }),
+    (0, swagger_1.ApiInternalServerErrorResponse)({
+        description: 'Internal Server Error',
+    }),
+    (0, swagger_1.ApiParam)({
+        name: 'id',
+        description: 'Unique identifier of the Area',
+    }),
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('firebase-jwt')),
     (0, common_1.Delete)(':id'),
     __param(0, (0, common_1.Param)('id', parse_object_id_pipe_1.ParseObjectIdPipe)),
@@ -82,6 +150,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], AreaController.prototype, "remove", null);
 AreaController = __decorate([
+    (0, swagger_1.ApiTags)('areas'),
     (0, common_1.Controller)('areas'),
     __metadata("design:paramtypes", [areas_service_1.AreaService])
 ], AreaController);

@@ -13,6 +13,8 @@ exports.AuthService = void 0;
 const common_1 = require("@nestjs/common");
 const users_service_1 = require("../users/users.service");
 const auth_1 = require("firebase/auth");
+const token_dto_1 = require("./dto/token.dto");
+const getinfo_dto_1 = require("./dto/getinfo.dto");
 let AuthService = class AuthService {
     constructor(usersService) {
         this.usersService = usersService;
@@ -32,13 +34,13 @@ let AuthService = class AuthService {
     async getInfo(id) {
         const user = await this.usersService.findByHash(id);
         if (user) {
-            return {
-                _id: user._id,
-                admin: user.userType === 'Admin',
-                name: user.name,
-                email: user.email,
-                date: user.date,
-            };
+            const info = new getinfo_dto_1.GetInfoDto();
+            info._id = user._id;
+            info.admin = user.userType;
+            info.name = user.name;
+            info.email = user.email;
+            info.date = user.date;
+            return info;
         }
         return null;
     }
@@ -51,14 +53,14 @@ let AuthService = class AuthService {
             return { token: token };
         })
             .catch((error) => {
-            const errorCode = error.code;
-            const errorMessage = error.message;
             throw new common_1.BadRequestException({
                 'Error Code': error.code,
                 'Error Message': error.message,
             });
         });
-        return userLogin;
+        const token = new token_dto_1.TokenDto();
+        token.token = userLogin.token;
+        return token;
     }
     async resetPassword(emailBody) {
         const auth = (0, auth_1.getAuth)();
@@ -75,7 +77,7 @@ let AuthService = class AuthService {
             });
         });
     }
-    async logout(userId) {
+    async logout() {
         try {
             const auth = (0, auth_1.getAuth)();
             await (0, auth_1.signOut)(auth)

@@ -1,8 +1,8 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import mongoose, { Document } from 'mongoose';
-import { Location } from 'src/utils/location.schema';
-import { User } from 'src/users/schemas/user.schema';
-import { VehicleType } from 'src/vehicleType/schema/vehicleType.schema';
+import { Location } from '../../utils/location.schema';
+import { User } from '../../users/schemas/user.schema';
+import { VehicleType } from '../../vehicleType/schema/vehicleType.schema';
 import { ApiProperty } from '@nestjs/swagger';
 
 @Schema({ timestamps: true })

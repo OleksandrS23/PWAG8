@@ -1,6 +1,6 @@
 import mongoose, { Document } from 'mongoose';
-import { User } from 'src/users/schemas/user.schema';
-import { Vehicle } from 'src/vehicles/schema/vehicles.schema';
+import { User } from '../../users/schemas/user.schema';
+import { Vehicle } from '../../vehicles/schema/vehicles.schema';
 export declare class Rote extends Document {
     year: number;
     month: number;
@@ -14,4 +14,4 @@ export declare class Rote extends Document {
     user: User;
     vehicle: Vehicle;
 }
-export declare const RoteSchema: mongoose.Schema<Rote, mongoose.Model<Rote, any, any, any>, {}, {}>;
+export declare const RoteSchema: mongoose.Schema<Rote, mongoose.Model<Rote, any, any, any, any>, {}, {}, any, {}, "type", Rote>;

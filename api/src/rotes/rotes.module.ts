@@ -3,9 +3,9 @@ import { RotesService } from './rotes.service';
 import { RotesController } from './rotes.controller';
 import { Rote, RoteSchema } from './schema/rote.schema';
 import { MongooseModule } from '@nestjs/mongoose';
-import { UsersModule } from 'src/users/users.module';
-import { VehiclesModule } from 'src/vehicles/vehicles.module';
-import { PositionsModule } from 'src/positions/positions.module';
+import { UsersModule } from '../users/users.module';
+import { VehiclesModule } from '../vehicles/vehicles.module';
+import { PositionsModule } from '../positions/positions.module';
 
 @Module({
   imports: [

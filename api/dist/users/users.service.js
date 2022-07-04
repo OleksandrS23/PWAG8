@@ -89,10 +89,10 @@ let UsersService = class UsersService {
             if (!isSuccess) {
                 throw new common_1.BadRequestException('Something was wrong when try to update the password.');
             }
-            return this.userModel.findByIdAndUpdate(userToUpdate._id, updateUserDto, {
-                new: true,
-            });
         }
+        return this.userModel.findByIdAndUpdate(userToUpdate._id, updateUserDto, {
+            new: true,
+        });
     }
     async updateOne(filter, updateUserDto) {
         await this.userModel.updateOne(filter, updateUserDto);

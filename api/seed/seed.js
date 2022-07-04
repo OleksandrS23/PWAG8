@@ -57,7 +57,7 @@ const seedDB = async () => {
     const vehiclesData = [];
 
     for (a = 0; a < NUMBER_VEHICLES; a++) {
-      const coordinates = faker.address.nearbyGPSCoordinate([-8, 41]);
+      const coordinates = faker.address.nearbyGPSCoordinate([40.9547, -8.2707], 1, true);
       const vehicle = {
         nQuadro: faker.random.alphaNumeric(10),
         reservada: false,

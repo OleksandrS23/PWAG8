@@ -3,9 +3,9 @@ import { PositionsService } from './positions.service';
 import { PositionsController } from './positions.controller';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Position, PositionSchema } from './schemas/position.schema';
-import { RotesModule } from 'src/rotes/rotes.module';
-import { AreaModule } from 'src/areas/aeras.module';
-import { UsersModule } from 'src/users/users.module';
+import { RotesModule } from '../rotes/rotes.module';
+import { AreaModule } from '../areas/aeras.module';
+import { UsersModule } from '../users/users.module';
 
 @Module({
   imports: [
