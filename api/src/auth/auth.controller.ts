@@ -69,8 +69,8 @@ export class AuthController {
   })
   @UseGuards(AuthGuard('firebase-jwt'))
   @Get('auth')
-  getProfile(@Request() req): Promise<GetInfoDto> {
-    return this.authService.getInfo(req.user.id);
+  getProfile(@Request() { user: { id } }): Promise<any> {
+    return this.authService.getInfo(id);
   }
 
   // Logout User
